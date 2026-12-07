@@ -1,6 +1,6 @@
 // Build: node build.mjs [--test] [--watch]
 import { build, context } from "esbuild";
-import { cp, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
+import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import path from "node:path";
 
@@ -59,38 +59,25 @@ const configs = [
   },
 ];
 
-/**
- * Display font (Lovika): drop the licensed files into static/fonts/ (any name containing "lovika",
- * .woff2/.woff/.otf/.ttf). Without them, display-font.css is empty and Plex Sans is used.
- */
-async function displayFont(outDir, urlPrefix) {
-  const dir = "static/fonts";
-  const files = existsSync(dir) ? (await readdir(dir)).filter((f) => /lovika/i.test(f) && /\.(woff2?|otf|ttf)$/i.test(f)) : [];
-  const fmt = { woff2: "woff2", woff: "woff", otf: "opentype", ttf: "truetype" };
-  const rank = { woff2: 0, woff: 1, otf: 2, ttf: 3 };
-  const faces = new Map();
-  for (const f of files) {
-    const ext = f.split(".").pop().toLowerCase();
-    const weight = /black|heavy/i.test(f) ? 900 : /extrabold/i.test(f) ? 800 : /bold/i.test(f) ? 700 : /semibold/i.test(f) ? 600 : /medium/i.test(f) ? 500 : /light/i.test(f) ? 300 : 400;
-    const style = /italic|oblique/i.test(f) ? "italic" : "normal";
-    const key = `${weight}-${style}`;
-    if (!faces.has(key)) faces.set(key, []);
-    faces.get(key).push({ f, ext });
-    await mkdir(`${outDir}/fonts`, { recursive: true });
-    await cp(`${dir}/${f}`, `${outDir}/fonts/${f}`);
+/** Display font: Saira (SIL Open Font License), self-hosted from @fontsource/saira. */
+const DISPLAY = { family: "Saira", pkg: "saira", weights: [400, 500, 600] };
+const EXT_RANGE = "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF";
+
+async function displayFont(outDir) {
+  await mkdir(`${outDir}/fonts`, { recursive: true });
+  const faces = [];
+  for (const w of DISPLAY.weights) {
+    for (const sub of ["latin", "latin-ext"]) {
+      const name = `${DISPLAY.pkg}-${sub}-${w}-normal.woff2`;
+      const from = `node_modules/@fontsource/${DISPLAY.pkg}/files/${name}`;
+      if (!existsSync(from)) throw new Error(`Missing font ${from}`);
+      await cp(from, `${outDir}/fonts/${name}`);
+      faces.push(
+        `@font-face { font-family: "${DISPLAY.family}"; src: url("fonts/${name}") format("woff2"); font-weight: ${w}; font-display: swap;${sub === "latin-ext" ? ` unicode-range: ${EXT_RANGE};` : ""} }`,
+      );
+    }
   }
-  const css = [...faces.entries()]
-    .map(([key, list]) => {
-      const [weight, style] = key.split("-");
-      const src = list
-        .sort((a, b) => rank[a.ext] - rank[b.ext])
-        .map(({ f, ext }) => `url("${urlPrefix}fonts/${encodeURI(f)}") format("${fmt[ext]}")`)
-        .join(", ");
-      return `@font-face { font-family: "Lovika"; src: ${src}; font-weight: ${weight}; font-style: ${style}; font-display: swap; }`;
-    })
-    .join("\n");
-  await writeFile(`${outDir}/display-font.css`, css ? `${css}\n` : "/* Lovika not installed: falls back to Plex Sans. */\n");
-  return files.length;
+  await writeFile(`${outDir}/display-font.css`, `/* ${DISPLAY.family} — SIL Open Font License 1.1 */\n${faces.join("\n")}\n`);
 }
 
 async function copyStatic() {
@@ -122,8 +109,7 @@ async function copyStatic() {
     "plex-mono-500": "ibm-plex-mono/files/ibm-plex-mono-latin-500-normal",
   };
   await mkdir(`${OUT}/fonts`, { recursive: true });
-  const lovika = await displayFont(OUT, "");
-  if (!lovika) console.log("note: Lovika font files not found in static/fonts/ — using Plex Sans fallback");
+  await displayFont(OUT);
   for (const [name, src] of Object.entries(fonts)) {
     const from = `node_modules/@fontsource/${src}.woff2`;
     if (!existsSync(from)) throw new Error(`Missing font ${from}`);
@@ -137,7 +123,7 @@ async function buildSite() {
   await mkdir(`${SITE}/assets`, { recursive: true });
   await build({ ...common, minify: true, entryPoints: ["src/landing/demo.ts"], format: "iife", outfile: `${SITE}/assets/fillwright-demo.js` });
   for (const f of ["index.html", "privacy.html"]) await cp(`landing/${f}`, `${SITE}/${f}`);
-  await displayFont(`${SITE}/assets`, "");
+  await displayFont(`${SITE}/assets`);
   for (const s of [32, 512]) await cp(`static/icons/icon-${s}.png`, `${SITE}/assets/icon-${s}.png`);
   if (existsSync("landing/og.png")) await cp("landing/og.png", `${SITE}/assets/og.png`);
 }

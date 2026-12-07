@@ -1,5 +1,5 @@
 // Live demo for the website: the real Fillwright engine, pinned to the demo form.
-import type { EdgeSetId, FillResult, Identity } from "../shared/types";
+import type { EdgeSetId, FillResult, Identity, Profile } from "../shared/types";
 import { run } from "../content/engine";
 import { pinForm } from "../content/detect";
 
@@ -78,6 +78,27 @@ function identity(code: Code): Identity {
   };
 }
 
+const SAMPLE: Profile = {
+  id: "sample",
+  label: "Sample",
+  firstName: "Lejla",
+  lastName: "Begić",
+  email: "lejla.begic@example.com",
+  phone: "+387 61 234 5678",
+  username: "lejla.begic",
+  company: "",
+  jobTitle: "",
+  website: "",
+  street: "Titova 12",
+  address2: "",
+  city: "Tešanj",
+  state: "",
+  zip: "74260",
+  country: "BA",
+  birthDate: "1996-09-04",
+  gender: "female",
+};
+
 const form = document.getElementById("demo-form") as HTMLFormElement | null;
 const status = document.getElementById("demo-status");
 const countrySel = document.getElementById("demo-country") as HTMLSelectElement | null;
@@ -90,12 +111,20 @@ if (form) {
     status.textContent = res.filled
       ? `${label} · filled ${res.filled} field${res.filled === 1 ? "" : "s"}`
       : `${label} · nothing to change`;
+    if (res.notes.length && res.filled) status.textContent += ` · ${res.notes[0]}`;
   };
 
   document.querySelectorAll<HTMLButtonElement>("[data-demo]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const what = btn.dataset.demo!;
-      if (what === "fill") {
+      if (what === "personal") {
+        hideFloat();
+        const res = run({ action: "fill", mode: "personal", profile: SAMPLE, overwrite: true, scope: "page" }) as FillResult;
+        say(res, "My details");
+      } else if (what === "reset") {
+        form.reset();
+        if (status) status.textContent = "Cleared";
+      } else if (what === "fill") {
         const code = (countrySel?.value ?? "US") as Code;
         const res = run({ action: "fill", mode: "qa", country: code, emailDomain: "example.com", overwrite: true, scope: "page", identity: identity(code) }) as FillResult;
         say(res, "Test data");
@@ -110,6 +139,59 @@ if (form) {
         say(res, btn.textContent?.trim() ?? what);
       }
     });
+  });
+
+  // Tabs: My details / Developer / QA
+  document.querySelectorAll<HTMLButtonElement>("[data-tab]").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      document.querySelectorAll<HTMLButtonElement>("[data-tab]").forEach((t) => t.setAttribute("aria-selected", String(t === tab)));
+      document.querySelectorAll<HTMLElement>("[data-pane]").forEach((p) => (p.hidden = p.dataset.pane !== tab.dataset.tab));
+    });
+  });
+
+  // The floating "Fill this form automatically" button, as the extension shows it.
+  const float = document.createElement("div");
+  float.className = "fwb";
+  float.hidden = true;
+  float.setAttribute("data-fillwright-ui", "");
+  float.innerHTML = `<button type="button" class="go"><span class="m"></span>Fill this form automatically</button><button type="button" class="x" aria-label="Hide">×</button>`;
+  float.addEventListener("mousedown", (e) => e.preventDefault());
+  form.append(float);
+  let dismissed = false;
+  let floatTimer = 0;
+  function hideFloat() {
+    float.hidden = true;
+  }
+  function placeFloat(el: HTMLElement) {
+    const f = form!.getBoundingClientRect();
+    const r = el.getBoundingClientRect();
+    float.hidden = false;
+    const w = float.offsetWidth;
+    float.style.top = `${r.top - f.top - float.offsetHeight - 6}px`;
+    float.style.left = `${Math.max(8, r.right - f.left - w)}px`;
+  }
+  form.addEventListener("focusin", (e) => {
+    const el = e.target as HTMLElement;
+    if (!e.isTrusted || dismissed || !(el instanceof HTMLInputElement || el instanceof HTMLSelectElement)) return;
+    if (el instanceof HTMLInputElement && ["checkbox", "radio", "password", "submit", "reset"].includes(el.type)) return;
+    clearTimeout(floatTimer);
+    placeFloat(el);
+  });
+  form.addEventListener("focusout", (e) => {
+    if (!e.isTrusted) return;
+    floatTimer = window.setTimeout(hideFloat, 150);
+  });
+  form.addEventListener("input", (e) => {
+    if (e.isTrusted) hideFloat();
+  });
+  float.querySelector(".go")!.addEventListener("click", () => {
+    const res = run({ action: "fill", mode: "personal", profile: SAMPLE, overwrite: true, scope: "page" }) as FillResult;
+    say(res, "Fill button");
+    hideFloat();
+  });
+  float.querySelector(".x")!.addEventListener("click", () => {
+    dismissed = true;
+    hideFloat();
   });
 
   form.addEventListener("reset", () => {

@@ -6,8 +6,8 @@ On install the user picks personas. Each persona changes the popup, the right-cl
 
 | Persona | Status | What it does |
 |---|---|---|
-| Developer / QA | live | Coherent fake person per fill (23 countries), 7 edge-case sets, per-site presets, inspect overlay, undo, last-identity copy |
-| Personal | live | Fills the user's saved profiles. Never passwords, card fields, checkboxes or radios |
+| My details | always on | Fills the user's saved details (name, email, phone, address, birth date, gender). Never passwords, card fields or checkboxes. Optional on-page “Fill this form automatically” button |
+| Developer / QA | opt-in | Coherent fake person per fill (23 countries), 7 edge-case sets, per-site presets, inspect overlay, undo, last-identity copy |
 | Job seeker | soon | "Notify me" → website waitlist |
 | Data entry | soon | "Notify me" → website waitlist |
 
@@ -48,10 +48,12 @@ store/                 Chrome Web Store images + LISTING.md
 
 ## Before publishing
 
-1. `src/shared/config.ts` → set `SITE_URL` to the deployed site, then rebuild.
-2. `landing/index.html` → set `STORE_URL` once the store listing is live, and `data-endpoint` on `#waitlist-form` (e.g. a Formspree form URL).
-3. Deploy `site/` as a static site (Vercel: framework “Other”, output directory `site`, build command `npm run build`).
-4. Zip the contents of `dist/` (not the folder) and upload to the Chrome Web Store dashboard. Listing text, permission justifications and images are in `store/`.
+1. `SITE_URL` (`src/shared/config.ts`) is `https://fillwright.vercel.app`; the waitlist posts to Formspree (`data-endpoint` in `landing/index.html`).
+2. Site: Vercel, preset “Other”, build `npm run build`, output `site`.
+3. Zip the contents of `dist/` (not the folder) and upload to the Chrome Web Store dashboard. Listing text, permission justifications and images are in `store/`.
+4. After approval, set `STORE_URL` in `landing/index.html` and redeploy.
+
+Display font: Saira (SIL OFL 1.1), self-hosted from `@fontsource/saira`.
 
 ## Design notes
 

@@ -1,64 +1,75 @@
 # Chrome Web Store listing — Fillwright
 
-## Name
-Fillwright — Form Filler for Developers & QA
+## Name (max 75)
+Fillwright — Fill Forms With Your Details in One Click
 
-## Summary (132 chars max)
-Fill any form in one click: realistic test data, edge cases and presets for QA — or your own details. No servers.
+## Summary (max 132)
+Type your details once, fill sign-ups, checkouts and applications in one click. Test data and edge cases for developers. No servers.
 
 ## Category
-Developer Tools
+Productivity → Workflow & Planning (or Tools)
 
 ## Description
-Fillwright fills web forms in one click — and shapes itself around what you fill forms for.
+Type your details once. Fill every form.
 
-On install, pick who you are:
+Fillwright fills sign-ups, checkouts and applications with your name, email, phone, address and date of birth — in one click.
 
-DEVELOPER / QA
-• One coherent test person per fill: the email matches the name, confirm fields match, and passwords pass common rules even when a field limits length
-• Realistic data from 23 countries: US, UK, Germany, France, Spain, Italy, Bosnia and Herzegovina, Croatia, Serbia, Brazil, India and more
-• Seven edge-case sets in one click: empty, too long, unicode, invalid format, injection strings, whitespace, boundaries
-• Per-site presets: save a form exactly how you want it and refill it later
-• Inspect mode: see what every field was detected as, and which fields are skipped
-• Undo: put every field back exactly as it was
-• Works with React, Vue and Angular, shadow DOM and iframes
+HOW IT WORKS
+1. Type your details once. They’re saved in your browser, nowhere else.
+2. Click into any form. A “Fill this form automatically” button appears above the field (optional — turn it on in setup).
+3. One click fills the whole form. Or press Alt+Shift+F. Alt+Shift+U undoes it.
 
-PERSONAL
-• Your name, email, phone and address filled anywhere, from one or more profiles
-• Never fills passwords, payment-card fields or checkboxes
+IT READS THE FORM, NOT JUST THE FIELD NAMES
+• Phone numbers in the shape the field wants: +387 61 234 5678 becomes 0612345678 in a 10-digit field
+• Dates in the form’s format: 07 Apr 1999, 04/07/1999 or 07.04.1999
+• Country, gender, title, day, month and year dropdowns in any language
+• Works with React, Vue and Angular sites, shadow DOM and embedded frames
+• Understands forms in English, German, French, Spanish, Italian and Bosnian/Croatian/Serbian
 
-COMING SOON: Job seeker and Data entry personas.
+IT LEAVES ALONE
+• Passwords and card numbers — never stored, never filled
+• Checkboxes, terms and newsletter choices
+• Search boxes, CAPTCHAs, one-time codes, project/app names and pickers
+• Honeypot, hidden, disabled and read-only fields
 
-KEYBOARD FIRST
-• Alt+Shift+F — fill with your active persona (click into a form first to fill only that form)
-• Alt+Shift+U — undo
-• Right-click — edge cases, inspect mode and your profile
+FOR DEVELOPERS AND TESTERS (optional)
+• Fake but consistent test people from 23 countries
+• Seven edge-case sets: empty, too long, unicode, invalid format, injection strings, whitespace, boundaries
+• Per-site presets, inspect mode, undo
 
 PRIVATE BY DESIGN
 • No account, no servers, no analytics, no remote code
-• Everything is stored in your browser. Export or delete it any time
-• Fillwright only touches a page after you click it, press the shortcut or use the menu
+• Your details stay in your browser. Export or delete them any time
+• Out of the box Fillwright only touches a page when you click its icon or press the shortcut. The Fill button is opt-in.
 
 ## Single purpose
-Fill web form fields on the current page with generated test data or the user's own saved details, when the user asks.
+Fill web form fields on the current page with the user's own saved details (or, optionally, generated test data), when the user asks.
 
 ## Permission justifications
-- activeTab: read and fill form fields on the tab the user is on, only after the user clicks the toolbar icon, presses the shortcut or uses the context menu.
-- scripting: inject the fill script into that tab to detect and fill form fields.
-- storage: save settings, the user's profiles and per-site presets locally on the device.
-- contextMenus: provide the right-click menu (fill, edge cases, inspect, undo).
-- Optional host permission (<all_urls>): only requested if the user turns on filling forms inside cross-site iframes in Settings.
+- activeTab: read and fill the form fields on the tab the user is on, only after the user clicks the toolbar icon, presses the keyboard shortcut or uses the context menu.
+- scripting: inject the fill script into that tab to detect form fields and fill them; and, if the user turns on the Fill button, register the small script that shows that button.
+- storage: save the user's details, settings and presets locally on the device.
+- contextMenus: provide the right-click menu (fill, undo, developer tools).
+- Optional host permission (<all_urls>): requested only when the user turns on the "Fill this form automatically" button, which must appear on any site the user fills forms on, and to fill forms inside cross-site frames. The script only detects focus in form fields and shows the button; it does not read page content or typed values and sends nothing off the device.
 
 ## Remote code
-No. All code is bundled in the package.
+No. All code is in the package.
 
-## Data usage disclosures
-The extension stores personally identifiable information (name, email, address, phone, date of birth) that the user types into a profile — locally only. It is not sold, not transferred and not used for anything unrelated to filling forms. Nothing is transmitted off the device.
+## Data usage (disclosures)
+Collected: Personally identifiable information (name, address, email, phone, date of birth, gender) — entered by the user and stored locally only.
+Certify: not sold to third parties; not used or transferred for purposes unrelated to the item's single purpose; not used to determine creditworthiness or for lending.
+Nothing is transmitted off the device.
 
 ## Privacy policy URL
-https://<your-site>/privacy.html
+https://fillwright.vercel.app/privacy.html
 
-## Images
+## Homepage URL
+https://fillwright.vercel.app/
+
+## Images (in this folder)
 - icon-128.png — store icon
-- screenshot-1-fill.png, screenshot-2-edge-cases.png, screenshot-3-inspect.png, screenshot-4-personas.png — 1280×800
+- screenshot-1-details.png — popup with your details + filled form
+- screenshot-2-fill-button.png — the on-page Fill button
+- screenshot-3-setup.png — type your details once
+- screenshot-4-developers.png — developer tools: edge cases
 - promo-small-440x280.png — small promo tile

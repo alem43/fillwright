@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fillwright — fill any form in one click. Test data, edge cases, or your own details.</title>
-<meta name="claude:search" content="Landing page for Fillwright, a browser form-filler extension for Chrome and Brave. Visitors try a working demo form with test data, edge-case and inspect buttons, read about personas, QA features and privacy, and join a waitlist. Paper-and-ink look with large sans-serif headlines, a red accent and keyboard-key style buttons, like a product site or extension store page.">
-<meta name="description" content="Browser extension for Chrome and Brave. Realistic test data and edge cases for developers and QA, or your own details for everyday forms. Runs on your device — no account, no servers.">
+<title>Fillwright — type your details once, fill every form</title>
+<meta name="claude:search" content="Landing page for Fillwright, a free browser extension for Chrome and Brave that fills web forms with your saved details. Visitors try a working demo form with a Fill button and developer test-data tools, read how it works and how it handles privacy, and join a waitlist. Paper-and-ink look with squarish sans-serif headlines, a red accent and keyboard-key style buttons, like a product site or extension store page.">
+<meta name="description" content="Free browser extension for Chrome and Brave. Type your details once and fill sign-ups, checkouts and applications in one click. Test data and edge cases for developers. Runs on your device — no account, no servers.">
 <link rel="icon" href="assets/icon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/icon-512.png">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Fillwright — every form, filled the way you need it">
-<meta property="og:description" content="Test data, edge cases and presets for developers and QA. Your own details for everyone else. One click, no servers.">
+<meta property="og:title" content="Fillwright — type your details once, fill every form">
+<meta property="og:description" content="Fill sign-ups, checkouts and applications with your details in one click. Free for Chrome and Brave. No servers.">
 <meta property="og:image" content="assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="assets/display-font.css">
@@ -24,7 +24,7 @@
   --paper:#f3f0e8; --paper-2:#e9e4d7; --sheet:#fbfaf6; --ink:#16150f; --ink-2:#57524a; --rule:#cdc5b2; --accent:#d0202a; --accent-press:#b51a23; --accent-on-ink:#ff6066; --ok:#1f6b3a;
   --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
-  --display:"Lovika","IBM Plex Sans",system-ui,sans-serif;
+  --display:"Saira","IBM Plex Sans",system-ui,sans-serif;
   --w:1180px;
 }
 *{box-sizing:border-box}
@@ -85,6 +85,7 @@ a{color:inherit}
 .in:focus{outline:none;border-color:var(--ink);box-shadow:inset 0 -2px 0 var(--accent)}
 .checked .in:invalid{border-bottom-color:var(--accent);box-shadow:inset 0 -2px 0 var(--accent)}
 .row-check{display:flex;gap:18px;align-items:center;font-size:13.5px;margin-top:14px;flex-wrap:wrap}
+.row-check>span{font-weight:500;font-size:13px}
 .row-check label{display:inline-flex;gap:6px;align-items:center;cursor:pointer}
 .row-check input{accent-color:var(--ink);width:15px;height:15px;margin:0}
 .demo-foot{display:flex;gap:14px;align-items:center;margin-top:18px;flex-wrap:wrap}
@@ -170,7 +171,7 @@ section{padding:96px 0 0}
 .band .sec-head .num{color:var(--accent-on-ink)}
 .band .sec-head p{color:#b9b3a4}
 .band .label{color:#b9b3a4}
-.claims{display:grid;grid-template-columns:120px repeat(2,minmax(0,1fr));gap:0 48px}
+.claims{display:grid;grid-template-columns:120px repeat(2,minmax(0,1fr));gap:0 24px}
 .claims>dl{grid-column:2/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin:0}
 .claim{border-top:1px solid #3a382f;padding:20px 0 24px}
 .claim dt{font:400 23px/1.2 var(--display);margin:0 0 8px}
@@ -190,12 +191,55 @@ section{padding:96px 0 0}
 @media (max-width:700px){.faq{grid-template-columns:1fr}.faq>div{grid-column:1}}
 
 /* waitlist */
-.wl{display:grid;grid-template-columns:120px minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:start}
+.wl{display:grid;grid-template-columns:120px minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.wl form{padding-left:24px}
 .wl>p{grid-column:2;margin:0;font-size:18px}
 .wl form{grid-column:3;display:grid;gap:12px}
 .wl .row{display:grid;grid-template-columns:1fr 170px;gap:10px}
 #waitlist-msg{font:400 13px/1.4 var(--mono);color:var(--ok);min-height:18px;margin:0}
-@media (max-width:860px){.wl{grid-template-columns:1fr}.wl>p,.wl form{grid-column:1}.wl .row{grid-template-columns:1fr}}
+@media (max-width:860px){.wl form{padding-left:0}.wl{grid-template-columns:1fr}.wl>p,.wl form{grid-column:1}.wl .row{grid-template-columns:1fr}}
+
+
+/* panel tabs + details card */
+.ptabs{display:flex;gap:18px;padding:0 18px;border-bottom:1px solid var(--ink)}
+.ptabs button{all:unset;cursor:pointer;padding:12px 0 9px;font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);border-bottom:3px solid transparent;margin-bottom:-1px}
+.ptabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--accent)}
+.ptabs button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.card{border:1px solid var(--rule);background:var(--sheet);padding:10px 12px 12px}
+.card .row{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;padding:4px 0;font-size:14px;align-items:baseline}
+.card .row span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sample{font:400 11.5px/1.4 var(--mono);color:var(--ink-2);margin:8px 0 0}
+.tip{font-size:13px;color:var(--ink-2);margin:12px 0 0}
+[hidden]{display:none!important}
+/* floating fill button (same look as in the extension) */
+.fwb{position:absolute;z-index:5;display:flex;filter:drop-shadow(0 2px 6px rgba(22,21,15,.18))}
+.fwb button{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 11px;background:var(--ink);color:#fbfaf6;font:600 12.5px/1 var(--sans);border:1.5px solid var(--ink);border-bottom-width:3px}
+.fwb .go{border-radius:7px 0 0 7px}.fwb .x{border-radius:0 7px 7px 0;border-left:1px solid #3a382f;color:#b9b3a4;padding:0 9px}
+.fwb .m{width:11px;height:11px;background:linear-gradient(var(--accent),var(--accent)) left bottom/60% 3px no-repeat,#fbfaf6}
+.demo-form{position:relative}
+
+/* how it works */
+.steps{display:grid;grid-template-columns:120px repeat(3,minmax(0,1fr));gap:0 24px}
+.step+.step{padding-left:8px}
+.step{border-top:1px solid var(--rule);padding-top:18px}
+.step:first-of-type{grid-column:2}
+.step .k{font:500 12px/1 var(--mono);color:var(--accent)}
+.step h3{font:500 24px/1.15 var(--display);letter-spacing:-.01em;margin:10px 0 8px}
+.step p{margin:0;color:var(--ink-2)}
+.step kbd,.lists kbd{font:500 12px/1 var(--mono);padding:3px 6px;border:1px solid var(--ink);border-bottom-width:2px;border-radius:4px;background:var(--sheet);color:var(--ink)}
+@media (max-width:860px){.steps{grid-template-columns:1fr;gap:24px}.step:first-of-type{grid-column:auto}.step+.step{padding-left:0}}
+
+/* gets right / leaves alone */
+.lists{display:grid;grid-template-columns:120px repeat(2,minmax(0,1fr));gap:0 24px}
+.lists>div+div{padding-left:24px}
+.lists>div:first-of-type{grid-column:2}
+.lists h3{font:500 13px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;margin:0 0 6px;color:var(--ink-2)}
+.lists ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule)}
+.lists li{padding:13px 0;border-bottom:1px dashed var(--rule)}
+.lists li b{display:block;font-weight:600}
+.lists li span{color:var(--ink-2);font-size:15px}
+.lists code{font:400 13px var(--mono);background:var(--paper-2);padding:1px 5px}
+@media (max-width:860px){.lists{grid-template-columns:1fr;gap:32px}.lists>div:first-of-type{grid-column:auto}.lists>div+div{padding-left:0}}
 
 footer{margin-top:110px;border-top:1px solid var(--ink)}
 footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-top:22px;padding-bottom:40px;flex-wrap:wrap}
@@ -210,8 +254,8 @@ footer nav a:hover{color:var(--accent)}
     <a class="brand" href="#"><span class="mark" aria-hidden="true"></span>Fillwright</a>
     <nav class="nav" aria-label="Main">
       <a href="#demo">Demo</a>
-      <a href="#personas">Personas</a>
-      <a href="#qa">For QA</a>
+      <a href="#how">How it works</a>
+      <a href="#developers">For developers</a>
       <a href="#privacy">Privacy</a>
       <a href="#faq">FAQ</a>
       <a class="btn btn-ink btn-sm" data-store data-prelaunch="Get it at launch" data-waitlist="launch" href="#waitlist">Add to Chrome</a>
@@ -221,9 +265,9 @@ footer nav a:hover{color:var(--accent)}
 
 <main>
   <div class="hero wrap">
-    <h1>Every form, filled<br class="br"> <em>the way you need it.</em></h1>
+    <h1>Type your details once.<br class="br"> <em>Fill every form.</em></h1>
     <div class="hero-sub">
-      <p>Fillwright is a browser extension that fills forms in one click. Developers and QA get realistic test data, edge cases and saved presets. Everyone else gets their own details, typed for them. It runs on your device: no account, no servers.</p>
+      <p>Fillwright is a free browser extension that fills sign-ups, checkouts and applications with your name, email, phone and address — in one click. Your details stay in your browser: no account, no servers.</p>
       <div class="ctas">
         <a class="btn btn-ink" data-store data-prelaunch="Get notified at launch" data-waitlist="launch" href="#waitlist">Add to Chrome — it’s free</a>
         <a class="btn" href="#demo">Try it below ↓</a>
@@ -233,15 +277,13 @@ footer nav a:hover{color:var(--accent)}
 
     <div class="demo" id="demo">
       <form class="demo-form" id="demo-form" novalidate autocomplete="off" aria-label="Demo signup form">
-        <div class="head"><strong>Create your account</strong><span class="label">Demo form</span></div>
+        <div class="head"><strong>Create your account</strong><span class="label">Demo form · click a field</span></div>
         <div class="fgrid">
           <label class="f">First name<input class="in" name="firstName" required></label>
           <label class="f">Last name<input class="in" name="lastName" required></label>
           <label class="f s2">Email<input class="in" type="email" name="email" required></label>
-          <label class="f">Password<input class="in" type="password" name="password" minlength="8" maxlength="24" required autocomplete="new-password"></label>
-          <label class="f">Confirm password<input class="in" type="password" name="confirmPassword" required autocomplete="new-password"></label>
-          <label class="f">Phone<input class="in" type="tel" name="phone"></label>
-          <label class="f">Date of birth<input class="in" type="date" name="dob"></label>
+          <label class="f">Mobile (10 digits)<input class="in" type="text" name="mobile" minlength="10" maxlength="10" pattern="\d*"></label>
+          <label class="f">Date of birth<input class="in" type="text" name="dob" value="07 Dec 2026"></label>
           <label class="f s2">Street address<input class="in" name="address"></label>
           <label class="f">City<input class="in" name="city"></label>
           <label class="f">Postal code<input class="in" name="zip" maxlength="10"></label>
@@ -253,6 +295,14 @@ footer nav a:hover{color:var(--accent)}
               <option value="US">United States</option>
             </select>
           </label>
+          <label class="f">Password<input class="in" type="password" name="password" minlength="8" maxlength="24" required autocomplete="new-password"></label>
+          <label class="f">Confirm password<input class="in" type="password" name="confirmPassword" required autocomplete="new-password"></label>
+        </div>
+        <div class="row-check">
+          <span>Gender</span>
+          <label><input type="radio" name="gender" value="female"> Female</label>
+          <label><input type="radio" name="gender" value="male"> Male</label>
+          <label><input type="radio" name="gender" value="other"> Other</label>
         </div>
         <div class="row-check">
           <label><input type="checkbox" name="terms" required> I agree to the terms</label>
@@ -267,16 +317,37 @@ footer nav a:hover{color:var(--accent)}
       <div class="panel" aria-label="Fillwright controls (demo)">
         <div class="panel-top">
           <span class="brand"><span class="mark" aria-hidden="true"></span>Fillwright</span>
-          <span class="label">Developer / QA</span>
+          <span class="label">Popup</span>
         </div>
-        <div class="panel-body">
-          <label class="label" for="demo-country" style="display:block;margin-bottom:6px">Data from</label>
+        <div class="ptabs" role="tablist">
+          <button type="button" role="tab" aria-selected="true" data-tab="me">My details</button>
+          <button type="button" role="tab" aria-selected="false" data-tab="qa">Developer / QA</button>
+        </div>
+        <div class="panel-body" data-pane="me">
+          <div class="card" aria-label="Sample details">
+            <div class="label" style="margin-bottom:6px">Fills with</div>
+            <div class="row"><span class="label">Name</span><span>Lejla Begić</span></div>
+            <div class="row"><span class="label">Email</span><span>lejla.begic@example.com</span></div>
+            <div class="row"><span class="label">Phone</span><span>+387 61 234 5678</span></div>
+            <div class="row"><span class="label">Born</span><span>4 Sep 1996</span></div>
+            <div class="row"><span class="label">Address</span><span>Titova 12, 74260 Tešanj, Bosnia and Herzegovina</span></div>
+          </div>
+          <p class="sample">Sample details. Yours never leave your browser.</p>
+          <button class="btn btn-ink fill" type="button" data-demo="personal"><span>Fill my details</span><kbd>Alt+Shift+F</kbd></button>
+          <div class="tools">
+            <button class="btn btn-sm" type="button" data-demo="reset">Clear form</button>
+            <button class="btn btn-sm" type="button" data-demo="undo">Undo</button>
+          </div>
+          <p class="tip">Or click into any field: the <b>Fill this form automatically</b> button appears above it.</p>
+        </div>
+        <div class="panel-body" data-pane="qa" hidden>
+          <label class="label" for="demo-country" style="display:block;margin-bottom:6px">Fake people from</label>
           <select id="demo-country">
             <option value="US">United States</option>
             <option value="DE">Germany</option>
             <option value="BA">Bosnia and Herzegovina</option>
           </select>
-          <button class="btn btn-ink fill" type="button" data-demo="fill"><span>Fill test data</span><kbd>Alt+Shift+F</kbd></button>
+          <button class="btn btn-ink fill" type="button" data-demo="fill"><span>Fill test data</span></button>
           <ol class="ledger" aria-label="Edge cases">
             <li><button type="button" data-demo="empty"><span class="i">01</span><span class="n">Empty</span><span class="d">Clears every field</span></button></li>
             <li><button type="button" data-demo="long"><span class="i">02</span><span class="n">Too long</span><span class="d">Past maxlength</span></button></li>
@@ -291,47 +362,62 @@ footer nav a:hover{color:var(--accent)}
             <button class="btn btn-sm" type="button" data-demo="undo">Undo</button>
           </div>
         </div>
-        <div id="demo-status" role="status" aria-live="polite">This is the real fill engine. Press a button.</div>
+        <div id="demo-status" role="status" aria-live="polite">This is the real fill engine. Click a field, or press a button.</div>
       </div>
     </div>
   </div>
 
-  <section id="personas">
+  <section id="how">
     <div class="wrap">
       <div class="sec-head">
-        <span class="num">01 / Personas</span>
-        <h2>Pick who you are. It shapes itself around you.</h2>
-        <p>On install, Fillwright asks what you fill forms for. The buttons, the data and the right-click menu change to match. Pick more than one if you wear more than one hat.</p>
+        <span class="num">01 / How it works</span>
+        <h2>Three steps. The first one you do once.</h2>
       </div>
-      <div class="personas">
-        <ol>
-          <li><h3>Developer / QA</h3><p>Realistic, consistent test people in 23 countries, seven edge-case sets, per-site presets, an inspect mode and one-step undo.</p><span class="tag live">Available</span></li>
-          <li><h3>Personal</h3><p>Your name, email, phone and address in any form. Several profiles — home, work. Passwords, card numbers and checkboxes are always left to you.</p><span class="tag live">Available</span></li>
-          <li><h3>Job seeker</h3><p>Work history, links and saved answers to the long questions every application asks.</p><span class="tag"><a href="#waitlist" data-waitlist="jobs">Join waitlist →</a></span></li>
-          <li><h3>Data entry</h3><p>Load a CSV and fill a web form one row at a time.</p><span class="tag"><a href="#waitlist" data-waitlist="dataEntry">Join waitlist →</a></span></li>
-        </ol>
+      <div class="steps">
+        <div class="step"><span class="k">01</span><h3>Type your details once</h3><p>Name, email, phone, address, date of birth — whatever you’re tired of typing. Saved in your browser, nowhere else. Add a second profile for work.</p></div>
+        <div class="step"><span class="k">02</span><h3>Click into any form</h3><p>A <b>Fill this form automatically</b> button appears above the field — only on forms that ask for your details.</p></div>
+        <div class="step"><span class="k">03</span><h3>One click</h3><p>Every field gets the right detail. No button? Press <kbd>Alt+Shift+F</kbd>. Wrong field? <kbd>Alt+Shift+U</kbd> undoes it.</p></div>
       </div>
     </div>
   </section>
 
-  <section id="qa">
+  <section id="smart">
     <div class="wrap">
       <div class="sec-head">
-        <span class="num">02 / For QA</span>
-        <h2>Built for the forms you build and break.</h2>
-        <p>Typing “test test test@test.com” forty times a day tests nothing. Fillwright fills like a real user, then like a hostile one.</p>
+        <span class="num">02 / What it fills</span>
+        <h2>It reads the form, not just the field names.</h2>
+        <p>Forms ask for the same things in a hundred different shapes. Fillwright adapts your details to each one — in English, German, French, Spanish, Italian and Bosnian/Croatian/Serbian forms.</p>
       </div>
-      <div class="features">
+      <div class="lists">
         <div>
-          <div class="feat"><h3>One coherent test person per fill</h3><p>The email matches the name, the confirm fields match, the password passes common rules even when <code>maxlength</code> cuts it short. The last identity is kept so you can log in with it.</p></div>
-          <div class="feat"><h3>23 countries, real formats</h3><p>German postcodes, UK mobile numbers, US states, Bosnian cities. Dates follow the field’s placeholder — <code>dd.mm.yyyy</code> or <code>MM/DD/YYYY</code>.</p></div>
-          <div class="feat"><h3>Works with your framework</h3><p>React, Vue and Angular state stays in sync: values are set the way a user would set them, with real <code>input</code>, <code>change</code> and <code>blur</code> events.</p></div>
-          <div class="feat"><h3>Shadow DOM and iframes</h3><p>Web components, nested shadow roots and same-site frames work out of the box. Cross-site frames work once you allow them.</p></div>
-          <div class="feat"><h3>Knows what not to touch</h3><p>Honeypots, hidden, disabled and read-only fields, search boxes, CAPTCHAs and one-time codes are skipped.</p></div>
-          <div class="feat"><h3>Presets and inspect mode</h3><p>Save a form exactly as you like it for each site and refill it later. Inspect mode labels every field with what Fillwright thinks it is.</p></div>
+          <h3>Gets right</h3>
+          <ul>
+            <li><b>Phone numbers in the field’s shape</b><span><code>+387 61 234 5678</code> becomes <code>0612345678</code> in a 10-digit field.</span></li>
+            <li><b>Dates in the form’s format</b><span><code>07 Apr 1999</code>, <code>04/07/1999</code> or <code>07.04.1999</code> — whatever the field shows.</span></li>
+            <li><b>Dropdowns in any language</b><span>Country, gender, title, day, month and year — matched by value or by name.</span></li>
+            <li><b>Modern sites</b><span>React, Vue and Angular forms stay in sync. Shadow DOM and embedded frames work too.</span></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Leaves alone</h3>
+          <ul>
+            <li><b>Passwords and card numbers</b><span>Never stored, never filled. That’s your password manager’s job.</span></li>
+            <li><b>Checkboxes and consent</b><span>Terms, newsletters and marketing choices stay yours to tick.</span></li>
+            <li><b>Things that aren’t about you</b><span>Project names, search boxes, CAPTCHAs, one-time codes and pickers.</span></li>
+            <li><b>Hidden traps</b><span>Honeypot, hidden, disabled and read-only fields are skipped.</span></li>
+          </ul>
         </div>
       </div>
+    </div>
+  </section>
 
+  <section id="developers">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="num">03 / For developers</span>
+        <h2>Build or test websites? Turn on the developer tools.</h2>
+        <p>An optional second tab for forms you build: fake but consistent test people from 23 countries, seven edge-case sets, per-site presets and an inspect mode. Your real details are never used for it.</p>
+      </div>
       <table class="edge">
         <caption class="label">Seven edge-case sets, one click each</caption>
         <thead><tr><th>#</th><th>Set</th><th>Example value</th><th>What it catches</th></tr></thead>
@@ -348,33 +434,19 @@ footer nav a:hover{color:var(--accent)}
     </div>
   </section>
 
-  <section id="keys">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="num">03 / Speed</span>
-        <h2>Keyboard first. Mouse optional.</h2>
-      </div>
-      <div class="keys">
-        <div class="key"><div class="combo"><kbd>Alt</kbd><kbd>Shift</kbd><kbd>F</kbd></div><p><strong>Fill.</strong> Uses your active persona. Click into a form first to fill only that form.</p></div>
-        <div class="key"><div class="combo"><kbd>Alt</kbd><kbd>Shift</kbd><kbd>U</kbd></div><p><strong>Undo.</strong> Puts every field back exactly as it was, frameworks included.</p></div>
-        <div class="key"><div class="combo"><kbd>Right-click</kbd></div><p><strong>Everything else.</strong> Edge cases, inspect mode and your profile, on any page.</p></div>
-      </div>
-    </div>
-  </section>
-
   <div class="band" id="privacy">
     <div class="wrap">
       <div class="sec-head">
         <span class="num">04 / Privacy</span>
-        <h2>Your data never leaves your browser.</h2>
-        <p>Fillwright has no servers to send it to.</p>
+        <h2>Your details never leave your browser.</h2>
+        <p>Fillwright has no servers to send them to.</p>
       </div>
       <div class="claims">
         <dl>
-          <div class="claim"><dt>No access until you click</dt><dd>It installs with <code>activeTab</code>, not access to every site. It reads a page only when you click the icon, press the shortcut or use the menu.</dd></div>
-          <div class="claim"><dt>Stored on your device</dt><dd>Profiles, presets and settings live in your browser’s extension storage. Export or delete everything from Settings.</dd></div>
-          <div class="claim"><dt>No account, no analytics</dt><dd>No sign-up, no tracking, no remote code. Test data is generated locally.</dd></div>
-          <div class="claim"><dt>Never your secrets</dt><dd>The Personal persona never fills passwords, card numbers or checkboxes. Presets never store passwords or card fields.</dd></div>
+          <div class="claim"><dt>Stored on your device</dt><dd>Your details live in your browser’s extension storage. Export or delete everything from Settings, or uninstall and it’s gone.</dd></div>
+          <div class="claim"><dt>No account, no analytics</dt><dd>No sign-up, no tracking, no remote code. Nothing is uploaded, ever.</dd></div>
+          <div class="claim"><dt>The Fill button is opt-in</dt><dd>Out of the box Fillwright only touches a page when you click its icon or press the shortcut. Turning on the button asks your browser for access to all sites — it uses that only to show the button next to forms.</dd></div>
+          <div class="claim"><dt>Never your secrets</dt><dd>Passwords and card numbers are never stored or filled. Checkboxes are never ticked for you.</dd></div>
         </dl>
       </div>
     </div>
@@ -388,12 +460,12 @@ footer nav a:hover{color:var(--accent)}
       </div>
       <div class="faq">
         <div>
-          <details><summary>Does it work in Brave, Edge and Arc?</summary><p>Yes. Fillwright is a standard Chrome extension, so it installs from the Chrome Web Store in any Chromium-based browser. Firefox and Safari aren’t supported yet.</p></details>
-          <details><summary>Is it free?</summary><p>Yes. Fillwright is free to install and use.</p></details>
-          <details><summary>Will the test emails reach real inboxes?</summary><p>By default they use example.com, a domain reserved for documentation that never receives mail. If your app sends verification emails, set your own catch-all domain in Settings.</p></details>
-          <details><summary>Why does it say it can’t run on some pages?</summary><p>Browsers don’t let any extension touch their own pages: settings, the extensions page, and the web stores. Everywhere else, click into a form and press the shortcut.</p></details>
-          <details><summary>Can it fill forms inside iframes from another domain?</summary><p>Yes, once you allow it in Settings → Permissions. It’s off by default so Fillwright only needs access to the page you click on.</p></details>
-          <details><summary>Is the Injection set safe to use?</summary><p>It types well-known test strings into your form; it never runs them. Use it on apps you own or are hired to test.</p></details>
+          <details><summary>Isn’t this what browser autofill does?</summary><p>Browser autofill fills one field at a time and often misses custom forms. Fillwright fills the whole form at once, reshapes your phone number and date to what the form expects, picks dropdowns and gender options, and shows you exactly what it will fill before it does.</p></details>
+          <details><summary>Why does the Fill button ask to “read and change data on all websites”?</summary><p>That’s how browsers word the permission any extension needs to show something on any site. Fillwright uses it only to notice when you click into a form field and show the button. It never reads page content, never sends anything anywhere, and the button is off until you turn it on.</p></details>
+          <details><summary>Does it work in Brave, Edge and Arc?</summary><p>Yes. It installs from the Chrome Web Store in any Chromium-based browser. Firefox and Safari aren’t supported yet.</p></details>
+          <details><summary>Is it free?</summary><p>Yes.</p></details>
+          <details><summary>What if it fills something wrong?</summary><p>Press <kbd>Alt+Shift+U</kbd> or click Undo — every field goes back exactly as it was. Then tell us the site so we can fix it.</p></details>
+          <details><summary>Why can’t it run on some pages?</summary><p>Browsers don’t let any extension touch their own pages: settings, the extensions page and the web stores.</p></details>
         </div>
       </div>
     </div>
@@ -403,22 +475,21 @@ footer nav a:hover{color:var(--accent)}
     <div class="wrap">
       <div class="sec-head">
         <span class="num">06 / Next</span>
-        <h2>Job seeker and data-entry personas are next.</h2>
+        <h2>Job applications and data entry are next.</h2>
       </div>
       <div class="wl">
-        <p>Leave your email and the persona you want. One email when it ships — nothing else.</p>
-        <!-- Set data-endpoint to your form backend (e.g. https://formspree.io/f/xxxx). -->
-        <form id="waitlist-form" data-endpoint="">
+        <p>Work history and saved answers for long applications, and filling forms row by row from a CSV. Leave your email — one message when it ships, nothing else.</p>
+        <form id="waitlist-form" data-endpoint="https://formspree.io/f/xjyrkgzw">
           <label class="sr-only" for="wl-email">Email</label>
           <div class="row">
             <input class="in" id="wl-email" type="email" name="email" placeholder="you@example.com" required autocomplete="email">
-            <select class="in" name="persona" aria-label="Persona">
-              <option value="jobs">Job seeker</option>
+            <select class="in" name="persona" aria-label="What you want">
+              <option value="launch">The launch</option>
+              <option value="jobs">Job applications</option>
               <option value="dataEntry">Data entry</option>
-              <option value="launch">Just the launch</option>
             </select>
           </div>
-          <button class="btn btn-ink" type="submit">Join the waitlist</button>
+          <button class="btn btn-ink" type="submit">Notify me</button>
           <p id="waitlist-msg" role="status" aria-live="polite"></p>
         </form>
       </div>

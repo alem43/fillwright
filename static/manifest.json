@@ -1,9 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "Fillwright — Form Filler for Developers & QA",
+  "name": "Fillwright — Fill Forms With Your Details",
   "short_name": "Fillwright",
   "version": "0.0.0",
-  "description": "Fill any form in one click: realistic test data, edge cases and presets for QA — or your own details. No servers.",
+  "description": "Type your details once, fill sign-ups, checkouts and applications in one click. Test data and edge cases for developers. No servers.",
   "minimum_chrome_version": "116",
   "icons": {
     "16": "icons/icon-16.png",
@@ -27,15 +27,26 @@
     "page": "options.html",
     "open_in_tab": true
   },
-  "permissions": ["activeTab", "scripting", "storage", "contextMenus"],
-  "optional_host_permissions": ["<all_urls>"],
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "contextMenus"
+  ],
+  "optional_host_permissions": [
+    "<all_urls>"
+  ],
   "commands": {
     "fill": {
-      "suggested_key": { "default": "Alt+Shift+F" },
+      "suggested_key": {
+        "default": "Alt+Shift+F"
+      },
       "description": "Fill the form with your active persona"
     },
     "undo": {
-      "suggested_key": { "default": "Alt+Shift+U" },
+      "suggested_key": {
+        "default": "Alt+Shift+U"
+      },
       "description": "Undo the last fill"
     }
   }

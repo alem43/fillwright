@@ -19,7 +19,7 @@ body { font-size: 14px; }
 h1.display {
   font: 400 clamp(36px, 5vw, 58px)/1.02 var(--display);
   letter-spacing: -0.03em;
-  margin: 40px 0 12px;
+  margin: 40px 0 24px;
   max-width: 16ch;
 }
 h1.display em {
