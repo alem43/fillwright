@@ -1,6 +1,6 @@
 import type { EdgeSetId, FieldKind, Identity, Preset, Profile } from "../shared/types";
 import { COUNTRIES, getCountry, type Country } from "../shared/countries";
-import type { Field } from "./detect";
+import { isCombobox, type Field } from "./detect";
 import { norm, pad, pick, randInt, sentences, words } from "./text";
 
 /** What to do with one field. */
@@ -650,8 +650,11 @@ function genderCandidates(g: Profile["gender"]): string[] {
   return g === "male" || g === "female" ? GENDER[g] : g === "other" ? GENDER_OTHER : [];
 }
 
+const COMBO_OK = new Set<FieldKind>(["country", "state", "city"]);
+
 export function personalPlan(field: Field, p: Profile, labelOf: (r: HTMLInputElement) => string = () => ""): Plan {
   if (NEVER_PERSONAL.has(field.kind)) return skip("passwords and cards are left to you");
+  if (isCombobox(field.el) && !COMBO_OK.has(field.kind)) return skip("pickers are left to you");
   if (field.control === "checkbox") return skip("checkboxes are left to you");
   if (field.control === "radio") {
     if (field.kind === "gender" && p.gender) {

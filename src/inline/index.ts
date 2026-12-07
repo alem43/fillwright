@@ -1,7 +1,8 @@
 // On-page "Fill this form automatically" button. Registered only after the user turns it on
 // (it needs the optional all-sites permission). It never reads values; it only shows a button
 // next to the focused field and asks the background worker to fill when clicked.
-import type { Profile, RunResponse, Settings } from "../shared/types";
+import type { FieldKind, Profile, RunResponse, Settings } from "../shared/types";
+import { collect, isCombobox } from "../content/detect";
 
 declare global {
   // eslint-disable-next-line no-var
@@ -17,10 +18,13 @@ interface State {
   enabled: boolean;
   persona: "personal" | "qa";
   hasProfile: boolean;
+  profile: Profile | null;
   hidden: string[];
 }
 
-const state: State = { enabled: false, persona: "personal", hasProfile: false, hidden: [] };
+const state: State = { enabled: false, persona: "personal", hasProfile: false, profile: null, hidden: [] };
+let activeProfileId: string | null = null;
+let profiles: Profile[] = [];
 let target: HTMLElement | null = null;
 let host: HTMLElement | null = null;
 let hideTimer: number | undefined;
@@ -31,8 +35,12 @@ function applyStorage(data: { settings?: Settings; profiles?: Profile[]; inlineH
   if (data.settings) {
     state.enabled = !!data.settings.inline;
     state.persona = data.settings.active === "qa" ? "qa" : "personal";
+    activeProfileId = data.settings.personal?.activeProfileId ?? null;
   }
-  if (data.profiles) state.hasProfile = data.profiles.some((p) => p.firstName || p.email);
+  if (data.profiles) profiles = data.profiles;
+  state.profile = profiles.find((p) => p.id === activeProfileId) ?? profiles[0] ?? null;
+  state.hasProfile = !!state.profile && !!(state.profile.firstName || state.profile.email);
+  formCache = new WeakMap();
   if (data.inlineHidden) state.hidden = data.inlineHidden;
   if (!canShow()) hide();
 }
@@ -40,6 +48,56 @@ function applyStorage(data: { settings?: Settings; profiles?: Profile[]; inlineH
 function canShow(): boolean {
   if (!state.enabled || state.hidden.includes(location.origin)) return false;
   return state.persona === "qa" || state.hasProfile;
+}
+
+/** Which detail a field kind needs from the profile (only kinds that "My details" fills). */
+const NEEDS: Partial<Record<FieldKind, (p: Profile) => string>> = {
+  firstName: (p) => p.firstName,
+  lastName: (p) => p.lastName,
+  fullName: (p) => p.firstName || p.lastName,
+  email: (p) => p.email,
+  emailConfirm: (p) => p.email,
+  phone: (p) => p.phone,
+  username: (p) => p.username,
+  company: (p) => p.company,
+  jobTitle: (p) => p.jobTitle,
+  website: (p) => p.website,
+  street: (p) => p.street,
+  address2: (p) => p.address2,
+  city: (p) => p.city,
+  state: (p) => p.state,
+  zip: (p) => p.zip,
+  country: (p) => p.country,
+  birthDate: (p) => p.birthDate,
+  day: (p) => p.birthDate,
+  month: (p) => p.birthDate,
+  year: (p) => p.birthDate,
+  age: (p) => p.birthDate,
+  gender: (p) => p.gender,
+};
+
+// Forms change (multi-step flows), so a verdict is reused for a few seconds only.
+let formCache = new WeakMap<Node, { ok: boolean; t: number }>();
+
+/** True when the focused field's form has at least two fields this persona can really fill. */
+function worthIt(el: HTMLElement): boolean {
+  const key: Node = (el as HTMLInputElement).form ?? el.closest("form") ?? el.getRootNode();
+  const cached = formCache.get(key);
+  if (cached && Date.now() - cached.t < 3000) return cached.ok;
+  let ok = false;
+  try {
+    const { fields } = collect("focused");
+    if (state.persona === "qa") {
+      ok = fields.filter((f) => f.control !== "checkbox").length >= 2;
+    } else if (state.profile) {
+      const p = state.profile;
+      ok = fields.filter((f) => !isCombobox(f.el) && !!NEEDS[f.kind]?.(p)).length >= 2;
+    }
+  } catch {
+    ok = false;
+  }
+  formCache.set(key, { ok, t: Date.now() });
+  return ok;
 }
 
 function fillable(root: ParentNode): number {
@@ -53,6 +111,7 @@ function eligible(el: EventTarget | null): el is HTMLInputElement | HTMLTextArea
   if (el.closest(`[${UI_ATTR}]`) || el.disabled) return false;
   if ((el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement) && el.readOnly) return false;
   if (el instanceof HTMLInputElement && !TEXTY.has(el.type)) return false;
+  if (isCombobox(el)) return false;
   if ((el.getAttribute("autocomplete") ?? "").includes("one-time-code")) return false;
   const sig = `${el.getAttribute("name") ?? ""} ${el.id} ${el.getAttribute("placeholder") ?? ""} ${el.getAttribute("aria-label") ?? ""}`;
   if (SKIP_SIG.test(sig) || el.closest("[role=search]")) return false;
@@ -211,7 +270,7 @@ function start() {
       // Ignore the synthetic focus events the filler itself dispatches.
       if (!e.isTrusted) return;
       const el = e.composedPath()[0] ?? e.target;
-      if (canShow() && eligible(el)) show(el as HTMLElement);
+      if (canShow() && eligible(el) && worthIt(el as HTMLElement)) show(el as HTMLElement);
     },
     true,
   );

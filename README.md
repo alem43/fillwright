@@ -60,4 +60,3 @@ store/                 Chrome Web Store images + LISTING.md
 - Confirmation fields copy the value the primary field actually received (handles `maxlength` truncation).
 - Generated passwords start with upper/lower/digit/symbol so truncation keeps them valid.
 - Test emails default to `example.com` (reserved, never delivers). Set a catch-all domain for verification-email flows.
-# fillwright

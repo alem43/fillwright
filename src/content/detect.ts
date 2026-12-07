@@ -126,6 +126,16 @@ function nearbyText(el: Element): string {
   return "";
 }
 
+/** Search-as-you-type pickers (ARIA comboboxes, datalists): typing into them doesn't pick a value. */
+export function isCombobox(el: Element): boolean {
+  return (
+    el.getAttribute("role") === "combobox" ||
+    /^(list|both)$/.test(el.getAttribute("aria-autocomplete") ?? "") ||
+    /^(listbox|tree|grid|true)$/.test(el.getAttribute("aria-haspopup") ?? "") ||
+    (el instanceof HTMLInputElement && el.hasAttribute("list"))
+  );
+}
+
 export function labelOf(el: FillableEl): string {
   const parts: string[] = [];
   el.labels?.forEach((l) => parts.push(textWithoutControls(l)));
@@ -232,6 +242,7 @@ const RULES: Rule[] = [
   ["email", / e ?mail | courriel | correo | mejl | posta elettronica | eposta /],
   ["phone", / phone | mobile | cell | tel | telephone | telefon\w* | mobitel | mob | handy | portable | movil | cellulare | telefoon | celular | gsm /],
   ["username", / user ?(name|id)? | login | account name | korisnick\w* | benutzer\w* | identifiant | usuario | utente | nickname | nick | handle | gebruikersnaam /],
+  ["text", / (project|app|application|repo|repository|file|folder|directory|team|workspace|site|domain|product|event|server|bucket|branch|key|database|db|variable|env|field|list|board|channel|group|store|shop|brand|campaign|template|space|deployment|cluster|instance|function|table|collection|tag|label|category|course|pet|device) ?(display )?name /],
   ["fullName", / full ?name | your name | first (and )?last name | name and surname | ime i prezime | vollstandiger name | nom complet | nombre completo | nome completo | imie i nazwisko | ad soyad /],
   ["middleName", / middle ?(name|initial) | mi /],
   ["firstName", / first ?name | given ?name | fname | forename | ime | vorname | prenom | nombre | nome | voornaam | imie /],

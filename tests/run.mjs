@@ -313,6 +313,16 @@ current = "On-page Fill button";
   await page.waitForTimeout(200);
   check("stays hidden after ×", (await page.locator("#fillwright-inline >> button.fill").count()) === 0);
   await sw.evaluate(() => chrome.storage.local.set({ inlineHidden: [] }));
+  // non-personal forms never get the button
+  const pv = await open("http://localhost:8123/vercel-like.html");
+  for (const sel of ["#pn", "#preset", "#rd", "[name=email]"]) {
+    await pv.click(sel);
+    await pv.waitForTimeout(250);
+    check(`no button on ${sel} (vercel-like / login)`, (await pv.locator("#fillwright-inline >> button.fill").count()) === 0);
+  }
+  const pr = await act("http://localhost:8123/vercel-like.html", { kind: "fill", request: { action: "fill", mode: "personal", profile: { id: "x", label: "", firstName: "Alem", lastName: "B", email: "a@b.co", phone: "", username: "", company: "", jobTitle: "", website: "", street: "", address2: "", city: "", state: "", zip: "", country: "", birthDate: "", gender: "" }, overwrite: true } });
+  check("personal fill leaves project name alone", (await val(pv, "#pn")) === "" && (await val(pv, "#preset")) === "Other", JSON.stringify(pr));
+  await pv.close();
   // search box never gets the button
   const p2 = await open("http://localhost:8123/plain.html");
   await p2.click("#site-search");
