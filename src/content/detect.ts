@@ -314,7 +314,7 @@ function classify(
   const sig = signalsOf(el, label);
   const honeypot = HONEYPOT.test(sig);
   const ac = (el.getAttribute("autocomplete") ?? "").toLowerCase().trim();
-  // autocomplete can be "section-x shipping email" — last meaningful token wins.
+  // autocomplete can be "section-x shipping email" - last meaningful token wins.
   const acToken = ac.split(/\s+/).reverse().find((t) => t in AUTOCOMPLETE);
   if (acToken) {
     const kind = AUTOCOMPLETE[acToken];

@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "Fillwright — Fill Forms With Your Details",
+  "name": "Fillwright - Fill Forms With Your Details",
   "short_name": "Fillwright",
   "version": "0.0.0",
   "description": "Type your details once, fill sign-ups, checkouts and applications in one click. Test data and edge cases for developers. No servers.",

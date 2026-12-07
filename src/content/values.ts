@@ -503,7 +503,7 @@ const INJECTION = [
 
 const UNICODE_TEXT = [
   "Zoë Ångström-Đorđević",
-  "Ünïcödé ✓ Čćžšđ · 漢字 · العربية · 👩🏽‍💻 🇧🇦",
+  "Ünïcödé ✓ Čćžšđ / 漢字 / العربية / 👩🏽‍💻 🇧🇦",
   "‮txet desrever‬",
   "Z̴̛͔a̷l̸g̶o̵ t̶e̴x̷t",
   "𝕱𝖗𝖆𝖐𝖙𝖚𝖗 𝓈𝒸𝓇𝒾𝓅𝓉",

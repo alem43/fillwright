@@ -1,7 +1,7 @@
-# Chrome Web Store listing — Fillwright
+# Chrome Web Store listing - Fillwright
 
 ## Name (max 75)
-Fillwright — Fill Forms With Your Details in One Click
+Fillwright - Fill Forms With Your Details in One Click
 
 ## Summary (max 132)
 Type your details once, fill sign-ups, checkouts and applications in one click. Test data and edge cases for developers. No servers.
@@ -12,11 +12,11 @@ Productivity → Workflow & Planning (or Tools)
 ## Description
 Type your details once. Fill every form.
 
-Fillwright fills sign-ups, checkouts and applications with your name, email, phone, address and date of birth — in one click.
+Fillwright fills sign-ups, checkouts and applications with your name, email, phone, address and date of birth - in one click.
 
 HOW IT WORKS
 1. Type your details once. They’re saved in your browser, nowhere else.
-2. Click into any form. A “Fill this form automatically” button appears above the field (optional — turn it on in setup).
+2. Click into any form. A “Fill this form automatically” button appears above the field (optional - turn it on in setup).
 3. One click fills the whole form. Or press Alt+Shift+F. Alt+Shift+U undoes it.
 
 IT READS THE FORM, NOT JUST THE FIELD NAMES
@@ -27,7 +27,7 @@ IT READS THE FORM, NOT JUST THE FIELD NAMES
 • Understands forms in English, German, French, Spanish, Italian and Bosnian/Croatian/Serbian
 
 IT LEAVES ALONE
-• Passwords and card numbers — never stored, never filled
+• Passwords and card numbers - never stored, never filled
 • Checkboxes, terms and newsletter choices
 • Search boxes, CAPTCHAs, one-time codes, project/app names and pickers
 • Honeypot, hidden, disabled and read-only fields
@@ -56,7 +56,7 @@ Fill web form fields on the current page with the user's own saved details (or, 
 No. All code is in the package.
 
 ## Data usage (disclosures)
-Collected: Personally identifiable information (name, address, email, phone, date of birth, gender) — entered by the user and stored locally only.
+Collected: Personally identifiable information (name, address, email, phone, date of birth, gender) - entered by the user and stored locally only.
 Certify: not sold to third parties; not used or transferred for purposes unrelated to the item's single purpose; not used to determine creditworthiness or for lending.
 Nothing is transmitted off the device.
 
@@ -67,9 +67,9 @@ https://fillwright.vercel.app/privacy.html
 https://fillwright.vercel.app/
 
 ## Images (in this folder)
-- icon-128.png — store icon
-- screenshot-1-details.png — popup with your details + filled form
-- screenshot-2-fill-button.png — the on-page Fill button
-- screenshot-3-setup.png — type your details once
-- screenshot-4-developers.png — developer tools: edge cases
-- promo-small-440x280.png — small promo tile
+- icon-128.png - store icon
+- screenshot-1-details.png - popup with your details + filled form
+- screenshot-2-fill-button.png - the on-page Fill button
+- screenshot-3-setup.png - type your details once
+- screenshot-4-developers.png - developer tools: edge cases
+- promo-small-440x280.png - small promo tile

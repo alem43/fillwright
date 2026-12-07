@@ -23,7 +23,7 @@ const results = [];
 let current = "";
 function check(name, cond, detail = "") {
   results.push({ test: current, name, ok: !!cond, detail });
-  if (!cond) console.log(`  ✗ ${current} › ${name} ${detail ? `— ${detail}` : ""}`);
+  if (!cond) console.log(`  ✗ ${current} › ${name} ${detail ? `- ${detail}` : ""}`);
 }
 
 const userDir = await mkdtemp(path.join(tmpdir(), "fw-"));
@@ -138,7 +138,7 @@ const PLAIN = "http://localhost:8123/plain.html";
   check("bs: datum dd.mm.yyyy", (await val(page, "[name=datum_rodjenja]")) === `${d}.${m}.${y}`, await val(page, "[name=datum_rodjenja]"));
 
   const toast = await page.$eval("#fillwright-toast", (h) => h.shadowRoot.textContent).catch(() => "");
-  check("toast shown", /filled \d+ fields/.test(toast), toast);
+  check("toast shown", /filled \d+ fields/i.test(toast), toast);
 
   // undo
   const u = await act(PLAIN, { kind: "undo" });

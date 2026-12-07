@@ -12,7 +12,7 @@ const ctx = await chromium.launchPersistentContext(await mkdtemp(path.join(tmpdi
   args: [`--disable-extensions-except=${ROOT}/dist-test`, `--load-extension=${ROOT}/dist-test`, "--no-sandbox"] });
 let [sw] = ctx.serviceWorkers(); if (!sw) sw = await ctx.waitForEvent("serviceworker");
 const id = new URL(sw.url()).host;
-await sw.evaluate(() => chrome.storage.local.set({ settings: { version: 1, onboarded: true, personas: ["qa", "personal"], active: "qa", qa: { country: "BA", emailDomain: "example.com", overwrite: true }, personal: { activeProfileId: null, overwrite: false } } }));
+await sw.evaluate(() => chrome.storage.local.set({ settings: { version: 2, inline: false, onboarded: true, personas: ["personal", "qa"], active: "qa", qa: { country: "BA", emailDomain: "example.com", overwrite: true }, personal: { activeProfileId: null, overwrite: false } } }));
 const page = await ctx.newPage(); await page.goto("http://localhost:8123/plain.html");
 const tabId = await sw.evaluate(async () => (await chrome.tabs.query({})).find((t) => (t.url || "").includes("plain"))?.id);
 const pop = await ctx.newPage();

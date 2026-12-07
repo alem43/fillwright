@@ -77,7 +77,7 @@ async function displayFont(outDir) {
       );
     }
   }
-  await writeFile(`${outDir}/display-font.css`, `/* ${DISPLAY.family} — SIL Open Font License 1.1 */\n${faces.join("\n")}\n`);
+  await writeFile(`${outDir}/display-font.css`, `/* ${DISPLAY.family} - SIL Open Font License 1.1 */\n${faces.join("\n")}\n`);
 }
 
 async function copyStatic() {
@@ -105,8 +105,6 @@ async function copyStatic() {
     "plex-sans-500-ext": "ibm-plex-sans/files/ibm-plex-sans-latin-ext-500-normal",
     "plex-sans-600": "ibm-plex-sans/files/ibm-plex-sans-latin-600-normal",
     "plex-sans-600-ext": "ibm-plex-sans/files/ibm-plex-sans-latin-ext-600-normal",
-    "plex-mono-400": "ibm-plex-mono/files/ibm-plex-mono-latin-400-normal",
-    "plex-mono-500": "ibm-plex-mono/files/ibm-plex-mono-latin-500-normal",
   };
   await mkdir(`${OUT}/fonts`, { recursive: true });
   await displayFont(OUT);

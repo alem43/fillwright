@@ -41,7 +41,7 @@ h2.part {
   padding-top: 14px;
   border-top: 1px solid var(--ink);
 }
-h2.part .n { font: 500 12px/1 var(--mono); color: var(--accent); letter-spacing: 0.06em; }
+h2.part .n { font: 600 18px/1 var(--display); color: var(--accent); }
 
 .personas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--rule); border-left: 1px solid var(--rule); }
 .persona {
@@ -62,13 +62,11 @@ h2.part .n { font: 500 12px/1 var(--mono); color: var(--accent); letter-spacing:
 .persona.soon .t::after {
   content: "soon";
   margin-left: 8px;
-  font: 500 10px/1 var(--mono);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font: 500 10px/1 var(--sans);
   color: var(--accent);
   vertical-align: 3px;
 }
-.persona.soon a { grid-column: 2; font: 500 12px/1 var(--mono); color: var(--ink); margin-top: 6px; }
+.persona.soon a { grid-column: 2; font: 500 12px/1 var(--sans); color: var(--ink); margin-top: 6px; }
 .persona:has(input:checked) { background: #fbfaf6; box-shadow: inset 3px 0 0 var(--accent); }
 
 .profile-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 14px; }

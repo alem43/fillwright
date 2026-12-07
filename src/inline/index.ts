@@ -231,7 +231,7 @@ async function onFill() {
   try {
     res = await chrome.runtime.sendMessage({ type: "inlineFill" });
   } catch {
-    res = { ok: false, error: "Fillwright was updated — reload the page." };
+    res = { ok: false, error: "Fillwright was updated - reload the page." };
   }
   busy = false;
   if (!res?.ok) {

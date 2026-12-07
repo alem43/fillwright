@@ -109,9 +109,9 @@ if (form) {
   const say = (res: FillResult, label: string) => {
     if (!status) return;
     status.textContent = res.filled
-      ? `${label} · filled ${res.filled} field${res.filled === 1 ? "" : "s"}`
-      : `${label} · nothing to change`;
-    if (res.notes.length && res.filled) status.textContent += ` · ${res.notes[0]}`;
+      ? `${label}: filled ${res.filled} field${res.filled === 1 ? "" : "s"}`
+      : `${label}: nothing to change`;
+    if (res.notes.length && res.filled) status.textContent += ` (${res.notes[0]})`;
   };
 
   document.querySelectorAll<HTMLButtonElement>("[data-demo]").forEach((btn) => {
@@ -133,7 +133,7 @@ if (form) {
         if (status) status.textContent = "Undone";
       } else if (what === "inspect") {
         const r = run({ action: "inspect", scope: "page" }) as { active: boolean; count: number };
-        if (status) status.textContent = r.active ? `Inspecting ${r.count} fields · Esc to close` : "Inspect closed";
+        if (status) status.textContent = r.active ? `Inspecting ${r.count} fields. Press Esc to close.` : "Inspect closed";
       } else {
         const res = run({ action: "fill", mode: "edge", set: what as EdgeSetId, overwrite: true, scope: "page" }) as FillResult;
         say(res, btn.textContent?.trim() ?? what);
@@ -232,7 +232,7 @@ if (wl) {
     const endpoint = wl.dataset.endpoint?.trim();
     if (!wl.reportValidity()) return;
     if (!endpoint) {
-      msg.textContent = "The waitlist isn’t connected yet — check back soon.";
+      msg.textContent = "The waitlist isn’t connected yet - check back soon.";
       return;
     }
     const btn = wl.querySelector("button")!;
@@ -245,7 +245,7 @@ if (wl) {
       });
       if (!res.ok) throw new Error(String(res.status));
       wl.reset();
-      msg.textContent = "You’re on the list. One email when it ships — nothing else.";
+      msg.textContent = "You’re on the list. One email when it ships - nothing else.";
     } catch {
       msg.textContent = "Couldn’t send that. Try again in a minute.";
     } finally {

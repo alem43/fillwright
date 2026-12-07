@@ -151,7 +151,7 @@ function renderProfiles() {
         h(
           "div",
           { class: "profile-head" },
-          h("span", { class: "label" }, `Profile ${String(i + 1).padStart(2, "0")}${isActive ? " · default" : ""}`),
+          h("span", { class: "label" }, `Profile ${i + 1}${isActive ? " (default)" : ""}`),
           h(
             "div",
             { class: "row-actions" },
@@ -309,7 +309,7 @@ async function renderPermissions() {
           { class: "note", style: "margin:4px 0 0" },
           active
             ? "On. It appears under a field when you click into a form."
-            : "Off. Turning it on asks your browser to let Fillwright read and change data on all websites — needed to show the button anywhere. It only looks at form fields and only fills when you click.",
+            : "Off. Turning it on asks your browser to let Fillwright read and change data on all websites - needed to show the button anywhere. It only looks at form fields and only fills when you click.",
         ),
       ),
       h(

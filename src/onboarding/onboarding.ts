@@ -104,7 +104,7 @@ async function init() {
     await persistProfile();
     status.dataset.tone = "ok";
     const sc = (await shortcutFor("fill")) || "the Fill shortcut";
-    status.textContent = `Saved on this device. In any form, press ${sc} — or turn on the Fill button below.`;
+    status.textContent = `Saved on this device. In any form, press ${sc} - or turn on the Fill button below.`;
     const after = $("#after-save");
     const first = after.hidden;
     after.hidden = false;
@@ -118,7 +118,7 @@ async function init() {
   window.addEventListener("message", (e) => {
     if (e.origin !== location.origin || e.data?.type !== "fw-demo-done") return;
     const n = e.data.res?.filled ?? 0;
-    $("#try-note").textContent = n ? `Filled ${n} field${n === 1 ? "" : "s"}.` : "Nothing matched — add more details above.";
+    $("#try-note").textContent = n ? `Filled ${n} field${n === 1 ? "" : "s"}.` : "Nothing matched - add more details above.";
   });
 
   $("#qa-toggle").addEventListener("change", async (e) => {
@@ -134,13 +134,13 @@ async function init() {
     const btn = $("#inline-on") as HTMLButtonElement;
     btn.hidden = on;
     $("#inline-status").dataset.tone = on ? "ok" : "";
-    $("#inline-status").textContent = on ? "On — click into any form to see it." : "";
+    $("#inline-status").textContent = on ? "On - click into any form to see it." : "";
   };
   $("#inline-on").addEventListener("click", async () => {
     const ok = await enableInline();
     if (!ok) {
       $("#inline-status").dataset.tone = "err";
-      $("#inline-status").textContent = "Not turned on — the permission was declined. The shortcut and toolbar icon still work.";
+      $("#inline-status").textContent = "Not turned on - the permission was declined. The shortcut and toolbar icon still work.";
       return;
     }
     await renderInline();

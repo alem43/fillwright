@@ -45,23 +45,23 @@ async function popupShot(file, before, after) {
   await pop.close();
 }
 
-// 1 — popup "Fills with" + filled page
+// 1 - popup "Fills with" + filled page
 await popupShot("shots/_pop1.png", null, async (pop) => { await pop.click("#fill-personal"); await pop.waitForTimeout(1500); });
 await page.bringToFront(); await page.waitForTimeout(4200);
 await page.screenshot({ path: "shots/_page1.png" });
-// 2 — on-page Fill button
+// 2 - on-page Fill button
 await run({ kind: "undo" });
 await page.reload(); await page.waitForTimeout(400);
 await page.click("[name=first_name]"); await page.waitForTimeout(400);
 await page.screenshot({ path: "shots/_page2.png" });
-// 4 — developer tools: unicode edge case + QA popup
+// 4 - developer tools: unicode edge case + QA popup
 await sw.evaluate(async () => { const { settings } = await chrome.storage.local.get("settings"); await chrome.storage.local.set({ settings: { ...settings, active: "qa", inline: false } }); });
 await page.reload(); await page.waitForTimeout(300);
 await run({ kind: "fill", request: { action: "fill", mode: "edge", set: "unicode", overwrite: true } });
 await page.waitForTimeout(4200);
 await page.screenshot({ path: "shots/_page4.png" });
 await popupShot("shots/_pop4.png");
-// 3 — setup page with details typed
+// 3 - setup page with details typed
 await sw.evaluate(() => chrome.storage.local.remove("profiles"));
 const ob = await ctx.newPage(); await ob.setViewportSize({ width: 1280, height: 800 });
 await ob.goto(`chrome-extension://${id}/onboarding.html`);

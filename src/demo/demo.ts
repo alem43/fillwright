@@ -32,7 +32,7 @@ export async function demoFill(request: FillRequest): Promise<FillResult> {
   const res = run({ ...request, scope: "page", identity }) as FillResult;
   const status = document.getElementById("demo-status");
   if (status) {
-    status.textContent = `Filled ${res.filled} field${res.filled === 1 ? "" : "s"}${res.notes[0] ? ` · ${res.notes[0]}` : ""}`;
+    status.textContent = `Filled ${res.filled} field${res.filled === 1 ? "" : "s"}${res.notes[0] ? ` (${res.notes[0]})` : ""}`;
   }
   return res;
 }

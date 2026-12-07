@@ -57,7 +57,7 @@ Display font: Saira (SIL OFL 1.1), self-hosted from `@fontsource/saira`.
 
 ## Design notes
 
-- Permissions at install: `activeTab`, `scripting`, `storage`, `contextMenus` — no host access warning. Cross-site iframes need the optional `<all_urls>` permission, requested from Settings.
+- Permissions at install: `activeTab`, `scripting`, `storage`, `contextMenus` - no host access warning. Cross-site iframes need the optional `<all_urls>` permission, requested from Settings.
 - Scope: if the cursor is in a form, only that form is filled; otherwise every visible form on the page (and frames).
 - Confirmation fields copy the value the primary field actually received (handles `maxlength` truncation).
 - Generated passwords start with upper/lower/digit/symbol so truncation keeps them valid.

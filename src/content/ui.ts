@@ -3,7 +3,7 @@ import { UI_HOST_ATTR, type Field, type Skipped } from "./detect";
 const INK = "#16150f";
 const PAPER = "#f3f0e8";
 const ACCENT = "#d0202a";
-const FONT = `ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace`;
+const FONT = `system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`;
 
 const reducedMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -65,7 +65,7 @@ export function toast(message: string, detail?: string, tone: "ok" | "warn" = "o
       <div class="m"></div>
       ${detail ? `<div class="d"></div>` : ""}
     </div>`;
-  root.querySelector(".m")!.textContent = `Fillwright · ${message}`;
+  root.querySelector(".m")!.textContent = message.charAt(0).toUpperCase() + message.slice(1);
   if (detail) root.querySelector(".d")!.textContent = detail;
   clearTimeout(toastTimer);
   toastTimer = window.setTimeout(() => {
@@ -107,17 +107,17 @@ export function inspect(fields: Field[], skipped: Skipped[]): number {
 
   const bar = document.createElement("div");
   bar.className = "bar";
-  bar.innerHTML = `<span></span><button type="button">Close · Esc</button>`;
-  bar.querySelector("span")!.textContent = `Inspect · ${fields.length} fillable · ${skipped.length} skipped`;
+  bar.innerHTML = `<span></span><button type="button">Close (Esc)</button>`;
+  bar.querySelector("span")!.textContent = `Inspect: ${fields.length} fillable, ${skipped.length} skipped`;
   root.appendChild(bar);
 
   const items: { el: Element; text: string; cls: string }[] = [
     ...fields.map((f) => ({
       el: f.el as Element,
-      text: `${f.kind}${f.control === "text" || f.control === "textarea" ? "" : ` · ${f.control}`}${f.required ? " *" : ""}`,
+      text: `${f.kind}${f.control === "text" || f.control === "textarea" ? "" : ` (${f.control})`}${f.required ? " *" : ""}`,
       cls: f.confidence === "low" ? "low" : "",
     })),
-    ...skipped.map((s) => ({ el: s.el as Element, text: `skip · ${s.reason}`, cls: "skip" })),
+    ...skipped.map((s) => ({ el: s.el as Element, text: `skip: ${s.reason}`, cls: "skip" })),
   ];
 
   const draw = () => {

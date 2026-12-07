@@ -51,7 +51,7 @@ export function profileForm(
         ? h(
             "select",
             { class: "input", id, autocomplete: "off", "data-key": f.key, onchange: update },
-            [["", "—"], ["female", "Female"], ["male", "Male"], ["other", "Other"]].map(([v, t]) =>
+            [["", "Not set"], ["female", "Female"], ["male", "Male"], ["other", "Other"]].map(([v, t]) =>
               h("option", { value: v, selected: current.gender === v }, t),
             ),
           )
@@ -59,7 +59,7 @@ export function profileForm(
         ? h(
             "select",
             { class: "input", id, autocomplete: "off", onchange: update },
-            h("option", { value: "" }, "—"),
+            h("option", { value: "" }, "Not set"),
             COUNTRIES.map((c) => h("option", { value: c.code, selected: c.code === current.country }, c.name)),
           )
         : h("input", {

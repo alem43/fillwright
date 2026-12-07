@@ -54,7 +54,7 @@ function report(res: RunResponse, verb = "Filled") {
       "info",
     );
   }
-  const extra = res.notes?.length ? ` · ${res.notes[0]}` : "";
+  const extra = res.notes?.length ? ` (${res.notes[0]})` : "";
   setStatus(n ? `${verb} ${n} field${n === 1 ? "" : "s"}${extra}` : res.notes?.[0] ?? "Nothing to fill here.", n ? "ok" : "info");
 }
 
@@ -167,7 +167,7 @@ function qaView() {
               title: e.hint,
               onclick: () => fill({ action: "fill", mode: "edge", set: e.id as EdgeSetId, overwrite: true }),
             },
-            h("span", { class: "idx" }, String(i + 1).padStart(2, "0")),
+            h("span", { class: "idx" }, `${i + 1}.`),
             h("span", { class: "name" }, e.label),
             h("span", { class: "desc" }, e.short),
           ),
@@ -204,7 +204,7 @@ function presetsView() {
   return h(
     "div",
     { class: "block" },
-    h("h2", { class: "label section" }, `Presets · ${host}`),
+    h("h2", { class: "label section" }, `Presets for ${host}`),
     state.presets.length
       ? h(
           "ul",
@@ -257,7 +257,7 @@ async function savePresetNow() {
   if (!res.ok) return setStatus(res.error ?? "Could not save.", "err");
   state.presetName = "";
   state.presets = await getPresets(state.origin!);
-  setStatus(`Saved “${name}” · ${res.savedPreset?.values.length ?? 0} fields`, "ok");
+  setStatus(`Saved “${name}” (${res.savedPreset?.values.length ?? 0} fields)`, "ok");
   render();
 }
 
@@ -335,7 +335,7 @@ function detailsForm(existing: Profile | null) {
   const country = h(
     "select",
     { class: "input", "data-key": "country", onchange: (e: Event) => (draft.country = (e.target as HTMLSelectElement).value) },
-    h("option", { value: "" }, "—"),
+    h("option", { value: "" }, "Not set"),
     COUNTRIES.map((c) => h("option", { value: c.code, selected: c.code === draft.country }, c.name)),
   );
   const form = h(
@@ -360,13 +360,13 @@ function detailsForm(existing: Profile | null) {
         state.settings = await saveSettings({ personal: { ...state.settings.personal, activeProfileId: draft.id } });
         state.editing = false;
         setStatus(
-          `Saved. In any form: click into it, then press ${state.shortcut || "the Fill shortcut"} — or use the Fill button.`,
+          `Saved. In any form: click into it, then press ${state.shortcut || "the Fill shortcut"} - or use the Fill button.`,
           "ok",
         );
         render();
       },
     },
-    h("p", { class: "lead" }, existing ? "Edit your details" : "Your details — typed once, filled everywhere."),
+    h("p", { class: "lead" }, existing ? "Edit your details" : "Your details - typed once, filled everywhere."),
     h(
       "div",
       { class: "quick-grid" },
@@ -392,7 +392,7 @@ function detailsForm(existing: Profile | null) {
         h(
           "select",
           { class: "input", "data-key": "gender", onchange: (e: Event) => (draft.gender = (e.target as HTMLSelectElement).value as Profile["gender"]) },
-          [["", "—"], ["female", "Female"], ["male", "Male"], ["other", "Other"]].map(([v, t]) => h("option", { value: v, selected: draft.gender === v }, t)),
+          [["", "Not set"], ["female", "Female"], ["male", "Male"], ["other", "Other"]].map(([v, t]) => h("option", { value: v, selected: draft.gender === v }, t)),
         ),
       ),
       h("label", { class: "field" }, h("span", { class: "label" }, "Country"), country),
@@ -480,7 +480,7 @@ function personalView() {
               onclick: async () => {
                 const ok = await enableInline();
                 state.inline = await inlineActive();
-                setStatus(ok ? "Fill button on. Reload open pages, then click into a form." : "Permission declined — the shortcut still works.", ok ? "ok" : "err");
+                setStatus(ok ? "Fill button on. Reload open pages, then click into a form." : "Permission declined - the shortcut still works.", ok ? "ok" : "err");
                 render();
               },
             },
@@ -493,7 +493,7 @@ function personalView() {
 async function inspect() {
   const res = await send({ kind: "inspect" });
   if (!res.ok) return setStatus(res.error ?? "Could not inspect.", "err");
-  setStatus(res.inspected ? `Showing ${res.inspected} detected fields on the page · Esc to close` : "Inspect overlay closed.", "info");
+  setStatus(res.inspected ? `Showing ${res.inspected} detected fields on the page. Press Esc to close.` : "Inspect overlay closed.", "info");
 }
 
 async function undo() {

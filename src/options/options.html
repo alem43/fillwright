@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Fillwright · Settings</title>
+    <title>Fillwright settings</title>
     <link rel="stylesheet" href="display-font.css" />
     <link rel="stylesheet" href="base.css" />
     <link rel="stylesheet" href="pages.css" />
@@ -13,7 +13,7 @@
     <main class="page">
       <header class="masthead">
         <div class="brand"><span class="mark" aria-hidden="true"></span>Fillwright</div>
-        <span class="label">Settings · <span id="version"></span></span>
+        <span class="label">Settings, <span id="version"></span></span>
       </header>
 
       <nav class="toc" aria-label="Sections">
@@ -27,30 +27,30 @@
       </nav>
 
       <section id="profiles">
-        <h2 class="part"><span class="n">01</span>Your details</h2>
+        <h2 class="part"><span class="n">1.</span>Your details</h2>
         <p class="note">What “Fill my details” uses. Stored only on this device. Fillwright never fills passwords, card details or checkboxes from a profile.</p>
         <div id="profiles-list"></div>
       </section>
 
       <section id="s-personas">
-        <h2 class="part"><span class="n">02</span>Personas</h2>
+        <h2 class="part"><span class="n">2.</span>Personas</h2>
         <p class="note">“My details” is always on. Each extra persona adds its own tab to the popup and items to the right-click menu.</p>
         <div id="personas"></div>
       </section>
 
       <section id="s-qa">
-        <h2 class="part"><span class="n">03</span>Developer / QA</h2>
+        <h2 class="part"><span class="n">3.</span>Developer / QA</h2>
         <div id="qa"></div>
         <p class="note">Generated passwords always start with an uppercase letter, a lowercase letter, a digit and a symbol, so they pass common password rules even when a field limits length. Card fields get Stripe’s public test card 4242 4242 4242 4242.</p>
       </section>
 
       <section id="s-presets">
-        <h2 class="part"><span class="n">04</span>Presets</h2>
+        <h2 class="part"><span class="n">4.</span>Presets</h2>
         <div id="presets"></div>
       </section>
 
       <section id="s-keys">
-        <h2 class="part"><span class="n">05</span>Shortcuts &amp; practice</h2>
+        <h2 class="part"><span class="n">5.</span>Shortcuts &amp; practice</h2>
         <dl class="keys">
           <dt>Fill with your active persona</dt><dd><kbd id="sc-fill"></kbd></dd>
           <dt>Undo last fill</dt><dd><kbd id="sc-undo"></kbd></dd>
@@ -62,12 +62,12 @@
       </section>
 
       <section id="s-perm">
-        <h2 class="part"><span class="n">06</span>Fill button &amp; permissions</h2>
+        <h2 class="part"><span class="n">6.</span>Fill button &amp; permissions</h2>
         <div id="perm"></div>
       </section>
 
       <section id="s-data">
-        <h2 class="part"><span class="n">07</span>Your data</h2>
+        <h2 class="part"><span class="n">7.</span>Your data</h2>
         <p class="note">Everything stays in this browser. Fillwright has no servers, no accounts and no analytics.</p>
         <div class="actions">
           <button id="export" class="btn" type="button">Export backup</button>
@@ -75,7 +75,7 @@
           <input id="import-file" type="file" accept="application/json,.json" hidden />
           <button id="reset" class="btn btn-ghost danger" type="button">Delete everything</button>
         </div>
-        <p class="note" style="margin-top:24px"><a id="site" target="_blank" rel="noopener">Website</a> · <a id="privacy" target="_blank" rel="noopener">Privacy policy</a></p>
+        <p class="note" style="margin-top:24px"><a id="site" target="_blank" rel="noopener">Website</a>&nbsp;&nbsp;&nbsp;<a id="privacy" target="_blank" rel="noopener">Privacy policy</a></p>
       </section>
     </main>
     <div id="saved" class="saved" role="status" aria-live="polite"></div>

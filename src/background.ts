@@ -204,7 +204,7 @@ async function runAction(tabId: number, action: UiAction, opts: { frameId?: numb
 
     const s = summary(filled, notes);
     const label =
-      req.mode === "edge" ? `${EDGE_SETS.find((e) => e.id === req.set)?.label ?? req.set} · ` : "";
+      req.mode === "edge" ? `${EDGE_SETS.find((e) => e.id === req.set)?.label ?? req.set}: ` : "";
     await exec(tabId, { action: "toast", message: `${label}${s.message}`, detail: s.detail, tone: filled ? "ok" : "warn" }, [0]);
     if (filled) await badge(tabId, String(filled));
     return { ok: true, filled, skipped, notes, identity };

@@ -49,11 +49,11 @@ export interface EdgeSetDef {
 }
 
 export const EDGE_SETS: EdgeSetDef[] = [
-  { id: "empty", short: "Clears every field", label: "Empty", hint: "Clear every field — checks required-field validation" },
+  { id: "empty", short: "Clears every field", label: "Empty", hint: "Clear every field - checks required-field validation" },
   { id: "long", short: "Past maxlength, or 5,000 chars", label: "Too long", hint: "Past maxlength, or 5,000 characters" },
   { id: "unicode", short: "Diacritics, emoji, RTL, CJK", label: "Unicode", hint: "Diacritics, emoji, RTL and CJK text" },
   { id: "invalid", short: "Bad emails, broken URLs", label: "Invalid format", hint: "Bad emails, letters in phone numbers, broken URLs" },
-  { id: "injection", short: "HTML, SQL, template strings", label: "Injection", hint: "HTML, SQL and template strings — for your own apps" },
+  { id: "injection", short: "HTML, SQL, template strings", label: "Injection", hint: "HTML, SQL and template strings - for your own apps" },
   { id: "whitespace", short: "Spaces, tabs, zero-width", label: "Whitespace", hint: "Leading/trailing spaces, tabs, zero-width characters" },
-  { id: "boundary", short: "min−1, max+1, exact maxlength", label: "Boundaries", hint: "min−1, max+1, exact maxlength, extreme dates" },
+  { id: "boundary", short: "min-1, max+1, exact maxlength", label: "Boundaries", hint: "min-1, max+1, exact maxlength, extreme dates" },
 ];
