@@ -1,0 +1,11 @@
+import { chromium } from "playwright";
+const b = await chromium.launch({ executablePath: "/usr/bin/google-chrome" });
+const p = await b.newPage({ viewport: { width: 1200, height: 630 } });
+const { readdirSync, readFileSync, writeFileSync, existsSync } = await import("node:fs");
+const lov = existsSync("static/fonts") ? readdirSync("static/fonts").find((f) => /lovika/i.test(f) && !/bold|italic/i.test(f)) : null;
+const html = readFileSync("tools/og.html", "utf8").replace("/*LOVIKA*/", lov ? `@font-face{font-family:Lovika;src:url(../static/fonts/${lov})}` : "");
+writeFileSync("tools/_og.html", html);
+await p.goto("file://" + process.cwd() + "/tools/_og.html");
+await p.evaluate(() => document.fonts.ready);
+await p.screenshot({ path: "landing/og.png" });
+await b.close();

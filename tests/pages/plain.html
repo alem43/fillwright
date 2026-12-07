@@ -1,0 +1,184 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Plain test form</title>
+<style>body{font:14px sans-serif;padding:20px} label{display:block;margin:6px 0} .hp{position:absolute;left:-9999px}</style></head><body>
+<input type="search" id="site-search" placeholder="Search…">
+<form id="signup">
+  <label for="fn">First name</label><input id="fn" name="first_name" required>
+  <label>Last name <input name="last_name" required></label>
+  <label>Email <input type="email" name="email" required></label>
+  <label>Confirm email <input type="email" name="email_confirmation"></label>
+  <label>Password <input type="password" name="password" maxlength="12" required></label>
+  <label>Confirm password <input type="password" name="password_confirmation" required></label>
+  <label>Phone <input type="tel" name="phone"></label>
+  <label>Username <input name="username"></label>
+  <label>Company name <input name="company"></label>
+  <label>Company phone <input name="company_phone" id="company_phone"></label>
+  <label>Job title <input name="job_title"></label>
+  <label>Website <input type="url" name="website"></label>
+  <label>Street address <input name="address1" autocomplete="address-line1"></label>
+  <label>Address line 2 <input name="address2"></label>
+  <label>City <input name="city"></label>
+  <label>State <select name="state"><option value="">Select state</option><option value="AL">Alabama</option>
+<option value="AL">Alaska</option>
+<option value="AR">Arizona</option>
+<option value="CA">California</option>
+<option value="CO">Colorado</option>
+<option value="CO">Connecticut</option>
+<option value="FL">Florida</option>
+<option value="GE">Georgia</option>
+<option value="NE">New York</option>
+<option value="TE">Texas</option>
+<option value="WA">Washington</option></select></label>
+  <label>ZIP code <input name="zip" maxlength="5" pattern="\d{5}"></label>
+  <label>Country <select name="country"><option value="">Choose…</option><option value="Afghanistan">Afghanistan</option>
+<option value="Albania">Albania</option>
+<option value="Algeria">Algeria</option>
+<option value="Andorra">Andorra</option>
+<option value="Angola">Angola</option>
+<option value="Argentina">Argentina</option>
+<option value="Armenia">Armenia</option>
+<option value="Australia">Australia</option>
+<option value="Austria">Austria</option>
+<option value="Azerbaijan">Azerbaijan</option>
+<option value="Bahamas">Bahamas</option>
+<option value="Bahrain">Bahrain</option>
+<option value="Bangladesh">Bangladesh</option>
+<option value="Barbados">Barbados</option>
+<option value="Belarus">Belarus</option>
+<option value="Belgium">Belgium</option>
+<option value="Belize">Belize</option>
+<option value="Benin">Benin</option>
+<option value="Bhutan">Bhutan</option>
+<option value="Bolivia">Bolivia</option>
+<option value="Bosnia and Herzegovina">Bosnia and Herzegovina</option>
+<option value="Botswana">Botswana</option>
+<option value="Brazil">Brazil</option>
+<option value="Brunei">Brunei</option>
+<option value="Bulgaria">Bulgaria</option>
+<option value="Burkina Faso">Burkina Faso</option>
+<option value="Burundi">Burundi</option>
+<option value="Cambodia">Cambodia</option>
+<option value="Cameroon">Cameroon</option>
+<option value="Canada">Canada</option>
+<option value="Chad">Chad</option>
+<option value="Chile">Chile</option>
+<option value="China">China</option>
+<option value="Colombia">Colombia</option>
+<option value="Comoros">Comoros</option>
+<option value="Congo">Congo</option>
+<option value="Costa Rica">Costa Rica</option>
+<option value="Croatia">Croatia</option>
+<option value="Cuba">Cuba</option>
+<option value="Cyprus">Cyprus</option>
+<option value="Czechia">Czechia</option>
+<option value="Denmark">Denmark</option>
+<option value="Djibouti">Djibouti</option>
+<option value="Dominica">Dominica</option>
+<option value="Ecuador">Ecuador</option>
+<option value="Egypt">Egypt</option>
+<option value="El Salvador">El Salvador</option>
+<option value="Eritrea">Eritrea</option>
+<option value="Estonia">Estonia</option>
+<option value="Eswatini">Eswatini</option>
+<option value="Ethiopia">Ethiopia</option>
+<option value="Fiji">Fiji</option>
+<option value="Finland">Finland</option>
+<option value="France">France</option>
+<option value="Gabon">Gabon</option>
+<option value="Gambia">Gambia</option>
+<option value="Georgia">Georgia</option>
+<option value="Germany">Germany</option>
+<option value="Ghana">Ghana</option>
+<option value="Greece">Greece</option>
+<option value="Grenada">Grenada</option>
+<option value="Guatemala">Guatemala</option>
+<option value="Guinea">Guinea</option>
+<option value="Guyana">Guyana</option>
+<option value="Haiti">Haiti</option>
+<option value="Honduras">Honduras</option>
+<option value="Hungary">Hungary</option>
+<option value="Iceland">Iceland</option>
+<option value="India">India</option>
+<option value="Indonesia">Indonesia</option>
+<option value="Iran">Iran</option>
+<option value="Iraq">Iraq</option>
+<option value="Ireland">Ireland</option>
+<option value="Israel">Israel</option>
+<option value="Italy">Italy</option>
+<option value="Jamaica">Jamaica</option>
+<option value="Japan">Japan</option>
+<option value="Jordan">Jordan</option>
+<option value="Kazakhstan">Kazakhstan</option>
+<option value="Kenya">Kenya</option>
+<option value="Kiribati">Kiribati</option>
+<option value="Kuwait">Kuwait</option>
+<option value="Kyrgyzstan">Kyrgyzstan</option>
+<option value="Laos">Laos</option>
+<option value="Latvia">Latvia</option>
+<option value="Lebanon">Lebanon</option>
+<option value="Lesotho">Lesotho</option>
+<option value="Liberia">Liberia</option>
+<option value="Libya">Libya</option>
+<option value="Liechtenstein">Liechtenstein</option>
+<option value="Lithuania">Lithuania</option>
+<option value="Luxembourg">Luxembourg</option>
+<option value="Madagascar">Madagascar</option>
+<option value="Malawi">Malawi</option>
+<option value="Malaysia">Malaysia</option>
+<option value="Maldives">Maldives</option>
+<option value="Mali">Mali</option>
+<option value="Malta">Malta</option>
+<option value="Mexico">Mexico</option>
+<option value="Moldova">Moldova</option>
+<option value="Monaco">Monaco</option>
+<option value="Mongolia">Mongolia</option>
+<option value="Montenegro">Montenegro</option>
+<option value="Morocco">Morocco</option>
+<option value="Netherlands">Netherlands</option>
+<option value="Norway">Norway</option>
+<option value="Poland">Poland</option>
+<option value="Portugal">Portugal</option>
+<option value="Serbia">Serbia</option>
+<option value="Slovenia">Slovenia</option>
+<option value="Spain">Spain</option>
+<option value="Sweden">Sweden</option>
+<option value="Switzerland">Switzerland</option>
+<option value="Türkiye">Türkiye</option>
+<option value="United Kingdom">United Kingdom</option>
+<option value="United States">United States</option></select></label>
+  <label>Date of birth <input type="date" name="dob"></label>
+  <label>Age <input type="number" name="age" min="18" max="99"></label>
+  <label>Quantity <input type="number" name="qty" min="1" max="5"></label>
+  <div>Gender
+    <label><input type="radio" name="gender" value="m"> Male</label>
+    <label><input type="radio" name="gender" value="f"> Female</label>
+  </div>
+  <label><input type="checkbox" name="newsletter"> Send me the newsletter</label>
+  <label><input type="checkbox" name="terms" id="terms" required> I agree to the Terms of Service</label>
+  <label>Message <textarea name="message" minlength="20"></textarea></label>
+  <input type="hidden" name="csrf" value="tok">
+  <div class="hp"><label>Leave this blank <input name="hp_field" id="hp1"></label></div>
+  <label>Leave this field empty <input name="trap" id="hp2"></label>
+  <label>Disabled <input name="disabled_field" disabled></label>
+  <label>Readonly <input name="ro" readonly value="fixed"></label>
+  <label>Captcha <input name="captcha_answer"></label>
+  <label>Code <input name="code" autocomplete="one-time-code"></label>
+  <label>Card number <input name="cardnumber" autocomplete="cc-number"></label>
+  <label>Expiry <input name="exp" placeholder="MM/YY"></label>
+  <label>CVC <input name="cvc"></label>
+  <label>Prefilled nickname <input name="display_name" id="prefilled" value="Keep me"></label>
+  <button type="submit">Sign up</button>
+</form>
+<form id="bs" lang="bs">
+  <label>Ime <input name="ime"></label>
+  <label>Prezime <input name="prezime"></label>
+  <label>E-mail adresa <input name="mail"></label>
+  <label>Lozinka <input type="password" name="lozinka"></label>
+  <label>Ponovi lozinku <input type="password" name="lozinka2"></label>
+  <label>Broj telefona <input name="telefon"></label>
+  <label>Adresa <input name="adresa"></label>
+  <label>Grad <input name="grad"></label>
+  <label>Poštanski broj <input name="postanski_broj"></label>
+  <label>Država <select name="drzava"><option value="">Odaberi državu</option><option value="BA">Bosna i Hercegovina</option><option value="HR">Hrvatska</option><option value="RS">Srbija</option></select></label>
+  <label>Datum rođenja <input name="datum_rodjenja" placeholder="dd.mm.yyyy"></label>
+</form>
+</body></html>

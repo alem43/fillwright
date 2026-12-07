@@ -1,0 +1,92 @@
+/* Shared layout for onboarding and options pages. */
+body { font-size: 14px; }
+
+.page { max-width: 880px; margin: 0 auto; padding: 40px 32px 96px; }
+
+.masthead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: 12px;
+}
+.masthead .brand { display: flex; align-items: center; gap: 10px; font: 400 25px/1 var(--display); }
+.masthead .mark {
+  width: 18px; height: 18px;
+  background: linear-gradient(var(--accent), var(--accent)) left bottom / 60% 4px no-repeat, var(--ink);
+}
+
+h1.display {
+  font: 400 clamp(36px, 5vw, 58px)/1.02 var(--display);
+  letter-spacing: -0.03em;
+  margin: 40px 0 12px;
+  max-width: 16ch;
+}
+h1.display em {
+  font-style: normal;
+  background: linear-gradient(var(--accent), var(--accent)) 0 94% / 100% 0.12em no-repeat;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.lede { font-size: 16px; max-width: 56ch; color: var(--ink-2); margin: 0 0 28px; }
+
+h2.part {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  align-items: baseline;
+  font: 400 27px/1.1 var(--display);
+  letter-spacing: -0.02em;
+  margin: 48px 0 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--ink);
+}
+h2.part .n { font: 500 12px/1 var(--mono); color: var(--accent); letter-spacing: 0.06em; }
+
+.personas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--rule); border-left: 1px solid var(--rule); }
+.persona {
+  position: relative;
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  gap: 4px 10px;
+  padding: 16px 16px 18px;
+  border-right: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  cursor: pointer;
+}
+.persona:hover { background: var(--paper-2); }
+.persona input { margin: 3px 0 0; width: 16px; height: 16px; accent-color: var(--accent); }
+.persona .t { font: 400 18px/1.2 var(--display); }
+.persona .d { grid-column: 2; color: var(--ink-2); font-size: 13px; }
+.persona.soon { cursor: default; }
+.persona.soon .t::after {
+  content: "soon";
+  margin-left: 8px;
+  font: 500 10px/1 var(--mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  vertical-align: 3px;
+}
+.persona.soon a { grid-column: 2; font: 500 12px/1 var(--mono); color: var(--ink); margin-top: 6px; }
+.persona:has(input:checked) { background: #fbfaf6; box-shadow: inset 3px 0 0 var(--accent); }
+
+.profile-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 14px; }
+.pf { display: grid; gap: 5px; }
+.pf.wide { grid-column: span 2; }
+
+.stack { display: grid; gap: 14px; }
+.inline { display: flex; gap: 12px; align-items: flex-end; flex-wrap: wrap; }
+.inline > .pf { min-width: 220px; }
+
+.actions { display: flex; gap: 10px; margin-top: 24px; align-items: center; }
+
+.note { font-size: 13px; color: var(--ink-2); max-width: 60ch; }
+
+.callout { border-left: 3px solid var(--accent); padding: 4px 0 4px 14px; margin: 16px 0; }
+
+@media (max-width: 640px) {
+  .page { padding: 24px 18px 64px; }
+  .personas, .profile-grid { grid-template-columns: 1fr; }
+  .pf.wide { grid-column: auto; }
+}

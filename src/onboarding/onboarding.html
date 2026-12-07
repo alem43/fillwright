@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Welcome to Fillwright</title>
+    <link rel="stylesheet" href="display-font.css" />
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="pages.css" />
+    <link rel="stylesheet" href="onboarding.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="masthead">
+        <div class="brand"><span class="mark" aria-hidden="true"></span>Fillwright</div>
+        <span class="label">Setup · 1 minute</span>
+      </header>
+
+      <h1 class="display">Type your details once. <em>Fill every form.</em></h1>
+      <p class="lede">Fillwright fills sign-ups, checkouts and applications with your details in one click. They stay on this device — nothing is uploaded.</p>
+
+      <h2 class="part"><span class="n">01</span>Your details</h2>
+      <p class="note">First name, last name and email are required. Add anything else you’re tired of typing. Passwords and card numbers are never stored or filled.</p>
+      <form id="me" novalidate>
+        <div id="me-fields"></div>
+        <div class="actions">
+          <button class="btn btn-primary" type="submit" id="save-me">Save my details</button>
+          <span id="me-status" class="status" role="status" aria-live="polite"></span>
+        </div>
+      </form>
+
+      <section id="after-save" hidden>
+        <h2 class="part"><span class="n">02</span>How you’ll fill forms</h2>
+        <div class="ways">
+          <div class="way main">
+            <span class="label">Easiest</span>
+            <h3>A “Fill this form automatically” button on every form</h3>
+            <p class="note">Click into any form and the button appears under the field. One click fills it.</p>
+            <div class="actions" style="margin-top:12px">
+              <button class="btn btn-primary" type="button" id="inline-on">Turn on the Fill button</button>
+              <span id="inline-status" class="status" role="status" aria-live="polite"></span>
+            </div>
+            <p class="fine">Your browser will ask to let Fillwright “read and change your data on all websites”. That’s needed to show the button on any site. Fillwright only looks at form fields, only fills when you click, and never sends anything anywhere.</p>
+          </div>
+          <div class="way">
+            <span class="label">Keyboard</span>
+            <h3>Click into a form, press <kbd id="shortcut">Alt+Shift+F</kbd></h3>
+            <p class="note">Undo with <kbd id="shortcut-undo">Alt+Shift+U</kbd>. <button id="open-shortcuts" class="btn btn-ghost" type="button">Change shortcuts</button></p>
+          </div>
+          <div class="way">
+            <span class="label">Toolbar</span>
+            <h3>Fillwright icon → Fill my details</h3>
+            <p class="note">Pin it first: puzzle-piece icon in the toolbar → pin Fillwright.</p>
+          </div>
+        </div>
+
+        <h2 class="part"><span class="n">03</span>Try it</h2>
+        <p class="note">This is a normal form. Fillwright reads its labels and puts each detail in the right place.</p>
+        <div class="actions" style="margin-top:0">
+          <button class="btn btn-primary" type="button" id="try-personal">Fill this form with my details</button>
+          <span id="try-note" class="status" role="status"></span>
+        </div>
+        <iframe id="demo" src="demo.html" title="Practice form"></iframe>
+
+        <h2 class="part"><span class="n">04</span>Do you build or test websites? <span class="optional">Optional</span></h2>
+        <label class="persona single">
+          <input type="checkbox" id="qa-toggle" />
+          <span class="t">Add developer tools</span>
+          <span class="d">Fake test people, edge cases (empty, too long, unicode, injection…) and saved presets, for forms you build or test. Your real details are never used for this.</span>
+        </label>
+        <div id="qa-setup" hidden></div>
+
+        <div class="actions">
+          <button id="finish" class="btn btn-primary" type="button">Finish setup</button>
+          <a class="btn btn-ghost" href="options.html">All settings</a>
+        </div>
+        <p id="done" class="callout" tabindex="-1" hidden>You’re set. Close this tab and fill your first form.</p>
+
+        <p class="soon">Coming next: <a id="wl-jobs" target="_blank" rel="noopener">job applications</a> (work history and saved answers) and <a id="wl-data" target="_blank" rel="noopener">data entry</a> from a CSV.</p>
+      </section>
+    </main>
+    <script type="module" src="onboarding.js"></script>
+  </body>
+</html>

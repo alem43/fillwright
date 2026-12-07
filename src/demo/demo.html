@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fillwright · Practice form</title>
+    <link rel="stylesheet" href="display-font.css" />
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="demo.css" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="demo-head">
+        <p class="label">Practice form · nothing is sent anywhere</p>
+        <div id="demo-bar" class="demo-bar"></div>
+      </header>
+      <form id="demo-form" novalidate autocomplete="off">
+        <fieldset>
+          <legend class="label">Account</legend>
+          <div class="grid">
+            <label>First name <input class="input" name="firstName" required /></label>
+            <label>Last name <input class="input" name="lastName" required /></label>
+            <label class="span2">Email <input class="input" type="email" name="email" required /></label>
+            <label>Password <input class="input" type="password" name="password" minlength="8" required autocomplete="new-password" /></label>
+            <label>Confirm password <input class="input" type="password" name="confirmPassword" required autocomplete="new-password" /></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend class="label">Details</legend>
+          <div class="grid">
+            <label>Phone <input class="input" type="tel" name="phone" /></label>
+            <label>Date of birth <input class="input" type="date" name="dob" /></label>
+            <label class="span2">Company <input class="input" name="company" /></label>
+            <label class="span2">Street address <input class="input" name="address" /></label>
+            <label>City <input class="input" name="city" /></label>
+            <label>Postal code <input class="input" name="zip" maxlength="10" /></label>
+            <label class="span2">Country
+              <select class="input" name="country">
+                <option value="">Select a country</option>
+                <option value="US">United States</option>
+                <option value="GB">United Kingdom</option>
+                <option value="CA">Canada</option>
+                <option value="AU">Australia</option>
+                <option value="IE">Ireland</option>
+                <option value="IN">India</option>
+                <option value="DE">Germany</option>
+                <option value="AT">Austria</option>
+                <option value="CH">Switzerland</option>
+                <option value="FR">France</option>
+                <option value="ES">Spain</option>
+                <option value="IT">Italy</option>
+                <option value="NL">Netherlands</option>
+                <option value="PL">Poland</option>
+                <option value="SE">Sweden</option>
+                <option value="PT">Portugal</option>
+                <option value="BR">Brazil</option>
+                <option value="MX">Mexico</option>
+                <option value="TR">Türkiye</option>
+                <option value="BA">Bosnia and Herzegovina</option>
+                <option value="HR">Croatia</option>
+                <option value="RS">Serbia</option>
+                <option value="SI">Slovenia</option>
+              </select>
+            </label>
+          </div>
+          <fieldset class="radios">
+            <legend>Gender</legend>
+            <label class="check"><input type="radio" name="gender" value="female" /> Female</label>
+            <label class="check"><input type="radio" name="gender" value="male" /> Male</label>
+            <label class="check"><input type="radio" name="gender" value="other" /> Other</label>
+          </fieldset>
+          <label class="block">Message <textarea class="input" name="message" rows="3" maxlength="500"></textarea></label>
+          <label class="check terms"><input type="checkbox" name="terms" required /> I agree to the terms</label>
+        </fieldset>
+        <div class="demo-actions">
+          <button class="btn btn-primary" type="submit">Submit</button>
+          <button class="btn" type="reset">Reset</button>
+          <span id="demo-status" class="muted" role="status"></span>
+        </div>
+        <pre id="demo-output" aria-live="polite"></pre>
+      </form>
+    </div>
+    <script type="module" src="demo.js"></script>
+  </body>
+</html>

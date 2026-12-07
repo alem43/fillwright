@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Practice form (demoqa-like)</title></head><body>
+<form id="userForm">
+  <div><label id="userName-label">Name</label>
+    <input placeholder="First Name" type="text" id="firstName" required>
+    <input placeholder="Last Name" type="text" id="lastName" required></div>
+  <div><label id="userEmail-label">Email</label><input placeholder="name@example.com" type="email" id="userEmail"></div>
+  <div><label>Gender</label>
+    <div><input name="gender" required type="radio" id="gender-radio-1" value="Male"><label for="gender-radio-1">Male</label></div>
+    <div><input name="gender" required type="radio" id="gender-radio-2" value="Female"><label for="gender-radio-2">Female</label></div>
+    <div><input name="gender" required type="radio" id="gender-radio-3" value="Other"><label for="gender-radio-3">Other</label></div></div>
+  <div><label id="userNumber-label">Mobile(10 Digits)</label>
+    <input required autocomplete="off" placeholder="Mobile Number" type="text" minlength="10" maxlength="10" pattern="\d*" id="userNumber"></div>
+  <div><label id="dateOfBirth-label">Date of Birth</label><input type="text" id="dateOfBirthInput" value="07 Dec 2026"></div>
+  <div><label>Birthday (US)</label><input type="text" id="usDob" name="birthday"></div>
+  <div><label>Phone with country code</label><input type="tel" id="intl" placeholder="+1 555 123 4567" name="phone_intl"></div>
+  <div><label>Title</label><select name="title" id="title"><option value="">--</option><option>Mr</option><option>Ms</option><option>Dr</option></select></div>
+</form></body></html>

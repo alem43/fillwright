@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fillwright — fill any form in one click. Test data, edge cases, or your own details.</title>
+<meta name="claude:search" content="Landing page for Fillwright, a browser form-filler extension for Chrome and Brave. Visitors try a working demo form with test data, edge-case and inspect buttons, read about personas, QA features and privacy, and join a waitlist. Paper-and-ink look with large sans-serif headlines, a red accent and keyboard-key style buttons, like a product site or extension store page.">
+<meta name="description" content="Browser extension for Chrome and Brave. Realistic test data and edge cases for developers and QA, or your own details for everyday forms. Runs on your device — no account, no servers.">
+<link rel="icon" href="assets/icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/icon-512.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fillwright — every form, filled the way you need it">
+<meta property="og:description" content="Test data, edge cases and presets for developers and QA. Your own details for everyone else. One click, no servers.">
+<meta property="og:image" content="assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="assets/display-font.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/600.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/500.css">
+<style>
+:root{
+  --paper:#f3f0e8; --paper-2:#e9e4d7; --sheet:#fbfaf6; --ink:#16150f; --ink-2:#57524a; --rule:#cdc5b2; --accent:#d0202a; --accent-press:#b51a23; --accent-on-ink:#ff6066; --ok:#1f6b3a;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --display:"Lovika","IBM Plex Sans",system-ui,sans-serif;
+  --w:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 28px}
+.label{font:500 11px/1 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--ink-2)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* buttons */
+/* buttons are keys: hard bottom edge that presses in */
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 18px;border:1.5px solid var(--ink);border-bottom-width:5px;border-radius:9px;background:var(--sheet);color:var(--ink);font:600 15px/1 var(--sans);text-decoration:none;cursor:pointer;white-space:nowrap;transition:transform .06s ease-out,border-bottom-width .06s ease-out}
+.btn:hover{background:#fff}
+.btn:active{transform:translateY(3px);border-bottom-width:2px}
+.btn-ink{background:var(--accent);color:#fff}
+.btn-ink:hover{background:var(--accent-press)}
+.btn-ink kbd{border-color:rgba(255,255,255,.7)}
+.btn-sm{min-height:36px;padding:0 12px;font-size:13.5px;border-bottom-width:4px;border-radius:7px}
+.btn-sm:active{transform:translateY(2px);border-bottom-width:2px}
+.btn[disabled]{opacity:.5;cursor:default}
+@media (prefers-reduced-motion:reduce){.btn{transition:none}}
+
+/* header */
+.top{border-bottom:1px solid var(--ink)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:24px}
+.brand{display:flex;align-items:center;gap:10px;font:400 23px/1 var(--display);text-decoration:none;letter-spacing:-.01em}
+.mark{width:18px;height:18px;background:linear-gradient(var(--accent),var(--accent)) left bottom/60% 4px no-repeat,var(--ink)}
+.nav{display:flex;gap:26px;align-items:center}
+.nav a{font:500 12px/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;text-decoration:none;color:var(--ink-2)}
+.nav a:hover{color:var(--accent)}
+.nav a.btn{color:#fff;font:600 13.5px/1 var(--sans);letter-spacing:0;text-transform:none}
+.nav a.btn:hover{color:#fff}
+@media (max-width:860px){.nav a:not(.btn){display:none}}
+
+/* hero */
+.hero{padding-top:64px}
+.hero h1{font:400 clamp(44px,7.2vw,100px)/.98 var(--display);letter-spacing:-.04em;margin:0}
+.hero h1 em{font-style:normal;background:linear-gradient(var(--accent),var(--accent)) 0 96%/100% .1em no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+@media (max-width:700px){.hero h1 .br{display:none}}
+.hero-sub{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;margin-top:36px;padding-top:20px;border-top:1px solid var(--rule);align-items:start}
+.hero-sub p{margin:0;font-size:19px;line-height:1.5;max-width:44ch}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:flex-end}
+.ctas .note{flex-basis:100%;text-align:right;font:400 12.5px/1.4 var(--mono);color:var(--ink-2)}
+@media (max-width:760px){.hero-sub{grid-template-columns:1fr;gap:22px}.ctas{justify-content:flex-start}.ctas .note{text-align:left}}
+
+/* demo */
+.demo{margin:56px 0 0;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);border:1px solid var(--ink);background:var(--sheet)}
+.demo-form{padding:26px 30px 24px;border-right:1px solid var(--ink)}
+.demo-form .head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px}
+.demo-form .head strong{font:500 22px/1 var(--display)}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
+.f{display:grid;gap:5px;font-size:13px;font-weight:500}
+.f.s2{grid-column:span 2}
+.in{width:100%;min-height:38px;padding:8px 10px;background:#fff;border:1px solid var(--rule);border-bottom-color:var(--ink);border-radius:0;font:400 14px/1.2 var(--sans);color:var(--ink)}
+.in:focus{outline:none;border-color:var(--ink);box-shadow:inset 0 -2px 0 var(--accent)}
+.checked .in:invalid{border-bottom-color:var(--accent);box-shadow:inset 0 -2px 0 var(--accent)}
+.row-check{display:flex;gap:18px;align-items:center;font-size:13.5px;margin-top:14px;flex-wrap:wrap}
+.row-check label{display:inline-flex;gap:6px;align-items:center;cursor:pointer}
+.row-check input{accent-color:var(--ink);width:15px;height:15px;margin:0}
+.demo-foot{display:flex;gap:14px;align-items:center;margin-top:18px;flex-wrap:wrap}
+#demo-validation{font:400 12.5px/1.4 var(--mono)}
+#demo-validation[data-tone=err]{color:var(--accent)}
+#demo-validation[data-tone=ok]{color:var(--ok)}
+
+.panel{display:flex;flex-direction:column;background:var(--paper)}
+.panel-top{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--ink)}
+.panel-top .brand{font-size:18px}
+.panel-top .brand .mark{width:14px;height:14px;background-size:60% 3px,auto}
+.panel-body{padding:16px 18px 18px;flex:1}
+.panel select{width:100%;min-height:34px;padding:6px 8px;background:var(--sheet);border:1px solid var(--rule);border-bottom-color:var(--ink);font:400 14px var(--sans);color:var(--ink);border-radius:0}
+.panel .fill{width:100%;justify-content:space-between;margin-top:10px}
+.panel kbd{font:500 11px/1 var(--mono);padding:4px 6px;border:1px solid currentColor;border-radius:2px;opacity:.75}
+.ledger{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid var(--rule)}
+.ledger li+li button{border-top:1px dashed var(--rule)}
+.ledger button{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:26px 100px 1fr;gap:6px;align-items:baseline;padding:8px 4px;cursor:pointer;font-size:13.5px}
+.ledger button:hover{background:var(--paper-2)}
+.ledger button:hover .i{color:var(--accent)}
+.ledger button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.ledger .i{font:500 11px/1 var(--mono);color:var(--ink-2)}
+.ledger .n{font-weight:600}
+.ledger .d{font-size:12px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.tools .btn{justify-content:center}
+#demo-status{border-top:1px solid var(--ink);padding:10px 18px;font:400 12.5px/1.4 var(--mono);color:var(--ok);min-height:40px}
+@media (max-width:900px){.demo{grid-template-columns:1fr}.demo-form{border-right:0;border-bottom:1px solid var(--ink)}}
+@media (max-width:520px){.fgrid{grid-template-columns:1fr}.f.s2{grid-column:auto}.demo-form{padding:20px 16px}}
+
+/* sections */
+section{padding:96px 0 0}
+.sec-head{display:grid;grid-template-columns:120px minmax(0,1fr);gap:24px;border-top:2px solid var(--ink);padding-top:16px;margin-bottom:40px}
+.sec-head .num{font:500 13px/1.6 var(--mono);color:var(--accent);letter-spacing:.06em}
+.sec-head h2{font:400 clamp(32px,4.4vw,54px)/1.04 var(--display);letter-spacing:-.035em;margin:0;max-width:20ch}
+.sec-head p{grid-column:2;margin:14px 0 0;max-width:58ch;color:var(--ink-2);font-size:17px}
+@media (max-width:700px){.sec-head{grid-template-columns:1fr;gap:10px}.sec-head p{grid-column:1}}
+
+/* personas */
+.personas{display:grid;grid-template-columns:120px minmax(0,1fr);gap:24px}
+.personas ol{list-style:none;margin:0;padding:0;grid-column:2;border-top:1px solid var(--rule)}
+.personas li{display:grid;grid-template-columns:200px minmax(0,1fr) 190px;gap:24px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--rule)}
+.personas h3{font:500 24px/1.1 var(--display);margin:0}
+.personas p{margin:0;color:var(--ink-2)}
+.tag{font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;justify-self:end}
+.tag.live{color:var(--ok)}
+.tag a{color:var(--accent)}
+@media (max-width:860px){.personas{grid-template-columns:1fr}.personas ol{grid-column:1}.personas li{grid-template-columns:1fr;gap:6px}.tag{justify-self:start}}
+
+/* QA features: dense two-column */
+.features{display:grid;grid-template-columns:120px repeat(2,minmax(0,1fr));gap:0 48px}
+.features>div{grid-column:2/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
+.feat{padding:22px 0 26px;border-top:1px solid var(--rule)}
+.feat h3{font:600 17px/1.3 var(--sans);margin:0 0 6px}
+.feat p{margin:0;color:var(--ink-2);font-size:15px}
+.feat code{font:400 13px var(--mono);background:var(--paper-2);padding:1px 5px}
+@media (max-width:860px){.features{grid-template-columns:1fr}.features>div{grid-column:1;grid-template-columns:1fr}}
+
+/* edge table */
+.edge{width:100%;border-collapse:collapse;margin-top:48px}
+.edge caption{text-align:left;padding-bottom:12px}
+.edge th{text-align:left;font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);padding:0 16px 10px 0;border-bottom:1px solid var(--ink)}
+.edge td{padding:13px 16px 13px 0;border-bottom:1px dashed var(--rule);vertical-align:baseline}
+.edge td:first-child{font:500 12px var(--mono);color:var(--accent);width:44px}
+.edge td:nth-child(2){font-weight:600;width:150px}
+.edge td:nth-child(3){font:400 13.5px/1.4 var(--mono);word-break:break-word}
+.edge td:nth-child(4){color:var(--ink-2);font-size:14.5px}
+@media (max-width:760px){.edge td:nth-child(4),.edge th:nth-child(4){display:none}}
+
+/* keys */
+.keys{display:grid;grid-template-columns:120px repeat(3,minmax(0,1fr));gap:0 32px}
+.key{grid-column:auto;border-top:1px solid var(--rule);padding-top:18px}
+.key:first-of-type{grid-column:2}
+.key .combo{display:flex;gap:6px;margin-bottom:14px}
+.key kbd{font:500 15px/1 var(--mono);padding:9px 11px;border:1px solid var(--ink);border-bottom-width:3px;border-radius:3px;background:var(--sheet)}
+.key p{margin:0;color:var(--ink-2)}
+.key strong{color:var(--ink);font-weight:600}
+@media (max-width:860px){.keys{grid-template-columns:1fr;gap:24px}.key:first-of-type{grid-column:auto}}
+
+/* privacy: inverted band */
+.band{margin-top:96px;background:var(--ink);color:var(--paper);padding:88px 0 92px}
+.band .sec-head{border-top-color:var(--paper);margin-bottom:48px}
+.band .sec-head .num{color:var(--accent-on-ink)}
+.band .sec-head p{color:#b9b3a4}
+.band .label{color:#b9b3a4}
+.claims{display:grid;grid-template-columns:120px repeat(2,minmax(0,1fr));gap:0 48px}
+.claims>dl{grid-column:2/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin:0}
+.claim{border-top:1px solid #3a382f;padding:20px 0 24px}
+.claim dt{font:400 23px/1.2 var(--display);margin:0 0 8px}
+.claim dd{margin:0;color:#b9b3a4;font-size:15px}
+.claim code{font:400 13px var(--mono);color:var(--paper)}
+@media (max-width:860px){.claims{grid-template-columns:1fr}.claims>dl{grid-column:1;grid-template-columns:1fr}}
+
+/* faq */
+.faq{display:grid;grid-template-columns:120px minmax(0,1fr);gap:24px}
+.faq>div{grid-column:2;border-top:1px solid var(--rule)}
+.faq details{border-bottom:1px solid var(--rule)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;padding:18px 0;font:500 19px/1.3 var(--display)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:400 20px/1 var(--mono);color:var(--accent)}
+.faq details[open] summary::after{content:"−"}
+.faq details p{margin:0 0 20px;max-width:64ch;color:var(--ink-2)}
+@media (max-width:700px){.faq{grid-template-columns:1fr}.faq>div{grid-column:1}}
+
+/* waitlist */
+.wl{display:grid;grid-template-columns:120px minmax(0,1fr) minmax(0,1fr);gap:24px 48px;align-items:start}
+.wl>p{grid-column:2;margin:0;font-size:18px}
+.wl form{grid-column:3;display:grid;gap:12px}
+.wl .row{display:grid;grid-template-columns:1fr 170px;gap:10px}
+#waitlist-msg{font:400 13px/1.4 var(--mono);color:var(--ok);min-height:18px;margin:0}
+@media (max-width:860px){.wl{grid-template-columns:1fr}.wl>p,.wl form{grid-column:1}.wl .row{grid-template-columns:1fr}}
+
+footer{margin-top:110px;border-top:1px solid var(--ink)}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-top:22px;padding-bottom:40px;flex-wrap:wrap}
+footer nav{display:flex;gap:22px}
+footer nav a{font:500 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--ink-2)}
+footer nav a:hover{color:var(--accent)}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><span class="mark" aria-hidden="true"></span>Fillwright</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#demo">Demo</a>
+      <a href="#personas">Personas</a>
+      <a href="#qa">For QA</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn btn-ink btn-sm" data-store data-prelaunch="Get it at launch" data-waitlist="launch" href="#waitlist">Add to Chrome</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="hero wrap">
+    <h1>Every form, filled<br class="br"> <em>the way you need it.</em></h1>
+    <div class="hero-sub">
+      <p>Fillwright is a browser extension that fills forms in one click. Developers and QA get realistic test data, edge cases and saved presets. Everyone else gets their own details, typed for them. It runs on your device: no account, no servers.</p>
+      <div class="ctas">
+        <a class="btn btn-ink" data-store data-prelaunch="Get notified at launch" data-waitlist="launch" href="#waitlist">Add to Chrome — it’s free</a>
+        <a class="btn" href="#demo">Try it below ↓</a>
+        <span class="note">Chrome · Brave · Edge · Arc · any Chromium browser</span>
+      </div>
+    </div>
+
+    <div class="demo" id="demo">
+      <form class="demo-form" id="demo-form" novalidate autocomplete="off" aria-label="Demo signup form">
+        <div class="head"><strong>Create your account</strong><span class="label">Demo form</span></div>
+        <div class="fgrid">
+          <label class="f">First name<input class="in" name="firstName" required></label>
+          <label class="f">Last name<input class="in" name="lastName" required></label>
+          <label class="f s2">Email<input class="in" type="email" name="email" required></label>
+          <label class="f">Password<input class="in" type="password" name="password" minlength="8" maxlength="24" required autocomplete="new-password"></label>
+          <label class="f">Confirm password<input class="in" type="password" name="confirmPassword" required autocomplete="new-password"></label>
+          <label class="f">Phone<input class="in" type="tel" name="phone"></label>
+          <label class="f">Date of birth<input class="in" type="date" name="dob"></label>
+          <label class="f s2">Street address<input class="in" name="address"></label>
+          <label class="f">City<input class="in" name="city"></label>
+          <label class="f">Postal code<input class="in" name="zip" maxlength="10"></label>
+          <label class="f s2">Country
+            <select class="in" name="country">
+              <option value="">Select a country</option>
+              <option value="BA">Bosnia and Herzegovina</option>
+              <option value="DE">Germany</option>
+              <option value="US">United States</option>
+            </select>
+          </label>
+        </div>
+        <div class="row-check">
+          <label><input type="checkbox" name="terms" required> I agree to the terms</label>
+        </div>
+        <div class="demo-foot">
+          <button class="btn btn-sm" type="submit">Submit</button>
+          <button class="btn btn-sm" type="reset" style="border-color:transparent">Reset</button>
+          <span id="demo-validation" role="status"></span>
+        </div>
+      </form>
+
+      <div class="panel" aria-label="Fillwright controls (demo)">
+        <div class="panel-top">
+          <span class="brand"><span class="mark" aria-hidden="true"></span>Fillwright</span>
+          <span class="label">Developer / QA</span>
+        </div>
+        <div class="panel-body">
+          <label class="label" for="demo-country" style="display:block;margin-bottom:6px">Data from</label>
+          <select id="demo-country">
+            <option value="US">United States</option>
+            <option value="DE">Germany</option>
+            <option value="BA">Bosnia and Herzegovina</option>
+          </select>
+          <button class="btn btn-ink fill" type="button" data-demo="fill"><span>Fill test data</span><kbd>Alt+Shift+F</kbd></button>
+          <ol class="ledger" aria-label="Edge cases">
+            <li><button type="button" data-demo="empty"><span class="i">01</span><span class="n">Empty</span><span class="d">Clears every field</span></button></li>
+            <li><button type="button" data-demo="long"><span class="i">02</span><span class="n">Too long</span><span class="d">Past maxlength</span></button></li>
+            <li><button type="button" data-demo="unicode"><span class="i">03</span><span class="n">Unicode</span><span class="d">Diacritics, emoji, RTL</span></button></li>
+            <li><button type="button" data-demo="invalid"><span class="i">04</span><span class="n">Invalid</span><span class="d">Bad emails, broken URLs</span></button></li>
+            <li><button type="button" data-demo="injection"><span class="i">05</span><span class="n">Injection</span><span class="d">HTML, SQL, templates</span></button></li>
+            <li><button type="button" data-demo="whitespace"><span class="i">06</span><span class="n">Whitespace</span><span class="d">Spaces, tabs, zero-width</span></button></li>
+            <li><button type="button" data-demo="boundary"><span class="i">07</span><span class="n">Boundaries</span><span class="d">min−1, max+1</span></button></li>
+          </ol>
+          <div class="tools">
+            <button class="btn btn-sm" type="button" data-demo="inspect">Inspect fields</button>
+            <button class="btn btn-sm" type="button" data-demo="undo">Undo</button>
+          </div>
+        </div>
+        <div id="demo-status" role="status" aria-live="polite">This is the real fill engine. Press a button.</div>
+      </div>
+    </div>
+  </div>
+
+  <section id="personas">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="num">01 / Personas</span>
+        <h2>Pick who you are. It shapes itself around you.</h2>
+        <p>On install, Fillwright asks what you fill forms for. The buttons, the data and the right-click menu change to match. Pick more than one if you wear more than one hat.</p>
+      </div>
+      <div class="personas">
+        <ol>
+          <li><h3>Developer / QA</h3><p>Realistic, consistent test people in 23 countries, seven edge-case sets, per-site presets, an inspect mode and one-step undo.</p><span class="tag live">Available</span></li>
+          <li><h3>Personal</h3><p>Your name, email, phone and address in any form. Several profiles — home, work. Passwords, card numbers and checkboxes are always left to you.</p><span class="tag live">Available</span></li>
+          <li><h3>Job seeker</h3><p>Work history, links and saved answers to the long questions every application asks.</p><span class="tag"><a href="#waitlist" data-waitlist="jobs">Join waitlist →</a></span></li>
+          <li><h3>Data entry</h3><p>Load a CSV and fill a web form one row at a time.</p><span class="tag"><a href="#waitlist" data-waitlist="dataEntry">Join waitlist →</a></span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="qa">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="num">02 / For QA</span>
+        <h2>Built for the forms you build and break.</h2>
+        <p>Typing “test test test@test.com” forty times a day tests nothing. Fillwright fills like a real user, then like a hostile one.</p>
+      </div>
+      <div class="features">
+        <div>
+          <div class="feat"><h3>One coherent test person per fill</h3><p>The email matches the name, the confirm fields match, the password passes common rules even when <code>maxlength</code> cuts it short. The last identity is kept so you can log in with it.</p></div>
+          <div class="feat"><h3>23 countries, real formats</h3><p>German postcodes, UK mobile numbers, US states, Bosnian cities. Dates follow the field’s placeholder — <code>dd.mm.yyyy</code> or <code>MM/DD/YYYY</code>.</p></div>
+          <div class="feat"><h3>Works with your framework</h3><p>React, Vue and Angular state stays in sync: values are set the way a user would set them, with real <code>input</code>, <code>change</code> and <code>blur</code> events.</p></div>
+          <div class="feat"><h3>Shadow DOM and iframes</h3><p>Web components, nested shadow roots and same-site frames work out of the box. Cross-site frames work once you allow them.</p></div>
+          <div class="feat"><h3>Knows what not to touch</h3><p>Honeypots, hidden, disabled and read-only fields, search boxes, CAPTCHAs and one-time codes are skipped.</p></div>
+          <div class="feat"><h3>Presets and inspect mode</h3><p>Save a form exactly as you like it for each site and refill it later. Inspect mode labels every field with what Fillwright thinks it is.</p></div>
+        </div>
+      </div>
+
+      <table class="edge">
+        <caption class="label">Seven edge-case sets, one click each</caption>
+        <thead><tr><th>#</th><th>Set</th><th>Example value</th><th>What it catches</th></tr></thead>
+        <tbody>
+          <tr><td>01</td><td>Empty</td><td>“”</td><td>Missing required-field validation</td></tr>
+          <tr><td>02</td><td>Too long</td><td>maxlength + 1, or 5,000 chars</td><td>Server-side length checks, broken layouts</td></tr>
+          <tr><td>03</td><td>Unicode</td><td>Zoë Ångström-Đorđević 👩🏽‍💻</td><td>Encoding, fonts, database collation</td></tr>
+          <tr><td>04</td><td>Invalid format</td><td>user@@example.com</td><td>Validation messages and their wording</td></tr>
+          <tr><td>05</td><td>Injection</td><td>"&gt;&lt;img src=x onerror=alert(1)&gt;</td><td>Escaping in your own app</td></tr>
+          <tr><td>06</td><td>Whitespace</td><td>“&nbsp;&nbsp;leading”, zero-width space</td><td>Missing trims and invisible duplicates</td></tr>
+          <tr><td>07</td><td>Boundaries</td><td>min − 1, max + 1, exactly maxlength</td><td>Off-by-one errors</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="keys">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="num">03 / Speed</span>
+        <h2>Keyboard first. Mouse optional.</h2>
+      </div>
+      <div class="keys">
+        <div class="key"><div class="combo"><kbd>Alt</kbd><kbd>Shift</kbd><kbd>F</kbd></div><p><strong>Fill.</strong> Uses your active persona. Click into a form first to fill only that form.</p></div>
+        <div class="key"><div class="combo"><kbd>Alt</kbd><kbd>Shift</kbd><kbd>U</kbd></div><p><strong>Undo.</strong> Puts every field back exactly as it was, frameworks included.</p></div>
+        <div class="key"><div class="combo"><kbd>Right-click</kbd></div><p><strong>Everything else.</strong> Edge cases, inspect mode and your profile, on any page.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="band" id="privacy">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="num">04 / Privacy</span>
+        <h2>Your data never leaves your browser.</h2>
+        <p>Fillwright has no servers to send it to.</p>
+      </div>
+      <div class="claims">
+        <dl>
+          <div class="claim"><dt>No access until you click</dt><dd>It installs with <code>activeTab</code>, not access to every site. It reads a page only when you click the icon, press the shortcut or use the menu.</dd></div>
+          <div class="claim"><dt>Stored on your device</dt><dd>Profiles, presets and settings live in your browser’s extension storage. Export or delete everything from Settings.</dd></div>
+          <div class="claim"><dt>No account, no analytics</dt><dd>No sign-up, no tracking, no remote code. Test data is generated locally.</dd></div>
+          <div class="claim"><dt>Never your secrets</dt><dd>The Personal persona never fills passwords, card numbers or checkboxes. Presets never store passwords or card fields.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </div>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="num">05 / FAQ</span>
+        <h2>Questions</h2>
+      </div>
+      <div class="faq">
+        <div>
+          <details><summary>Does it work in Brave, Edge and Arc?</summary><p>Yes. Fillwright is a standard Chrome extension, so it installs from the Chrome Web Store in any Chromium-based browser. Firefox and Safari aren’t supported yet.</p></details>
+          <details><summary>Is it free?</summary><p>Yes. Fillwright is free to install and use.</p></details>
+          <details><summary>Will the test emails reach real inboxes?</summary><p>By default they use example.com, a domain reserved for documentation that never receives mail. If your app sends verification emails, set your own catch-all domain in Settings.</p></details>
+          <details><summary>Why does it say it can’t run on some pages?</summary><p>Browsers don’t let any extension touch their own pages: settings, the extensions page, and the web stores. Everywhere else, click into a form and press the shortcut.</p></details>
+          <details><summary>Can it fill forms inside iframes from another domain?</summary><p>Yes, once you allow it in Settings → Permissions. It’s off by default so Fillwright only needs access to the page you click on.</p></details>
+          <details><summary>Is the Injection set safe to use?</summary><p>It types well-known test strings into your form; it never runs them. Use it on apps you own or are hired to test.</p></details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="waitlist">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="num">06 / Next</span>
+        <h2>Job seeker and data-entry personas are next.</h2>
+      </div>
+      <div class="wl">
+        <p>Leave your email and the persona you want. One email when it ships — nothing else.</p>
+        <!-- Set data-endpoint to your form backend (e.g. https://formspree.io/f/xxxx). -->
+        <form id="waitlist-form" data-endpoint="">
+          <label class="sr-only" for="wl-email">Email</label>
+          <div class="row">
+            <input class="in" id="wl-email" type="email" name="email" placeholder="you@example.com" required autocomplete="email">
+            <select class="in" name="persona" aria-label="Persona">
+              <option value="jobs">Job seeker</option>
+              <option value="dataEntry">Data entry</option>
+              <option value="launch">Just the launch</option>
+            </select>
+          </div>
+          <button class="btn btn-ink" type="submit">Join the waitlist</button>
+          <p id="waitlist-msg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#"><span class="mark" aria-hidden="true"></span>Fillwright</a>
+    <nav aria-label="Footer">
+      <a href="privacy.html">Privacy policy</a>
+      <a href="#faq">FAQ</a>
+      <a data-store data-waitlist="launch" href="#waitlist">Chrome Web Store</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  // Paste the Chrome Web Store URL here once the listing is live.
+  const STORE_URL = "";
+  document.querySelectorAll("[data-store]").forEach((a) => {
+    if (STORE_URL) {
+      a.href = STORE_URL; a.target = "_blank"; a.rel = "noopener"; a.removeAttribute("data-waitlist");
+    } else if (a.dataset.prelaunch) {
+      a.textContent = a.dataset.prelaunch;
+    }
+  });
+</script>
+<script src="assets/fillwright-demo.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+.toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--rule);
+  position: sticky;
+  top: 0;
+  background: var(--paper);
+  z-index: 2;
+}
+.toc a { font: 500 11px/1 var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); text-decoration: none; }
+.toc a:hover { color: var(--accent); }
+
+section { scroll-margin-top: 48px; }
+section h2.part { margin-top: 40px; }
+
+.profile { border: 1px solid var(--rule); background: #fbfaf6; padding: 14px 16px 16px; margin-bottom: 14px; }
+.profile-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+.row-actions { display: flex; gap: 4px; }
+.row-actions .btn-ghost, .actions .btn-ghost.danger, td .btn-ghost { font: 500 11px/1 var(--mono); letter-spacing: 0.05em; text-transform: uppercase; }
+.danger { color: var(--accent); }
+
+.table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.table th { text-align: left; font: 500 10.5px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); padding: 0 8px 8px 0; border-bottom: 1px solid var(--ink); }
+.table td { padding: 8px 8px 8px 0; border-bottom: 1px dashed var(--rule); }
+.mono { font-family: var(--mono); font-size: 12px; }
+
+.keys { display: grid; grid-template-columns: max-content auto; gap: 10px 24px; margin: 0; align-items: center; }
+.keys dt { color: var(--ink-2); }
+.keys dd { margin: 0; }
+
+a { color: var(--ink); }
+
+.saved {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  background: var(--ink);
+  color: var(--paper);
+  font: 500 12px/1 var(--mono);
+  padding: 10px 14px;
+  border-left: 3px solid var(--accent);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.15s, transform 0.15s;
+  pointer-events: none;
+}
+.saved.on { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .saved { transition: none; } }
+
+.grow { flex: 1; min-width: 260px; }
+#perm .inline { align-items: center; }
+.hidden-sites { margin-top: 16px; }
+.hidden-sites ul { list-style: none; margin: 8px 0 0; padding: 0; }
+.hidden-sites li { display: flex; gap: 12px; align-items: center; padding: 4px 0; border-bottom: 1px dashed var(--rule); }
+.hidden-sites .btn-ghost { font: 500 11px/1 var(--mono); letter-spacing: .05em; text-transform: uppercase; }

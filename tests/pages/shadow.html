@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Shadow</title></head><body>
+<signup-card></signup-card>
+<script>
+customElements.define("signup-card", class extends HTMLElement {
+  constructor(){ super(); const r=this.attachShadow({mode:"open"});
+    r.innerHTML = `<form id="f"><label for="n">Full name</label><input id="n" name="fullname">
+      <label>Email <input type="email" name="email"></label>
+      <nested-field></nested-field></form>`; }
+});
+customElements.define("nested-field", class extends HTMLElement {
+  constructor(){ super(); const r=this.attachShadow({mode:"open"}); r.innerHTML = `<label>Phone number <input name="phone" type="tel"></label>`; }
+});
+</script></body></html>
