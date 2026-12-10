@@ -77,27 +77,53 @@ const NEEDS: Partial<Record<FieldKind, (p: Profile) => string>> = {
 };
 
 // Forms change (multi-step flows), so a verdict is reused for a few seconds only.
-let formCache = new WeakMap<Node, { ok: boolean; t: number }>();
+let formCache = new WeakMap<Node, { ok: boolean; fields: Set<Element>; t: number }>();
+// Forms where the person dismissed the button (Escape or typing by hand).
+// It stays away from them until the page reloads.
+const dismissed = new WeakSet<Node>();
 
-/** True when the focused field's form has at least two fields this persona can really fill. */
+const LOGIN_KINDS = new Set<FieldKind>(["email", "username", "password", "passwordConfirm"]);
+const MIN_FIELDS = 3;
+
+function formKey(el: HTMLElement): Node {
+  return (el as HTMLInputElement).form ?? el.closest("form") ?? el.getRootNode();
+}
+
+/**
+ * True when the focused field is one this persona fills, and its form has at least
+ * three such fields that aren't only a login (email/username/password). Sign-in
+ * boxes, newsletter boxes and two-field widgets never get the button.
+ */
 function worthIt(el: HTMLElement): boolean {
-  const key: Node = (el as HTMLInputElement).form ?? el.closest("form") ?? el.getRootNode();
-  const cached = formCache.get(key);
-  if (cached && Date.now() - cached.t < 3000) return cached.ok;
-  let ok = false;
-  try {
-    const { fields } = collect("focused");
-    if (state.persona === "qa") {
-      ok = fields.filter((f) => f.control !== "checkbox").length >= 2;
-    } else if (state.profile) {
-      const p = state.profile;
-      ok = fields.filter((f) => !isCombobox(f.el) && !!NEEDS[f.kind]?.(p)).length >= 2;
+  const key = formKey(el);
+  if (dismissed.has(key)) return false;
+  let verdict = formCache.get(key);
+  if (!verdict || Date.now() - verdict.t >= 3000) {
+    let ok = false;
+    let useful: Set<Element> = new Set();
+    try {
+      const { fields } = collect("focused");
+      const candidates =
+        state.persona === "qa"
+          ? fields.filter(
+              (f) =>
+                f.control !== "checkbox" &&
+                !(f.el instanceof HTMLTextAreaElement) &&
+                !["password", "passwordConfirm", "message", "subject"].includes(f.kind),
+            )
+          : state.profile
+            ? fields.filter((f) => !isCombobox(f.el) && !!NEEDS[f.kind]?.(state.profile!))
+            : [];
+      useful = new Set(candidates.map((f) => f.el));
+      const beyondLogin = candidates.filter((f) => !LOGIN_KINDS.has(f.kind)).length;
+      ok = candidates.length >= MIN_FIELDS && beyondLogin >= 2;
+    } catch {
+      ok = false;
     }
-  } catch {
-    ok = false;
+    verdict = { ok, fields: useful, t: Date.now() };
+    formCache.set(key, verdict);
   }
-  formCache.set(key, { ok, t: Date.now() });
-  return ok;
+  return verdict.ok && verdict.fields.has(el);
 }
 
 function fillable(root: ParentNode): number {
@@ -106,17 +132,18 @@ function fillable(root: ParentNode): number {
   ).length;
 }
 
-function eligible(el: EventTarget | null): el is HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement {
-  if (!(el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement || el instanceof HTMLSelectElement)) return false;
+function eligible(el: EventTarget | null): el is HTMLInputElement | HTMLSelectElement {
+  // Text areas are messages and comments, never personal details.
+  if (!(el instanceof HTMLInputElement || el instanceof HTMLSelectElement)) return false;
   if (el.closest(`[${UI_ATTR}]`) || el.disabled) return false;
-  if ((el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement) && el.readOnly) return false;
+  if (el instanceof HTMLInputElement && el.readOnly) return false;
   if (el instanceof HTMLInputElement && !TEXTY.has(el.type)) return false;
   if (isCombobox(el)) return false;
   if ((el.getAttribute("autocomplete") ?? "").includes("one-time-code")) return false;
   const sig = `${el.getAttribute("name") ?? ""} ${el.id} ${el.getAttribute("placeholder") ?? ""} ${el.getAttribute("aria-label") ?? ""}`;
   if (SKIP_SIG.test(sig) || el.closest("[role=search]")) return false;
   const scope: ParentNode = el.form ?? el.closest("form") ?? (el.getRootNode() as ParentNode);
-  return fillable(scope) >= 2;
+  return fillable(scope) >= MIN_FIELDS;
 }
 
 /* ---------------- UI ---------------- */
@@ -286,12 +313,16 @@ function start() {
     },
     true,
   );
-  // Typing by hand means the person isn't using us right now.
+  // Typing by hand or pressing Escape means the person doesn't want us on this form.
+  const dismiss = () => {
+    if (target) dismissed.add(formKey(target));
+    hide();
+  };
   document.addEventListener("input", (e) => {
-    if (e.isTrusted && target && e.target === target && !busy) hide();
+    if (e.isTrusted && target && e.target === target && !busy) dismiss();
   }, true);
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") hide();
+    if (e.key === "Escape" && target && !busy) dismiss();
   }, true);
   addEventListener("scroll", schedule, true);
   addEventListener("resize", schedule);

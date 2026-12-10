@@ -352,6 +352,39 @@ current = "On-page Fill button";
   await p2.waitForTimeout(250);
   check("no button on search box", (await p2.locator("#fillwright-inline >> button.fill").count()) === 0);
   await p2.close();
+  // Login forms, two-field widgets and message boxes never get the button
+  const lg = await open("http://localhost:8123/login.html");
+  for (const persona of ["personal", "qa"]) {
+    await sw.evaluate(async (active) => {
+      const { settings } = await chrome.storage.local.get("settings");
+      await chrome.storage.local.set({ settings: { ...settings, active } });
+    }, persona);
+    await lg.waitForTimeout(150);
+    for (const sel of ["[name=email]", "[name=password]", "[name=name]", "[name=message]"]) {
+      await lg.click(sel);
+      await lg.waitForTimeout(250);
+      check(`no button on ${sel} (${persona})`, (await lg.locator("#fillwright-inline >> button.fill").count()) === 0);
+    }
+  }
+  await sw.evaluate(async () => {
+    const { settings } = await chrome.storage.local.get("settings");
+    await chrome.storage.local.set({ settings: { ...settings, active: "personal" } });
+  });
+  await lg.close();
+  // Escape (or typing) dismisses it for that form until reload
+  const dm = await open(URL_);
+  await dm.click("[name=first_name]");
+  await dm.waitForSelector("#fillwright-inline >> button.fill", { timeout: 3000 }).catch(() => null);
+  check("button shows before dismissing", (await dm.locator("#fillwright-inline >> button.fill").count()) === 1);
+  await dm.keyboard.press("Escape");
+  await dm.click("[name=last_name]");
+  await dm.waitForTimeout(250);
+  check("stays away after Escape", (await dm.locator("#fillwright-inline >> button.fill").count()) === 0);
+  await dm.reload();
+  await dm.click("[name=last_name]");
+  await dm.waitForSelector("#fillwright-inline >> button.fill", { timeout: 3000 }).catch(() => null);
+  check("back after reload", (await dm.locator("#fillwright-inline >> button.fill").count()) === 1);
+  await dm.close();
   await page.close();
 }
 
