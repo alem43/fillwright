@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Hidden-field autofill traps</title>
+<style>
+  body{font:14px sans-serif;padding:20px;margin:0}
+  label{display:block;margin:6px 0}
+  .far-right{position:absolute;left:9999px;top:40px}
+  .tiny{width:1px;height:1px;overflow:hidden}
+  .clipped{clip-path:inset(50%)}
+  .cover-wrap{position:relative}
+  .cover{position:absolute;inset:0;background:#fff;z-index:2}
+  .float{position:relative}
+  .float label{position:absolute;left:8px;top:4px;margin:0;color:#888}
+  .below{margin-top:1400px}
+</style></head><body>
+<form id="f">
+  <label>First name <input name="first_name" id="first"></label>
+  <label>Email <input type="email" name="email" id="email"></label>
+  <div class="far-right"><label>Phone <input name="phone" id="trap-right"></label></div>
+  <div class="tiny"><label>Street address <input name="address1" id="trap-tiny"></label></div>
+  <label class="clipped">City <input name="city" id="trap-clip"></label>
+  <div class="cover-wrap"><label>Postal code <input name="zip" id="trap-cover"></label><div class="cover"></div></div>
+  <div class="float"><input name="last_name" id="last" style="padding:18px 8px 4px"><label for="last">Last name</label></div>
+  <div class="below"><label>Birth date <input type="date" name="dob" id="below"></label></div>
+</form>
+</body></html>

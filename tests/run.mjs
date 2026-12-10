@@ -269,6 +269,29 @@ current = "demoqa-like form · personal";
 }
 
 /* ------------------------------------------------------------------ */
+current = "Hidden-field traps · personal";
+{
+  const URL_ = "http://localhost:8123/exfil.html";
+  const page = await open(URL_);
+  const profile = {
+    id: "p3", label: "Me", firstName: "Alem", lastName: "Begunić", email: "alem@example.org", phone: "+387 61 234 5678",
+    username: "", company: "", jobTitle: "", website: "", street: "Ulica 1", address2: "", city: "Tešanj", state: "", zip: "74260",
+    country: "BA", birthDate: "1999-04-07", gender: "male",
+  };
+  const r = await act(URL_, { kind: "fill", request: { action: "fill", mode: "personal", profile, overwrite: true } });
+  check("ok", r.ok, JSON.stringify(r));
+  check("visible first name filled", (await val(page, "#first")) === "Alem");
+  check("visible email filled", (await val(page, "#email")) === "alem@example.org");
+  check("floating-label field filled", (await val(page, "#last")) === "Begunić", await val(page, "#last"));
+  check("below-the-fold field filled", (await val(page, "#below")) === "1999-04-07", await val(page, "#below"));
+  check("far-right field empty", (await val(page, "#trap-right")) === "", await val(page, "#trap-right"));
+  check("1px overflow box empty", (await val(page, "#trap-tiny")) === "", await val(page, "#trap-tiny"));
+  check("clip-path field empty", (await val(page, "#trap-clip")) === "", await val(page, "#trap-clip"));
+  check("covered field empty", (await val(page, "#trap-cover")) === "", await val(page, "#trap-cover"));
+  await page.close();
+}
+
+/* ------------------------------------------------------------------ */
 current = "On-page Fill button";
 {
   await sw.evaluate(async () => {

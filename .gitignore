@@ -5,3 +5,6 @@ site/
 .gen/
 shots/
 out/
+
+# Release archive: build it, upload it, don't commit it
+*.zip

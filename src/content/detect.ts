@@ -79,10 +79,78 @@ function isRendered(el: Element): boolean {
   if (style.display === "none" || style.visibility === "hidden" || style.visibility === "collapse") return false;
   const rect = el.getBoundingClientRect();
   if (rect.width < 2 || rect.height < 2) return false;
-  if (rect.right + window.scrollX < 0 || rect.bottom + window.scrollY < 0) return false;
+  // Horizontally outside the viewport (left:-9999px or left:9999px). Forms don't
+  // scroll sideways; fields parked there exist only to collect autofilled data.
+  // Below the fold is fine: users scroll down to long forms.
+  if (rect.right <= 0 || rect.left >= window.innerWidth) return false;
+  if (rect.bottom + window.scrollY < 0) return false;
   if (parseFloat(style.opacity) === 0) return false;
+  if (style.clipPath !== "none" || (style.clip !== "auto" && style.clip !== "")) return false;
   if (el.closest("[aria-hidden='true'], [inert]")) return false;
+  if (clippedByAncestor(el, rect)) return false;
+  if (coveredByOtherElement(el, rect)) return false;
   return true;
+}
+
+/** Parent of `el`, crossing shadow roots. */
+function parentAcrossShadow(el: Element): Element | null {
+  if (el.parentElement) return el.parentElement;
+  const root = el.getRootNode();
+  return root instanceof ShadowRoot ? root.host : null;
+}
+
+/**
+ * True when an ancestor that clips its content (overflow other than visible, or a
+ * clip-path / opacity 0) leaves less than 2px of the element showing. Catches
+ * fields hidden in 1px boxes or scrolled out of an overflow:hidden container.
+ */
+function clippedByAncestor(el: Element, rect: DOMRect): boolean {
+  let left = rect.left, top = rect.top, right = rect.right, bottom = rect.bottom;
+  for (let p = parentAcrossShadow(el); p && p !== document.documentElement; p = parentAcrossShadow(p)) {
+    const ps = getComputedStyle(p);
+    if (parseFloat(ps.opacity) === 0 || ps.clipPath !== "none") return true;
+    const clipsX = ps.overflowX !== "visible";
+    const clipsY = ps.overflowY !== "visible";
+    if (!clipsX && !clipsY) continue;
+    // The page's own scroller clips nothing the user can't scroll to.
+    if (p === document.body || p === document.scrollingElement) continue;
+    const pr = p.getBoundingClientRect();
+    if (clipsX) { left = Math.max(left, pr.left); right = Math.min(right, pr.right); }
+    if (clipsY) { top = Math.max(top, pr.top); bottom = Math.min(bottom, pr.bottom); }
+    if (right - left < 2 || bottom - top < 2) return true;
+  }
+  return false;
+}
+
+/**
+ * True when another element is painted over the middle of the field, e.g. an
+ * opaque box hiding an input. Only checked inside the viewport, where hit-testing
+ * works. Labels of the field (floating labels) and its own children don't count.
+ */
+function coveredByOtherElement(el: Element, rect: DOMRect): boolean {
+  const y = rect.top + rect.height / 2;
+  if (y < 0 || y >= window.innerHeight) return false;
+  const root = el.getRootNode() as Document | ShadowRoot;
+  const labels = "labels" in el ? Array.from((el as HTMLInputElement).labels ?? []) : [];
+  const wrapper = el.parentElement;
+  const isCover = (x: number) => {
+    if (x < 0 || x >= window.innerWidth) return false;
+    const hit = root.elementFromPoint?.(x, y) ?? null;
+    if (!hit || hit === el || el.contains(hit) || hit.contains(el)) return false;
+    // Fillwright's own overlays (on-page button, toast, inspect) sit on top of fields.
+    if (hit.closest("[id^='fillwright-']")) return false;
+    if (labels.some((l) => l === hit || l.contains(hit))) return false;
+    // Decorations inside the field's own wrapper (icons, placeholders) are part of
+    // the control unless they paint an opaque box over it.
+    if (wrapper && wrapper.contains(hit)) {
+      const hs = getComputedStyle(hit);
+      if (hs.backgroundColor === "rgba(0, 0, 0, 0)" || parseFloat(hs.opacity) < 0.1) return false;
+    }
+    return true;
+  };
+  // Covered only if the middle and both sides are hidden, so a field partly under
+  // a sticky header or an icon still counts as visible.
+  return [0.25, 0.5, 0.75].every((f) => isCover(rect.left + rect.width * f));
 }
 
 function isVisible(el: FillableEl): boolean {

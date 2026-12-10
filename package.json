@@ -1,8 +1,10 @@
 {
   "name": "fillwright",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "private": true,
+  "description": "Chrome extension that fills forms in one click, plus its landing page.",
+  "author": "Alem Begunić",
+  "license": "ISC",
   "scripts": {
     "test": "node tests/run.mjs",
     "build": "node build.mjs",
@@ -10,9 +12,9 @@
     "dev": "node build.mjs --watch",
     "typecheck": "tsc"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "dependencies": {
+    "@faker-js/faker": "^10.6.0"
+  },
   "devDependencies": {
     "@fontsource/ibm-plex-sans": "^5.3.1",
     "@fontsource/saira": "^5.3.1",
@@ -22,8 +24,5 @@
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "typescript": "^7.0.2"
-  },
-  "dependencies": {
-    "@faker-js/faker": "^10.6.0"
   }
 }
