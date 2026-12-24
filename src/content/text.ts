@@ -12,7 +12,6 @@ const SPECIAL: Record<string, string> = {
   ı: "i",
 };
 
-/** ASCII-fold: "Đorđević" -> "Djordjevic". */
 export function fold(s: string): string {
   return s
     .replace(/[đĐßłŁøØæÆœı]/g, (c) => SPECIAL[c] ?? c)
@@ -20,10 +19,6 @@ export function fold(s: string): string {
     .replace(/[̀-ͯ]/g, "");
 }
 
-/**
- * Normalize an attribute/label for keyword matching.
- * "billingFirst_Name[0]" -> " billing first name 0 "
- */
 export function norm(s: string | null | undefined): string {
   if (!s) return "";
   const spaced = s

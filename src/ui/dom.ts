@@ -1,7 +1,6 @@
 type Attrs = Record<string, string | number | boolean | EventListener | undefined | null>;
 type Child = Node | string | number | false | null | undefined;
 
-/** Tiny hyperscript helper. Strings are always text nodes, never HTML. */
 export function h<K extends keyof HTMLElementTagNameMap>(
   tag: K,
   attrs: Attrs = {},

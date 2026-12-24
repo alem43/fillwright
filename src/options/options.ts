@@ -27,8 +27,6 @@ function flash(msg: string) {
   (flash as unknown as { t?: number }).t = window.setTimeout(() => el.classList.remove("on"), 1400);
 }
 
-/* ---------------- personas ---------------- */
-
 function renderPersonas() {
   const box = $("#personas");
   box.replaceChildren(
@@ -75,8 +73,6 @@ function renderPersonas() {
     ),
   );
 }
-
-/* ---------------- QA ---------------- */
 
 function renderQa() {
   const box = $("#qa");
@@ -132,8 +128,6 @@ function renderQa() {
     ),
   );
 }
-
-/* ---------------- profiles ---------------- */
 
 function renderProfiles() {
   const box = $("#profiles-list");
@@ -237,8 +231,6 @@ function renderProfiles() {
   );
 }
 
-/* ---------------- presets ---------------- */
-
 async function renderPresets() {
   const all = await getAllPresets();
   const box = $("#presets");
@@ -287,8 +279,6 @@ async function renderPresets() {
     ),
   );
 }
-
-/* ---------------- on-page button & permissions ---------------- */
 
 async function renderPermissions() {
   const has = await chrome.permissions.contains(ALL_SITES);
@@ -381,8 +371,6 @@ async function renderPermissions() {
       ),
   ));
 }
-
-/* ---------------- data ---------------- */
 
 function setupData() {
   $("#export").addEventListener("click", async () => {

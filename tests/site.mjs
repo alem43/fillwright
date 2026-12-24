@@ -1,4 +1,3 @@
-// Website checks: demo works with the real engine, no console errors, screenshots.
 import { chromium } from "playwright";
 import { spawn } from "node:child_process";
 import { readFile } from "node:fs/promises";
@@ -14,7 +13,6 @@ async function page(vp) {
   const errors = [];
   p.on("pageerror", (e) => errors.push(e.message));
   p.on("console", (m) => m.type() === "error" && !/Failed to load resource/.test(m.text()) && errors.push(m.text()));
-  // Serve fontsource CSS/woff2 locally (the sandbox has no CDN access).
   await p.route("https://cdn.jsdelivr.net/npm/@fontsource/**", async (route) => {
     const url = new URL(route.request().url());
     const m = url.pathname.match(/@fontsource\/([^@]+)@5\/(.+)$/);
@@ -34,7 +32,6 @@ await p.route("https://formspree.io/**", (route) => {
   posted = route.request().postDataJSON();
   route.fulfill({ status: 200, contentType: "application/json", body: '{"ok":true}' });
 });
-// My details (default tab)
 await p.click("[data-demo=personal]");
 const v = (sel) => p.$eval(`#demo-form ${sel}`, (e) => e.value);
 check("personal: first name", (await v("[name=firstName]")) === "Lejla");
@@ -46,7 +43,6 @@ check("personal: password left alone", (await v("[name=password]")) === "");
 check("personal: terms left alone", !(await p.$eval("#demo-form [name=terms]", (e) => e.checked)));
 await p.click("[data-demo=reset]");
 check("clear form", (await v("[name=firstName]")) === "");
-// floating button
 await p.click("#demo-form [name=email]");
 await p.waitForTimeout(100);
 check("floating button shows", await p.$eval(".fwb", (e) => !e.hidden));
@@ -55,7 +51,6 @@ check("floating button above field", pos.b <= pos.t, JSON.stringify(pos));
 await p.click(".fwb .go");
 check("floating button fills", (await v("[name=email]")) === "lejla.begic@example.com");
 await p.screenshot({ path: "shots/site-hero.png" });
-// Developer tab
 await p.click("[data-tab=qa]");
 await p.click("[data-demo=fill]");
 const email = await v("[name=email]");
@@ -72,7 +67,6 @@ check("invalid caught", (await p.textContent("#demo-validation")).includes("caug
 await p.click("[data-pane=qa] [data-demo=inspect]");
 check("inspect overlay", (await p.$eval("#fillwright-inspect", (h) => h.shadowRoot.querySelectorAll(".b").length)) >= 10);
 await p.keyboard.press("Escape");
-// waitlist
 await p.click('[data-waitlist="jobs"]').catch(() => {});
 await p.fill("#wl-email", "a@b.co");
 await p.selectOption("#waitlist-form [name=persona]", "jobs");

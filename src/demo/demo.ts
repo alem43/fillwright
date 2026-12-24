@@ -37,14 +37,12 @@ export async function demoFill(request: FillRequest): Promise<FillResult> {
   return res;
 }
 
-// Messages from the onboarding page that embeds this form.
 window.addEventListener("message", async (e) => {
   if (e.origin !== location.origin || e.data?.type !== "fw-demo") return;
   const res = await demoFill(e.data.request as FillRequest);
   (e.source as Window | null)?.postMessage({ type: "fw-demo-done", res }, { targetOrigin: location.origin });
 });
 
-// Show validation results on submit, so edge cases are visible.
 const form = $("#demo-form") as HTMLFormElement;
 pinForm(form);
 form.addEventListener("submit", (e) => {
@@ -68,7 +66,6 @@ form.addEventListener("reset", () => {
   $("#demo-output").textContent = "";
 });
 
-// Standalone practice page: show its own controls (extensions can't run on extension pages).
 if (window.top === window) {
   document.body.classList.add("standalone");
   const bar = $("#demo-bar");

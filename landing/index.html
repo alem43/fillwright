@@ -34,8 +34,6 @@ a{color:inherit}
 .label{font:600 12.5px/1.2 var(--sans);color:var(--ink-2)}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-/* buttons */
-/* buttons are keys: hard bottom edge that presses in */
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 18px;border:1.5px solid var(--ink);border-bottom-width:5px;border-radius:9px;background:var(--sheet);color:var(--ink);font:600 15px/1 var(--sans);text-decoration:none;cursor:pointer;white-space:nowrap;transition:transform .06s ease-out,border-bottom-width .06s ease-out}
 .btn:hover{background:#fff}
 .btn:active{transform:translateY(3px);border-bottom-width:2px}
@@ -47,7 +45,6 @@ a{color:inherit}
 .btn[disabled]{opacity:.5;cursor:default}
 @media (prefers-reduced-motion:reduce){.btn{transition:none}}
 
-/* header */
 .top{border-bottom:1px solid var(--ink)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:24px}
 .brand{display:flex;align-items:center;gap:10px;font:400 23px/1 var(--display);text-decoration:none;letter-spacing:-.01em}
@@ -59,7 +56,6 @@ a{color:inherit}
 .nav a.btn:hover{color:#fff}
 @media (max-width:860px){.nav a:not(.btn){display:none}}
 
-/* hero */
 .hero{padding-top:64px}
 .hero h1{font:400 clamp(44px,7.2vw,100px)/.98 var(--display);letter-spacing:-.04em;margin:0}
 .hero h1 em{font-style:normal;background:linear-gradient(var(--accent),var(--accent)) 0 96%/100% .1em no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone}
@@ -70,7 +66,6 @@ a{color:inherit}
 .ctas .note{flex-basis:100%;text-align:right;font:400 12.5px/1.4 var(--sans);color:var(--ink-2)}
 @media (max-width:760px){.hero-sub{grid-template-columns:1fr;gap:22px}.ctas{justify-content:flex-start}.ctas .note{text-align:left}}
 
-/* demo */
 .demo{margin:56px 0 0;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr);border:1px solid var(--ink);background:var(--sheet)}
 .demo-form{padding:26px 30px 24px;border-right:1px solid var(--ink)}
 .demo-form .head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:16px}
@@ -113,7 +108,6 @@ a{color:inherit}
 @media (max-width:900px){.demo{grid-template-columns:1fr}.demo-form{border-right:0;border-bottom:1px solid var(--ink)}}
 @media (max-width:520px){.fgrid{grid-template-columns:1fr}.f.s2{grid-column:auto}.demo-form{padding:20px 16px}}
 
-/* sections */
 section{padding:96px 0 0}
 .sec-head{display:grid;grid-template-columns:120px minmax(0,1fr);gap:24px;border-top:2px solid var(--ink);padding-top:16px;margin-bottom:40px}
 .sec-head .num{font:500 13px/1.6 var(--sans);color:var(--accent);}
@@ -121,7 +115,6 @@ section{padding:96px 0 0}
 .sec-head p{grid-column:2;margin:14px 0 0;max-width:58ch;color:var(--ink-2);font-size:17px}
 @media (max-width:700px){.sec-head{grid-template-columns:1fr;gap:10px}.sec-head p{grid-column:1}}
 
-/* personas */
 .personas{display:grid;grid-template-columns:120px minmax(0,1fr);gap:24px}
 .personas ol{list-style:none;margin:0;padding:0;grid-column:2;border-top:1px solid var(--rule)}
 .personas li{display:grid;grid-template-columns:200px minmax(0,1fr) 190px;gap:24px;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--rule)}
@@ -132,7 +125,6 @@ section{padding:96px 0 0}
 .tag a{color:var(--accent)}
 @media (max-width:860px){.personas{grid-template-columns:1fr}.personas ol{grid-column:1}.personas li{grid-template-columns:1fr;gap:6px}.tag{justify-self:start}}
 
-/* QA features: dense two-column */
 .features{display:grid;grid-template-columns:120px repeat(2,minmax(0,1fr));gap:0 48px}
 .features>div{grid-column:2/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px}
 .feat{padding:22px 0 26px;border-top:1px solid var(--rule)}
@@ -141,7 +133,6 @@ section{padding:96px 0 0}
 .feat code{font:400 13px var(--sans);background:var(--paper-2);padding:1px 5px}
 @media (max-width:860px){.features{grid-template-columns:1fr}.features>div{grid-column:1;grid-template-columns:1fr}}
 
-/* edge table */
 .edge{width:100%;border-collapse:collapse;margin-top:48px}
 .edge caption{text-align:left;padding-bottom:12px}
 .edge th{text-align:left;font:600 13px/1 var(--sans);color:var(--ink-2);padding:0 16px 10px 0;border-bottom:1px solid var(--ink)}
@@ -152,7 +143,6 @@ section{padding:96px 0 0}
 .edge td:nth-child(4){color:var(--ink-2);font-size:14.5px}
 @media (max-width:760px){.edge td:nth-child(4),.edge th:nth-child(4){display:none}}
 
-/* keys */
 .keys{display:grid;grid-template-columns:120px repeat(3,minmax(0,1fr));gap:0 32px}
 .key{grid-column:auto;border-top:1px solid var(--rule);padding-top:18px}
 .key:first-of-type{grid-column:2}
@@ -162,7 +152,6 @@ section{padding:96px 0 0}
 .key strong{color:var(--ink);font-weight:600}
 @media (max-width:860px){.keys{grid-template-columns:1fr;gap:24px}.key:first-of-type{grid-column:auto}}
 
-/* privacy: inverted band */
 .band{margin-top:96px;background:var(--ink);color:var(--paper);padding:88px 0 92px}
 .band .sec-head{border-top-color:var(--paper);margin-bottom:48px}
 .band .sec-head .num{color:var(--accent-on-ink)}
@@ -176,7 +165,6 @@ section{padding:96px 0 0}
 .claim code{font:400 13px var(--sans);color:var(--paper)}
 @media (max-width:860px){.claims{grid-template-columns:1fr}.claims>dl{grid-column:1;grid-template-columns:1fr}}
 
-/* faq */
 .faq{display:grid;grid-template-columns:120px minmax(0,1fr);gap:24px}
 .faq>div{grid-column:2;border-top:1px solid var(--rule)}
 .faq details{border-bottom:1px solid var(--rule)}
@@ -187,7 +175,6 @@ section{padding:96px 0 0}
 .faq details p{margin:0 0 20px;max-width:64ch;color:var(--ink-2)}
 @media (max-width:700px){.faq{grid-template-columns:1fr}.faq>div{grid-column:1}}
 
-/* waitlist */
 .wl{display:grid;grid-template-columns:120px minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
 .wl form{padding-left:24px}
 .wl>p{grid-column:2;margin:0;font-size:18px}
@@ -197,7 +184,6 @@ section{padding:96px 0 0}
 @media (max-width:860px){.wl form{padding-left:0}.wl{grid-template-columns:1fr}.wl>p,.wl form{grid-column:1}.wl .row{grid-template-columns:1fr}}
 
 
-/* panel tabs + details card */
 .ptabs{display:flex;gap:18px;padding:0 18px;border-bottom:1px solid var(--ink)}
 .ptabs button{all:unset;cursor:pointer;padding:12px 0 9px;font:600 13px/1 var(--sans);color:var(--ink-2);border-bottom:3px solid transparent;margin-bottom:-1px}
 .ptabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--accent)}
@@ -208,14 +194,12 @@ section{padding:96px 0 0}
 .sample{font:400 11.5px/1.4 var(--sans);color:var(--ink-2);margin:8px 0 0}
 .tip{font-size:13px;color:var(--ink-2);margin:12px 0 0}
 [hidden]{display:none!important}
-/* floating fill button (same look as in the extension) */
 .fwb{position:absolute;z-index:5;display:flex;filter:drop-shadow(0 2px 6px rgba(22,21,15,.18))}
 .fwb button{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 11px;background:var(--ink);color:#fbfaf6;font:600 12.5px/1 var(--sans);border:1.5px solid var(--ink);border-bottom-width:3px}
 .fwb .go{border-radius:7px 0 0 7px}.fwb .x{border-radius:0 7px 7px 0;border-left:1px solid #3a382f;color:#b9b3a4;padding:0 9px}
 .fwb .m{width:11px;height:11px;background:linear-gradient(var(--accent),var(--accent)) left bottom/60% 3px no-repeat,#fbfaf6}
 .demo-form{position:relative}
 
-/* how it works */
 .steps{display:grid;grid-template-columns:120px repeat(3,minmax(0,1fr));gap:0 24px}
 .step+.step{padding-left:8px}
 .step{border-top:1px solid var(--rule);padding-top:18px}
@@ -226,7 +210,6 @@ section{padding:96px 0 0}
 .step kbd,.lists kbd{font:500 12px/1 var(--sans);padding:3px 6px;border:1px solid var(--ink);border-bottom-width:2px;border-radius:4px;background:var(--sheet);color:var(--ink)}
 @media (max-width:860px){.steps{grid-template-columns:1fr;gap:24px}.step:first-of-type{grid-column:auto}.step+.step{padding-left:0}}
 
-/* gets right / leaves alone */
 .lists{display:grid;grid-template-columns:120px repeat(2,minmax(0,1fr));gap:0 24px}
 .lists>div+div{padding-left:24px}
 .lists>div:first-of-type{grid-column:2}
@@ -506,7 +489,6 @@ footer nav a:hover{color:var(--accent)}
 </footer>
 
 <script>
-  // Paste the Chrome Web Store URL here once the listing is live.
   const STORE_URL = "";
   document.querySelectorAll("[data-store]").forEach((a) => {
     if (STORE_URL) {

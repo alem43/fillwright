@@ -1,5 +1,3 @@
-// End-to-end tests: loads the test build into Chrome and drives the real background worker.
-// Usage: node build.mjs --test && node tests/run.mjs [--shots]
 import { chromium } from "playwright";
 import { spawn } from "node:child_process";
 import { mkdtemp, mkdir } from "node:fs/promises";
@@ -65,7 +63,6 @@ const checked = (page, sel) => page.$eval(sel, (el) => el.checked);
 
 const QA = { action: "fill", mode: "qa", country: "US", emailDomain: "example.com", overwrite: false };
 
-/* ------------------------------------------------------------------ */
 current = "onboarding opens on install";
 {
   await new Promise((r) => setTimeout(r, 800));
@@ -73,7 +70,6 @@ current = "onboarding opens on install";
   check("onboarding tab opened", pages.some((u) => u.endsWith("/onboarding.html")), pages.join(", "));
 }
 
-/* ------------------------------------------------------------------ */
 current = "plain form · QA valid";
 const PLAIN = "http://localhost:8123/plain.html";
 {
@@ -140,18 +136,15 @@ const PLAIN = "http://localhost:8123/plain.html";
   const toast = await page.$eval("#fillwright-toast", (h) => h.shadowRoot.textContent).catch(() => "");
   check("toast shown", /filled \d+ fields/i.test(toast), toast);
 
-  // undo
   const u = await act(PLAIN, { kind: "undo" });
   check("undo ok", u.ok && u.filled > 0, JSON.stringify(u));
   check("undo restored first name", (await val(page, "#fn")) === "");
   check("undo restored terms", !(await checked(page, "#terms")));
   check("undo restored country", (await val(page, "[name=country]")) === "");
 
-  // overwrite
   await act(PLAIN, { kind: "fill", request: { ...QA, overwrite: true } });
   check("overwrite replaces prefilled", (await val(page, "#prefilled")) !== "Keep me");
 
-  // focused form scope
   await act(PLAIN, { kind: "undo" });
   await page.focus("[name=ime]");
   const scoped = await act(PLAIN, { kind: "fill", request: QA });
@@ -160,7 +153,6 @@ const PLAIN = "http://localhost:8123/plain.html";
   await act(PLAIN, { kind: "undo" });
   await page.evaluate(() => document.activeElement?.blur());
 
-  // inspect
   const ins = await act(PLAIN, { kind: "inspect" });
   check("inspect ok", ins.ok && ins.inspected > 20, JSON.stringify(ins));
   const badges = await page.$eval("#fillwright-inspect", (h) => h.shadowRoot.querySelectorAll(".b").length);
@@ -172,7 +164,6 @@ const PLAIN = "http://localhost:8123/plain.html";
   const after = await page.$eval("#fillwright-inspect", (h) => h.shadowRoot.querySelectorAll(".b").length);
   check("inspect closes on Esc", after === 0, String(after));
 
-  // edge cases
   await act(PLAIN, { kind: "fill", request: { ...QA, overwrite: true } });
   const e1 = await act(PLAIN, { kind: "fill", request: { action: "fill", mode: "edge", set: "empty", overwrite: true } });
   check("edge empty ok", e1.ok && e1.filled > 20, JSON.stringify(e1));
@@ -196,7 +187,6 @@ const PLAIN = "http://localhost:8123/plain.html";
     check(`edge ${set} ok`, r.ok && r.filled > 10, JSON.stringify(r));
   }
 
-  // presets
   await act(PLAIN, { kind: "fill", request: { ...QA, overwrite: true } });
   await page.focus("#fn");
   const cap = await act(PLAIN, { kind: "capture", name: "valid signup" });
@@ -211,7 +201,6 @@ const PLAIN = "http://localhost:8123/plain.html";
   check("preset stored by origin", Array.isArray(stored?.["http://localhost:8123"]));
   await page.evaluate(() => document.activeElement?.blur());
 
-  // personal
   const profile = {
     id: "p1", label: "Me", firstName: "Alan", lastName: "Begić", email: "alan@example.org", phone: "061 234 567",
     username: "alanb", company: "Fillwright", jobTitle: "Developer", website: "https://example.org", street: "Titova 1",
@@ -233,7 +222,6 @@ const PLAIN = "http://localhost:8123/plain.html";
   await page.close();
 }
 
-/* ------------------------------------------------------------------ */
 current = "demoqa-like form · personal";
 {
   const URL_ = "http://localhost:8123/demoqa.html";
@@ -268,7 +256,6 @@ current = "demoqa-like form · personal";
   await page.close();
 }
 
-/* ------------------------------------------------------------------ */
 current = "Hidden-field traps · personal";
 {
   const URL_ = "http://localhost:8123/exfil.html";
@@ -291,7 +278,6 @@ current = "Hidden-field traps · personal";
   await page.close();
 }
 
-/* ------------------------------------------------------------------ */
 current = "On-page Fill button";
 {
   await sw.evaluate(async () => {
@@ -326,7 +312,6 @@ current = "On-page Fill button";
   const done = await page.locator("#fillwright-inline >> button.fill").textContent().catch(() => "");
   check("button shows result", /Filled \d+ field/.test(done), done);
   check("password untouched via button", (await val(page, "[name=password]")) === "");
-  // hide on this site
   await page.click("[name=company]");
   await page.locator("#fillwright-inline >> button.x").click();
   await page.waitForTimeout(200);
@@ -336,7 +321,6 @@ current = "On-page Fill button";
   await page.waitForTimeout(200);
   check("stays hidden after ×", (await page.locator("#fillwright-inline >> button.fill").count()) === 0);
   await sw.evaluate(() => chrome.storage.local.set({ inlineHidden: [] }));
-  // non-personal forms never get the button
   const pv = await open("http://localhost:8123/vercel-like.html");
   for (const sel of ["#pn", "#preset", "#rd", "[name=email]"]) {
     await pv.click(sel);
@@ -346,13 +330,11 @@ current = "On-page Fill button";
   const pr = await act("http://localhost:8123/vercel-like.html", { kind: "fill", request: { action: "fill", mode: "personal", profile: { id: "x", label: "", firstName: "Alem", lastName: "B", email: "a@b.co", phone: "", username: "", company: "", jobTitle: "", website: "", street: "", address2: "", city: "", state: "", zip: "", country: "", birthDate: "", gender: "" }, overwrite: true } });
   check("personal fill leaves project name alone", (await val(pv, "#pn")) === "" && (await val(pv, "#preset")) === "Other", JSON.stringify(pr));
   await pv.close();
-  // search box never gets the button
   const p2 = await open("http://localhost:8123/plain.html");
   await p2.click("#site-search");
   await p2.waitForTimeout(250);
   check("no button on search box", (await p2.locator("#fillwright-inline >> button.fill").count()) === 0);
   await p2.close();
-  // Login forms, two-field widgets and message boxes never get the button
   const lg = await open("http://localhost:8123/login.html");
   for (const persona of ["personal", "qa"]) {
     await sw.evaluate(async (active) => {
@@ -371,7 +353,6 @@ current = "On-page Fill button";
     await chrome.storage.local.set({ settings: { ...settings, active: "personal" } });
   });
   await lg.close();
-  // Escape (or typing) dismisses it for that form until reload
   const dm = await open(URL_);
   await dm.click("[name=first_name]");
   await dm.waitForSelector("#fillwright-inline >> button.fill", { timeout: 3000 }).catch(() => null);
@@ -388,7 +369,6 @@ current = "On-page Fill button";
   await page.close();
 }
 
-/* ------------------------------------------------------------------ */
 current = "React controlled form";
 {
   const URL_ = "http://localhost:8123/react.html";
@@ -417,7 +397,6 @@ current = "React controlled form";
   await page.close();
 }
 
-/* ------------------------------------------------------------------ */
 current = "Shadow DOM";
 {
   const URL_ = "http://localhost:8123/shadow.html";
@@ -438,7 +417,6 @@ current = "Shadow DOM";
   await page.close();
 }
 
-/* ------------------------------------------------------------------ */
 current = "Frames";
 {
   const URL_ = "http://localhost:8123/frames.html";
@@ -453,14 +431,12 @@ current = "Frames";
   const u = await act(URL_, { kind: "undo" });
   check("undo across frames", u.ok && (await cross.$eval("[name=city]", (e) => e.value)) === "", JSON.stringify(u));
 
-  // Focused frame: only that frame's form
   await cross.focus("[name=fname]");
   const r2 = await act(URL_, { kind: "fill", request: QA });
   check("focused cross frame only", r2.filled === 2 && (await page.$eval("[name=top_email]", (e) => e.value)) === "", JSON.stringify(r2));
   await page.close();
 }
 
-/* ------------------------------------------------------------------ */
 current = "Strict CSP page";
 {
   const URL_ = "http://localhost:8123/csp.html";
@@ -475,7 +451,6 @@ current = "Strict CSP page";
   await page.close();
 }
 
-/* ------------------------------------------------------------------ */
 current = "Blocked pages";
 {
   const page = await open(`chrome-extension://${extId}/options.html`);
@@ -484,7 +459,6 @@ current = "Blocked pages";
   await page.close();
 }
 
-/* ------------------------------------------------------------------ */
 current = "Countries";
 {
   const URL_ = "http://localhost:8123/plain.html";
@@ -499,7 +473,6 @@ current = "Countries";
   await page.close();
 }
 
-/* ------------------------------------------------------------------ */
 current = "Extension pages render";
 {
   for (const p of ["popup.html", "options.html", "onboarding.html", "demo.html"]) {
@@ -513,7 +486,6 @@ current = "Extension pages render";
     }
     await page.close();
   }
-  // Practice page: standalone fill
   const demo = await open(`chrome-extension://${extId}/demo.html`);
   await demo.click("text=Fill test data");
   await demo.waitForTimeout(300);
@@ -525,7 +497,6 @@ current = "Extension pages render";
   if (SHOTS) await demo.screenshot({ path: path.join(ROOT, "shots/demo-filled.png"), fullPage: true });
   await demo.close();
 
-  // Onboarding: real details first, QA opt-in
   await sw.evaluate(() => chrome.storage.local.remove("profiles"));
   const ob = await open(`chrome-extension://${extId}/onboarding.html`);
   check("try section hidden before details", await ob.$eval("#after-save", (e) => e.hidden));
@@ -553,7 +524,6 @@ current = "Extension pages render";
   if (SHOTS) await ob.screenshot({ path: path.join(ROOT, "shots/onboarding-done.png"), fullPage: true });
   await ob.close();
 
-  // Popup with two personas shows tabs
   const pop = await open(`chrome-extension://${extId}/popup.html`);
   await pop.setViewportSize({ width: 368, height: 640 });
   await pop.waitForTimeout(300);
@@ -561,7 +531,6 @@ current = "Extension pages render";
   check("popup persona tabs", tabs.length === 2, JSON.stringify(tabs));
   await pop.close();
 
-  // Context menus exist
   const menus = await sw.evaluate(async () => {
     await globalThis.__fwTest.buildMenus();
     return true;
@@ -569,7 +538,6 @@ current = "Extension pages render";
   check("menus rebuilt", menus);
 }
 
-/* ------------------------------------------------------------------ */
 const real = pageErrors.filter((e) => !/favicon|Failed to load resource/.test(e));
 current = "No page errors";
 check("no uncaught errors", real.length === 0, real.join("\n"));

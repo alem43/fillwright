@@ -1,16 +1,15 @@
 export type DateOrder = "MDY" | "DMY" | "YMD";
 
 export interface Country {
-  code: string; // ISO 3166-1 alpha-2
+  code: string;
   name: string;
-  locale: string; // faker locale module name
+  locale: string;
   dateOrder: DateOrder;
   dateSep: string;
-  phone: string; // '#' = random digit
+  phone: string;
   dial: string;
 }
 
-// Order = display order in the UI.
 export const COUNTRIES: Country[] = [
   { code: "US", name: "United States", locale: "en_US", dateOrder: "MDY", dateSep: "/", phone: "(###) ###-####", dial: "+1" },
   { code: "GB", name: "United Kingdom", locale: "en_GB", dateOrder: "DMY", dateSep: "/", phone: "07### ######", dial: "+44" },
@@ -45,5 +44,4 @@ export function getCountry(code: string): Country {
   return COUNTRY_BY_CODE[code] ?? COUNTRY_BY_CODE.US;
 }
 
-/** Unique faker locale bundles that need to be built. */
 export const LOCALE_BUNDLES = [...new Set(COUNTRIES.map((c) => c.locale))];

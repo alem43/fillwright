@@ -35,7 +35,6 @@ function safe<T>(fn: () => T, fallback: T): T {
 }
 
 function password(faker: Faker): string {
-  // First 4 chars cover every class so truncation to maxlength >= 4 keeps it valid.
   const upper = faker.string.alpha({ length: 1, casing: "upper" });
   const lower = faker.string.alpha({ length: 1, casing: "lower" });
   const digit = faker.string.numeric(1);

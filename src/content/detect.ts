@@ -7,7 +7,6 @@ export interface Field {
   el: FillableEl;
   control: Control;
   kind: FieldKind;
-  /** Radios of the same group (control === "radio"). */
   group: HTMLInputElement[];
   label: string;
   key: string;
@@ -24,10 +23,6 @@ export const UI_HOST_ATTR = "data-fillwright-ui";
 
 const SKIP_TYPES = new Set(["hidden", "submit", "button", "reset", "image", "file"]);
 
-/* ------------------------------------------------------------------ */
-/* Collection                                                           */
-/* ------------------------------------------------------------------ */
-
 function deepQueryAll(root: ParentNode, out: FillableEl[] = []): FillableEl[] {
   root.querySelectorAll<FillableEl>("input, textarea, select").forEach((el) => out.push(el));
   root.querySelectorAll("*").forEach((node) => {
@@ -43,7 +38,6 @@ export function deepActiveElement(): Element | null {
   return a;
 }
 
-/** The form the user is working in, if any. */
 export function focusedForm(): HTMLFormElement | null {
   const a = deepActiveElement();
   if (!a || a === document.body) return null;
@@ -70,18 +64,11 @@ function dedupe(list: FillableEl[]): FillableEl[] {
   return list.filter((e) => (seen.has(e) ? false : (seen.add(e), true)));
 }
 
-/* ------------------------------------------------------------------ */
-/* Visibility                                                           */
-/* ------------------------------------------------------------------ */
-
 function isRendered(el: Element): boolean {
   const style = getComputedStyle(el);
   if (style.display === "none" || style.visibility === "hidden" || style.visibility === "collapse") return false;
   const rect = el.getBoundingClientRect();
   if (rect.width < 2 || rect.height < 2) return false;
-  // Horizontally outside the viewport (left:-9999px or left:9999px). Forms don't
-  // scroll sideways; fields parked there exist only to collect autofilled data.
-  // Below the fold is fine: users scroll down to long forms.
   if (rect.right <= 0 || rect.left >= window.innerWidth) return false;
   if (rect.bottom + window.scrollY < 0) return false;
   if (parseFloat(style.opacity) === 0) return false;
@@ -92,18 +79,12 @@ function isRendered(el: Element): boolean {
   return true;
 }
 
-/** Parent of `el`, crossing shadow roots. */
 function parentAcrossShadow(el: Element): Element | null {
   if (el.parentElement) return el.parentElement;
   const root = el.getRootNode();
   return root instanceof ShadowRoot ? root.host : null;
 }
 
-/**
- * True when an ancestor that clips its content (overflow other than visible, or a
- * clip-path / opacity 0) leaves less than 2px of the element showing. Catches
- * fields hidden in 1px boxes or scrolled out of an overflow:hidden container.
- */
 function clippedByAncestor(el: Element, rect: DOMRect): boolean {
   let left = rect.left, top = rect.top, right = rect.right, bottom = rect.bottom;
   for (let p = parentAcrossShadow(el); p && p !== document.documentElement; p = parentAcrossShadow(p)) {
@@ -112,7 +93,6 @@ function clippedByAncestor(el: Element, rect: DOMRect): boolean {
     const clipsX = ps.overflowX !== "visible";
     const clipsY = ps.overflowY !== "visible";
     if (!clipsX && !clipsY) continue;
-    // The page's own scroller clips nothing the user can't scroll to.
     if (p === document.body || p === document.scrollingElement) continue;
     const pr = p.getBoundingClientRect();
     if (clipsX) { left = Math.max(left, pr.left); right = Math.min(right, pr.right); }
@@ -122,11 +102,6 @@ function clippedByAncestor(el: Element, rect: DOMRect): boolean {
   return false;
 }
 
-/**
- * True when another element is painted over the middle of the field, e.g. an
- * opaque box hiding an input. Only checked inside the viewport, where hit-testing
- * works. Labels of the field (floating labels) and its own children don't count.
- */
 function coveredByOtherElement(el: Element, rect: DOMRect): boolean {
   const y = rect.top + rect.height / 2;
   if (y < 0 || y >= window.innerHeight) return false;
@@ -137,34 +112,24 @@ function coveredByOtherElement(el: Element, rect: DOMRect): boolean {
     if (x < 0 || x >= window.innerWidth) return false;
     const hit = root.elementFromPoint?.(x, y) ?? null;
     if (!hit || hit === el || el.contains(hit) || hit.contains(el)) return false;
-    // Fillwright's own overlays (on-page button, toast, inspect) sit on top of fields.
     if (hit.closest("[id^='fillwright-']")) return false;
     if (labels.some((l) => l === hit || l.contains(hit))) return false;
-    // Decorations inside the field's own wrapper (icons, placeholders) are part of
-    // the control unless they paint an opaque box over it.
     if (wrapper && wrapper.contains(hit)) {
       const hs = getComputedStyle(hit);
       if (hs.backgroundColor === "rgba(0, 0, 0, 0)" || parseFloat(hs.opacity) < 0.1) return false;
     }
     return true;
   };
-  // Covered only if the middle and both sides are hidden, so a field partly under
-  // a sticky header or an icon still counts as visible.
   return [0.25, 0.5, 0.75].every((f) => isCover(rect.left + rect.width * f));
 }
 
 function isVisible(el: FillableEl): boolean {
   if (isRendered(el)) return true;
-  // Custom-styled checkboxes/radios hide the native input behind a visible label.
   if (el instanceof HTMLInputElement && (el.type === "checkbox" || el.type === "radio")) {
     return Array.from(el.labels ?? []).some((l) => isRendered(l));
   }
   return false;
 }
-
-/* ------------------------------------------------------------------ */
-/* Labels                                                               */
-/* ------------------------------------------------------------------ */
 
 function textWithoutControls(node: Element): string {
   const clone = node.cloneNode(true) as Element;
@@ -194,7 +159,6 @@ function nearbyText(el: Element): string {
   return "";
 }
 
-/** Search-as-you-type pickers (ARIA comboboxes, datalists): typing into them doesn't pick a value. */
 export function isCombobox(el: Element): boolean {
   return (
     el.getAttribute("role") === "combobox" ||
@@ -227,10 +191,6 @@ function groupLabel(el: HTMLInputElement): string {
   }
   return clean(nearbyText(el.closest("label") ?? el), 80);
 }
-
-/* ------------------------------------------------------------------ */
-/* Classification                                                       */
-/* ------------------------------------------------------------------ */
 
 const AUTOCOMPLETE: Record<string, FieldKind> = {
   "given-name": "firstName",
@@ -291,7 +251,6 @@ const TYPE_KIND: Record<string, FieldKind> = {
 
 type Rule = [FieldKind, RegExp];
 
-// Order matters: specific before generic. Text is folded ASCII, lowercase, space-padded.
 const RULES: Rule[] = [
   ["captcha", / (re|h)?captcha | turnstile | captcha/],
   ["otp", / otp | one time (code|password) | verification code | 2fa | totp | auth(entication)? code | sms code /],
@@ -382,7 +341,6 @@ function classify(
   const sig = signalsOf(el, label);
   const honeypot = HONEYPOT.test(sig);
   const ac = (el.getAttribute("autocomplete") ?? "").toLowerCase().trim();
-  // autocomplete can be "section-x shipping email" - last meaningful token wins.
   const acToken = ac.split(/\s+/).reverse().find((t) => t in AUTOCOMPLETE);
   if (acToken) {
     const kind = AUTOCOMPLETE[acToken];
@@ -443,7 +401,6 @@ function classify(
     if (kind !== "birthDate") return { kind, confidence: "medium", honeypot };
   }
   if (kind) {
-    // Date-part words alone ("day", "mm") are too weak for free-text inputs.
     if ((kind === "day" || kind === "month" || kind === "year") && !/birth|dob|rodj|geburt/.test(sig)) {
       return { kind: "text", confidence: "low", honeypot };
     }
@@ -466,10 +423,6 @@ function classifyRadioGroup(group: HTMLInputElement[], gLabel: string): FieldKin
   return "text";
 }
 
-/* ------------------------------------------------------------------ */
-/* Public                                                               */
-/* ------------------------------------------------------------------ */
-
 function keyOf(el: FillableEl, label: string, counts: Map<string, number>): string {
   const base = `${el.tagName.toLowerCase()}:${el instanceof HTMLInputElement ? el.type : ""}:${
     el.getAttribute("name") || el.id || norm(label).trim() || el.getAttribute("placeholder") || "?"
@@ -486,7 +439,6 @@ export interface Collected {
   skipped: Skipped[];
 }
 
-/** Embedders (practice page, website demo) can pin the engine to one form. */
 let pinnedForm: HTMLFormElement | null = null;
 export function pinForm(form: HTMLFormElement | null) {
   pinnedForm = form;

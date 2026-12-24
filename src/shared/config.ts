@@ -1,6 +1,5 @@
 export const PRODUCT = "Fillwright";
 
-/** Public landing page. Change after deploying the site. */
 export const SITE_URL = "https://fillwright.vercel.app";
 
 export const WAITLIST_URL = (persona: string) =>

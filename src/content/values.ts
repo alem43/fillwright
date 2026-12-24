@@ -3,7 +3,6 @@ import { COUNTRIES, getCountry, type Country } from "../shared/countries";
 import { isCombobox, type Field } from "./detect";
 import { norm, pad, pick, randInt, sentences, words } from "./text";
 
-/** What to do with one field. */
 export type Plan =
   | { type: "value"; value: string }
   | { type: "option"; option: HTMLOptionElement }
@@ -13,10 +12,6 @@ export type Plan =
 
 const skip = (reason: string): Plan => ({ type: "skip", reason });
 const val = (value: string): Plan => ({ type: "value", value });
-
-/* ------------------------------------------------------------------ */
-/* Helpers                                                              */
-/* ------------------------------------------------------------------ */
 
 const lang = () => (document.documentElement.lang || navigator.language || "en").split("-")[0];
 
@@ -51,7 +46,6 @@ function patternOk(el: Element, value: string): boolean {
   }
 }
 
-/** Generate a string for simple digit-only patterns like \d{5} or [0-9]{3,4}. */
 function fromDigitPattern(el: Element): string | null {
   const p = el.getAttribute("pattern") ?? "";
   const m = p.match(/^\^?(?:\\d|\[0-9\])\{(\d+)(?:,(\d+))?\}\$?$/);
@@ -85,7 +79,6 @@ function monthName(m: number, style: "short" | "long", sampleLang: string): stri
   }
 }
 
-/** Page language decides ambiguous numeric dates: English (US or unspecified) → MDY, others → DMY. */
 function pageOrder(): "MDY" | "DMY" | null {
   const l = (document.documentElement.lang || "").toLowerCase();
   if (!l) return null;
@@ -93,12 +86,6 @@ function pageOrder(): "MDY" | "DMY" | null {
   return "DMY";
 }
 
-/**
- * Format a date the way the field wants it, in this order of evidence:
- * 1. format tokens in the placeholder/label (dd.mm.yyyy, MM/DD/YYYY…)
- * 2. the field's current value or placeholder as an example ("07 Dec 2026", "12/31/2024")
- * 3. the page language, then the person's country.
- */
 function formatDate(field: Field, p: DateParts, country: Country): string {
   const el = field.el;
   if (el instanceof HTMLInputElement && el.type === "date") return iso(p);
@@ -111,7 +98,6 @@ function formatDate(field: Field, p: DateParts, country: Country): string {
 
   const lang = (document.documentElement.lang || "en").split("-")[0];
   for (const sample of [el.value, placeholder].map((x) => x.trim()).filter(Boolean)) {
-    // "07 Dec 2026", "7. Dezember 2026", "07-Dec-2026"
     let x = sample.match(/^(\d{1,2})(\.?[ \-/]+)(\p{L}{3,})(\.?,?[ \-/]+)(\d{4})$/u);
     if (x) {
       const style = x[3].length > 4 ? "long" : "short";
@@ -120,7 +106,6 @@ function formatDate(field: Field, p: DateParts, country: Country): string {
       if (x[3][0] === x[3][0].toUpperCase()) name = name.charAt(0).toUpperCase() + name.slice(1);
       return `${day}${x[2]}${name}${x[4]}${p.y}`;
     }
-    // "Dec 07, 2026", "December 7 2026"
     x = sample.match(/^(\p{L}{3,})([ \-/]+)(\d{1,2})(,?[ \-/]+)(\d{4})$/u);
     if (x) {
       const style = x[1].length > 4 ? "long" : "short";
@@ -129,7 +114,6 @@ function formatDate(field: Field, p: DateParts, country: Country): string {
       const day = x[3].length === 2 ? pad(p.d) : String(p.d);
       return `${name}${x[2]}${day}${x[4]}${p.y}`;
     }
-    // numeric example: decide the order from the numbers themselves
     x = sample.match(/^(\d{1,4})([./\- ]+)(\d{1,2})\2(\d{1,4})\.?$/);
     if (x) {
       const [a, b] = [Number(x[1]), Number(x[3])];
@@ -154,7 +138,6 @@ function formatDate(field: Field, p: DateParts, country: Country): string {
 
 const DIALS = [...new Set(COUNTRIES.map((c) => c.dial.replace("+", "")))].sort((a, b) => b.length - a.length);
 
-/** Split "+387 60 321 4567" / "0038760…" / "38760…" into country code + subscriber digits. */
 function splitIntl(compact: string, homeDial: string): { dial: string; rest: string } | null {
   let digits: string | null = null;
   if (compact.startsWith("+")) digits = compact.slice(1);
@@ -165,12 +148,6 @@ function splitIntl(compact: string, homeDial: string): { dial: string; rest: str
   return dial ? { dial, rest: digits.slice(dial.length) } : null;
 }
 
-/**
- * A phone number in the first shape the field accepts: as typed, compact, national (with or without
- * the leading 0), international. "+387 60 321 4567" in a 10-digit field becomes "0603214567".
- * If no shape meets every rule (e.g. a 9-digit number in a 10-digit-only field), the closest one that
- * still fits maxlength and pattern is used, so the number is never silently dropped.
- */
 function phoneFor(el: Element, phone: string, country: Country): string | null {
   const typed = phone.trim();
   if (!typed) return null;
@@ -208,10 +185,6 @@ function ageFrom(p: DateParts): number {
   return age;
 }
 
-/* ------------------------------------------------------------------ */
-/* Select & radio matching                                              */
-/* ------------------------------------------------------------------ */
-
 const PLACEHOLDER_OPT = / (select|choose|please|pick|odaberi\w*|izaberi\w*|bitte|wahlen|choisir|seleccion\w*|scegli|kies) |^ *$|^ -+ *$/;
 
 export function realOptions(sel: HTMLSelectElement): HTMLOptionElement[] {
@@ -229,7 +202,6 @@ export function placeholderOption(sel: HTMLSelectElement): HTMLOptionElement | n
   return Array.from(sel.options).find((o) => !real.has(o)) ?? null;
 }
 
-/** Normalize option text: "Bosnia & Herzegovina" and "Bosnia and Herzegovina" compare equal. */
 function optNorm(s: string): string {
   return norm(s.replace(/&/g, " and ")).replace(/ (and|the|of|und|et|y) /g, " ").replace(/ +/g, " ").trim();
 }
@@ -276,9 +248,7 @@ function countryCandidates(code: string): string[] {
     try {
       const name = new Intl.DisplayNames([l], { type: "region" }).of(code);
       if (name) out.push(name);
-    } catch {
-      /* unsupported locale */
-    }
+    } catch {}
   }
   return [...out, ...(COUNTRY_ALIASES[code] ?? [])];
 }
@@ -289,9 +259,7 @@ function monthCandidates(m: number): string[] {
     for (const style of ["long", "short"] as const) {
       try {
         out.push(new Intl.DateTimeFormat(l, { month: style }).format(new Date(2000, m - 1, 15)));
-      } catch {
-        /* ignore */
-      }
+      } catch {}
     }
   }
   return out;
@@ -319,10 +287,6 @@ function selectPlan(field: Field, candidates: string[] | null): Plan {
   }
   return { type: "option", option: pick(options) };
 }
-
-/* ------------------------------------------------------------------ */
-/* QA: valid realistic data                                             */
-/* ------------------------------------------------------------------ */
 
 export interface QaContext {
   identity: Identity;
@@ -482,10 +446,6 @@ export function qaPlan(field: Field, ctx: QaContext): Plan {
   }
 }
 
-/* ------------------------------------------------------------------ */
-/* QA: edge cases                                                       */
-/* ------------------------------------------------------------------ */
-
 const NUMERIC_TYPES = new Set(["number", "range", "date", "time", "datetime-local", "month", "week", "color"]);
 
 const INJECTION = [
@@ -638,10 +598,6 @@ export function edgePlan(field: Field, set: EdgeSetId, index: number): Plan {
   }
 }
 
-/* ------------------------------------------------------------------ */
-/* Personal profile                                                     */
-/* ------------------------------------------------------------------ */
-
 const NEVER_PERSONAL = new Set<FieldKind>([
   "password", "passwordConfirm", "cardName", "cardNumber", "cardExpiry", "cardExpMonth", "cardExpYear", "cardCvc",
 ]);
@@ -717,10 +673,6 @@ export function personalPlan(field: Field, p: Profile, labelOf: (r: HTMLInputEle
   const v = map[field.kind];
   return v ? val(fit(field.el, v)) : skip("not in your details");
 }
-
-/* ------------------------------------------------------------------ */
-/* Presets                                                              */
-/* ------------------------------------------------------------------ */
 
 export function presetPlan(field: Field, preset: Preset): Plan {
   const saved = preset.values.find((v) => v.key === field.key);

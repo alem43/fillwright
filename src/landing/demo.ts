@@ -1,4 +1,3 @@
-// Live demo for the website: the real Fillwright engine, pinned to the demo form.
 import type { EdgeSetId, FillResult, Identity, Profile } from "../shared/types";
 import { run } from "../content/engine";
 import { pinForm } from "../content/detect";
@@ -141,7 +140,6 @@ if (form) {
     });
   });
 
-  // Tabs: My details / Developer / QA
   document.querySelectorAll<HTMLButtonElement>("[data-tab]").forEach((tab) => {
     tab.addEventListener("click", () => {
       document.querySelectorAll<HTMLButtonElement>("[data-tab]").forEach((t) => t.setAttribute("aria-selected", String(t === tab)));
@@ -149,7 +147,6 @@ if (form) {
     });
   });
 
-  // The floating "Fill this form automatically" button, as the extension shows it.
   const float = document.createElement("div");
   float.className = "fwb";
   float.hidden = true;
@@ -215,7 +212,6 @@ if (form) {
   });
 }
 
-// Waitlist: persona from ?persona=…, POST to the endpoint in data-endpoint (Formspree-compatible).
 const wl = document.getElementById("waitlist-form") as HTMLFormElement | null;
 if (wl) {
   const persona = new URLSearchParams(location.search).get("persona");

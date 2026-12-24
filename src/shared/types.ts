@@ -55,7 +55,6 @@ export type FieldKind =
   | "url"
   | "consent"
   | "text"
-  // never filled
   | "search"
   | "otp"
   | "captcha";
@@ -78,8 +77,8 @@ export interface Profile {
   city: string;
   state: string;
   zip: string;
-  country: string; // ISO 3166-1 alpha-2
-  birthDate: string; // YYYY-MM-DD
+  country: string;
+  birthDate: string;
   gender: "" | "female" | "male" | "other";
 }
 
@@ -110,11 +109,9 @@ export interface Settings {
     activeProfileId: string | null;
     overwrite: boolean;
   };
-  /** Show the on-page "Fill this form automatically" button (needs optional host permission). */
   inline: boolean;
 }
 
-/** Generated test identity, kept so testers can log in with it later. */
 export interface Identity {
   firstName: string;
   lastName: string;
@@ -131,7 +128,7 @@ export interface Identity {
   state: string;
   zip: string;
   country: string;
-  birthDate: string; // YYYY-MM-DD
+  birthDate: string;
   gender: "male" | "female";
 }
 

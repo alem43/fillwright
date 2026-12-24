@@ -20,14 +20,11 @@ function host(id: string): ShadowRoot {
   return el.shadowRoot!;
 }
 
-/** Constructable sheets are not blocked by a page's style-src CSP, unlike injected <style> tags. */
 function sheet(css: string): CSSStyleSheet {
   const s = new CSSStyleSheet();
   s.replaceSync(css);
   return s;
 }
-
-/* ---------------- flash ---------------- */
 
 export function flash(fields: Field[]) {
   if (reducedMotion()) return;
@@ -44,8 +41,6 @@ export function flash(fields: Field[]) {
     }
   }
 }
-
-/* ---------------- toast ---------------- */
 
 let toastTimer: number | undefined;
 
@@ -72,8 +67,6 @@ export function toast(message: string, detail?: string, tone: "ok" | "warn" = "o
     root.innerHTML = "";
   }, 3600);
 }
-
-/* ---------------- inspect overlay ---------------- */
 
 const INSPECT_ID = "fillwright-inspect";
 let cleanupInspect: (() => void) | null = null;

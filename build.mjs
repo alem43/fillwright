@@ -1,4 +1,3 @@
-// Build: node build.mjs [--test] [--watch]
 import { build, context } from "esbuild";
 import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
@@ -9,7 +8,6 @@ const WATCH = process.argv.includes("--watch");
 const OUT = TEST ? "dist-test" : "dist";
 const pkg = JSON.parse(await readFile("package.json", "utf8"));
 
-// Locale list comes from the shared country table (single source of truth).
 const countriesSrc = await readFile("src/shared/countries.ts", "utf8");
 const locales = [...new Set([...countriesSrc.matchAll(/locale: "([a-zA-Z_]+)"/g)].map((m) => m[1]))];
 
@@ -59,7 +57,6 @@ const configs = [
   },
 ];
 
-/** Display font: Saira (SIL Open Font License), self-hosted from @fontsource/saira. */
 const DISPLAY = { family: "Saira", pkg: "saira", weights: [400, 500, 600] };
 const EXT_RANGE = "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF";
 

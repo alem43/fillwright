@@ -68,10 +68,6 @@ async function fill(request: FillRequest) {
   }
 }
 
-/* ------------------------------------------------------------------ */
-/* Views                                                                */
-/* ------------------------------------------------------------------ */
-
 function header() {
   const s = state.settings;
   return h(
@@ -328,7 +324,6 @@ const QUICK: { key: keyof Profile; label: string; type?: string; wide?: boolean;
   { key: "zip", label: "Postal code" },
 ];
 
-/** First-run: the details form lives right in the popup. */
 function detailsForm(existing: Profile | null) {
   const draft: Profile = existing ? { ...existing } : { ...emptyProfile(), country: state.settings.qa.country };
   const err = h("p", { class: "form-error", role: "alert" });
@@ -525,9 +520,7 @@ async function init() {
   try {
     const u = new URL(url);
     if (u.protocol === "http:" || u.protocol === "https:") origin = u.origin;
-  } catch {
-    /* no url */
-  }
+  } catch {}
   state = {
     settings,
     profiles,

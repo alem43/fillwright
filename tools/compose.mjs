@@ -32,7 +32,6 @@ for (const [out, html] of jobs) {
   await p.evaluate(() => document.fonts.ready);
   await p.screenshot({ path: out });
 }
-// Small promo tile 440x280
 await p.setViewportSize({ width: 440, height: 280 });
 await show(`<!doctype html><html><head><style>${fonts}html,body{margin:0}body{width:440px;height:280px;background:#f3f0e8;color:#16150f;position:relative;overflow:hidden}
 .b{position:absolute;left:28px;top:26px;display:flex;align-items:center;gap:10px;font:400 24px Saira,N}.m{width:18px;height:18px;background:linear-gradient(#d0202a,#d0202a) left bottom/60% 4px no-repeat,#16150f}

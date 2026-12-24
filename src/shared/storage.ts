@@ -1,7 +1,6 @@
 import type { Identity, PersonaId, Preset, Profile, Settings } from "./types";
 import { LIVE_PERSONAS } from "./personas";
 
-// Real details first: Personal is always on; Developer / QA is opt-in.
 export const DEFAULT_SETTINGS: Settings = {
   version: 2,
   onboarded: false,
@@ -22,7 +21,6 @@ function normalizeSettings(raw: Partial<Settings> | undefined): Settings {
     personal: { ...DEFAULT_SETTINGS.personal, ...raw?.personal },
   };
   if (legacy) {
-    // v1 → v2: Personal becomes the default persona and fills over existing values.
     s.personas = ["personal", ...(s.personas ?? []).filter((p) => p !== "personal")];
     s.active = "personal";
     s.personal.overwrite = true;
@@ -48,7 +46,6 @@ export async function getSettings(): Promise<Settings> {
   return normalizeSettings(settings as Partial<Settings> | undefined);
 }
 
-// Serialize read-modify-write so quick successive saves never overwrite each other.
 let settingsQueue: Promise<unknown> = Promise.resolve();
 
 export function saveSettings(patch: Partial<Settings>): Promise<Settings> {

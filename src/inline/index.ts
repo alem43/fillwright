@@ -1,6 +1,3 @@
-// On-page "Fill this form automatically" button. Registered only after the user turns it on
-// (it needs the optional all-sites permission). It never reads values; it only shows a button
-// next to the focused field and asks the background worker to fill when clicked.
 import type { FieldKind, Profile, RunResponse, Settings } from "../shared/types";
 import { collect, isCombobox } from "../content/detect";
 
@@ -50,7 +47,6 @@ function canShow(): boolean {
   return state.persona === "qa" || state.hasProfile;
 }
 
-/** Which detail a field kind needs from the profile (only kinds that "My details" fills). */
 const NEEDS: Partial<Record<FieldKind, (p: Profile) => string>> = {
   firstName: (p) => p.firstName,
   lastName: (p) => p.lastName,
@@ -76,10 +72,7 @@ const NEEDS: Partial<Record<FieldKind, (p: Profile) => string>> = {
   gender: (p) => p.gender,
 };
 
-// Forms change (multi-step flows), so a verdict is reused for a few seconds only.
 let formCache = new WeakMap<Node, { ok: boolean; fields: Set<Element>; t: number }>();
-// Forms where the person dismissed the button (Escape or typing by hand).
-// It stays away from them until the page reloads.
 const dismissed = new WeakSet<Node>();
 
 const LOGIN_KINDS = new Set<FieldKind>(["email", "username", "password", "passwordConfirm"]);
@@ -89,11 +82,6 @@ function formKey(el: HTMLElement): Node {
   return (el as HTMLInputElement).form ?? el.closest("form") ?? el.getRootNode();
 }
 
-/**
- * True when the focused field is one this persona fills, and its form has at least
- * three such fields that aren't only a login (email/username/password). Sign-in
- * boxes, newsletter boxes and two-field widgets never get the button.
- */
 function worthIt(el: HTMLElement): boolean {
   const key = formKey(el);
   if (dismissed.has(key)) return false;
@@ -133,7 +121,6 @@ function fillable(root: ParentNode): number {
 }
 
 function eligible(el: EventTarget | null): el is HTMLInputElement | HTMLSelectElement {
-  // Text areas are messages and comments, never personal details.
   if (!(el instanceof HTMLInputElement || el instanceof HTMLSelectElement)) return false;
   if (el.closest(`[${UI_ATTR}]`) || el.disabled) return false;
   if (el instanceof HTMLInputElement && el.readOnly) return false;
@@ -145,8 +132,6 @@ function eligible(el: EventTarget | null): el is HTMLInputElement | HTMLSelectEl
   const scope: ParentNode = el.form ?? el.closest("form") ?? (el.getRootNode() as ParentNode);
   return fillable(scope) >= MIN_FIELDS;
 }
-
-/* ---------------- UI ---------------- */
 
 const CSS = `
 :host { all: initial; }
@@ -175,7 +160,6 @@ function ensureHost(): ShadowRoot {
   const sheet = new CSSStyleSheet();
   sheet.replaceSync(CSS);
   root.adoptedStyleSheets = [sheet];
-  // Keep focus in the page's field so the click fills that field's form.
   host.addEventListener("mousedown", (e) => e.preventDefault());
   return root;
 }
@@ -222,7 +206,6 @@ function position() {
   wrap.style.visibility = "visible";
   const w = wrap.offsetWidth || 220;
   const h = wrap.offsetHeight || 33;
-  // Above the field; below only when there is no room at the top of the window.
   const above = r.top - 6 - h >= 4;
   const top = above ? r.top - 6 - h : r.bottom + 6;
   const left = Math.min(Math.max(4, r.right - w), innerWidth - w - 4);
@@ -247,8 +230,6 @@ function hide() {
   target = null;
   if (host) host.shadowRoot!.innerHTML = "";
 }
-
-/* ---------------- actions ---------------- */
 
 async function onFill() {
   if (busy) return;
@@ -278,8 +259,6 @@ async function onHideSite() {
   hide();
 }
 
-/* ---------------- wiring ---------------- */
-
 function start() {
   chrome.storage.local.get(["settings", "profiles", "inlineHidden"]).then(applyStorage);
   chrome.storage.onChanged.addListener((changes, area) => {
@@ -294,7 +273,6 @@ function start() {
   document.addEventListener(
     "focusin",
     (e) => {
-      // Ignore the synthetic focus events the filler itself dispatches.
       if (!e.isTrusted) return;
       const el = e.composedPath()[0] ?? e.target;
       if (canShow() && eligible(el) && worthIt(el as HTMLElement)) show(el as HTMLElement);
@@ -313,7 +291,6 @@ function start() {
     },
     true,
   );
-  // Typing by hand or pressing Escape means the person doesn't want us on this form.
   const dismiss = () => {
     if (target) dismissed.add(formKey(target));
     hide();
@@ -332,7 +309,5 @@ if (!globalThis.__fwInline) {
   globalThis.__fwInline = true;
   try {
     start();
-  } catch {
-    /* extension context gone */
-  }
+  } catch {}
 }

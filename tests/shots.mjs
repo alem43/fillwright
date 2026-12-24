@@ -1,4 +1,3 @@
-// Renders the popup against a real page (tabs.query stubbed) for visual review.
 import { chromium } from "playwright";
 import { spawn } from "node:child_process";
 import { mkdtemp } from "node:fs/promises";

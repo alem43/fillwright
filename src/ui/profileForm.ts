@@ -30,7 +30,6 @@ export function missingRequired(p: Profile): Key[] {
   return REQUIRED.filter((k) => !p[k].trim());
 }
 
-/** Profile editor. Calls onChange with the full updated profile on every edit. */
 export function profileForm(
   profile: Profile,
   onChange: (p: Profile) => void,
@@ -67,7 +66,6 @@ export function profileForm(
             id,
             type: f.type ?? "text",
             value: current[f.key],
-            // Prevent the browser's own autofill from fighting the editor.
             autocomplete: "off",
             "data-kind": f.auto ?? "",
             "data-key": f.key,

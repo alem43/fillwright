@@ -11,7 +11,6 @@ const SECRET_KINDS = new Set([
   "password", "passwordConfirm", "cardNumber", "cardCvc", "cardExpiry", "cardExpMonth", "cardExpYear", "cardName",
 ]);
 
-// Fill passwords before confirmations so "confirm" validators see the final value.
 const ORDER: Record<string, number> = { passwordConfirm: 1, emailConfirm: 1 };
 
 function plural(n: number, word: string) {
@@ -27,7 +26,6 @@ function fill(req: Extract<EngineRequest, { action: "fill" }>): FillResult {
   const reasons = new Map<string, number>();
   let edgeIndex = 0;
   let kept = 0;
-  // Confirmation fields must equal what the primary field actually holds (maxlength may have truncated it).
   const primaries = new Map<HTMLFormElement | null, Partial<Record<"password" | "email", string>>>();
   const primaryFor = (f: Field) => {
     const form = "form" in f.el ? f.el.form : null;

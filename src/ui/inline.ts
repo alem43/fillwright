@@ -7,10 +7,6 @@ export async function inlineActive(): Promise<boolean> {
   return s.inline && has;
 }
 
-/**
- * Turn on the on-page button. The setting is saved before the permission prompt because a popup
- * can close while the prompt is open; the background worker finishes the job on permissions.onAdded.
- */
 export async function enableInline(): Promise<boolean> {
   await saveSettings({ inline: true });
   let granted = false;

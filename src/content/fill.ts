@@ -29,10 +29,6 @@ function focusEvents(el: Element, phase: "in" | "out") {
   el.dispatchEvent(new FocusEvent(b, { bubbles: true, composed: true }));
 }
 
-/**
- * Set a value the way frameworks expect: the prototype setter bypasses React's
- * instance-level tracker, then input/change events let every framework sync state.
- */
 export function setValue(el: FillableEl, value: string) {
   focusEvents(el, "in");
   valueSetter(el).call(el, value);
@@ -50,7 +46,6 @@ export function setValue(el: FillableEl, value: string) {
 
 export function setChecked(el: HTMLInputElement, checked: boolean) {
   if (el.checked === checked) return;
-  // A real click keeps controlled components (React, Vue) in sync.
   if (!(el.type === "radio" && !checked)) {
     el.click();
     if (el.checked === checked) return;
@@ -76,7 +71,6 @@ export function isEmpty(field: Field): boolean {
   return el.value === "";
 }
 
-/** Apply a plan. Returns true if something changed. Snapshots go into `undo` before changing. */
 export function apply(field: Field, plan: Plan, undo: Snapshot[]): boolean {
   switch (plan.type) {
     case "skip":
@@ -93,7 +87,6 @@ export function apply(field: Field, plan: Plan, undo: Snapshot[]): boolean {
       undo.push(snapshot(sel));
       setValue(sel, plan.option.value);
       if (!plan.option.selected) {
-        // Duplicate option values: select the exact option.
         plan.option.selected = true;
         fire(sel, "change");
       }
@@ -116,7 +109,6 @@ export function apply(field: Field, plan: Plan, undo: Snapshot[]): boolean {
 }
 
 export function restore(snaps: Snapshot[]) {
-  // Reverse order so the earliest snapshot of an element wins.
   for (let i = snaps.length - 1; i >= 0; i--) {
     const s = snaps[i];
     if (!s.el.isConnected) continue;

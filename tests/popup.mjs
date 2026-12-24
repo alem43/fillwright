@@ -1,4 +1,3 @@
-// Popup first-run: type details in the popup, save, fill a real page.
 import { chromium } from "playwright";
 import { spawn } from "node:child_process";
 import { mkdtemp } from "node:fs/promises";
@@ -16,7 +15,6 @@ let fails = 0;
 const check = (n, c, d = "") => { if (!c) { fails++; console.log("✗", n, d); } else console.log("✓", n); };
 const URL_ = "http://localhost:8123/sample-app.html";
 const page = await ctx.newPage(); await page.goto(URL_);
-// simulate earlier test-data fill so fields are non-empty (the trap that broke Personal before)
 await page.fill("[name=first_name]", "Old"); await page.fill("[name=email]", "old@x.com");
 const tabId = await sw.evaluate(async (u) => (await chrome.tabs.query({})).find((t) => t.url === u)?.id, URL_);
 const pop = await ctx.newPage();

@@ -13,10 +13,6 @@ import { getCountry } from "./shared/countries";
 import { EDGE_SETS } from "./shared/personas";
 import { getActiveProfile, getSettings, savePreset, setLastIdentity, uid } from "./shared/storage";
 
-/* ------------------------------------------------------------------ */
-/* Injection helpers                                                    */
-/* ------------------------------------------------------------------ */
-
 const BLOCKED = [
   /^(chrome|edge|brave|opera|vivaldi|about|devtools|view-source|chrome-extension|extension|chrome-search):/i,
   /^https:\/\/chromewebstore\.google\.com\//i,
@@ -37,7 +33,6 @@ function friendly(err: unknown): string {
   return msg;
 }
 
-/** Frames we could not inject into (e.g. cross-site iframes without host permission) are left out. */
 const topOnly = new Set<number>();
 
 async function inject(tabId: number) {
@@ -45,7 +40,6 @@ async function inject(tabId: number) {
     await chrome.scripting.executeScript({ target: { tabId, allFrames: true }, files: ["content.js"] });
     topOnly.delete(tabId);
   } catch (err) {
-    // Retry the top frame alone; if that fails too, the page itself is off-limits.
     await chrome.scripting.executeScript({ target: { tabId, frameIds: [0] }, files: ["content.js"] });
     topOnly.add(tabId);
     void err;
@@ -82,7 +76,6 @@ async function generateIdentity(tabId: number, country: string, emailDomain: str
   return res.result as Identity;
 }
 
-/** Decide which frames to act on and whether to scope to the focused form. */
 async function target(tabId: number): Promise<{ frameIds: number[]; scope: Scope; total: number }> {
   const probes = await exec<ProbeResult>(tabId, { action: "probe" });
   const top = probes.find((p) => p.frameId === 0);
@@ -96,10 +89,6 @@ async function target(tabId: number): Promise<{ frameIds: number[]; scope: Scope
   }
   return { frameIds: probes.filter((p) => p.result.fields > 0).map((p) => p.frameId), scope: "page", total };
 }
-
-/* ------------------------------------------------------------------ */
-/* Undo history (per tab)                                               */
-/* ------------------------------------------------------------------ */
 
 async function pushUndo(tabId: number, frameIds: number[]) {
   const key = `undo:${tabId}`;
@@ -121,10 +110,6 @@ chrome.tabs.onUpdated.addListener((tabId, info) => {
   if (info.status === "loading") void chrome.storage.session.remove(`undo:${tabId}`);
 });
 
-/* ------------------------------------------------------------------ */
-/* Actions                                                              */
-/* ------------------------------------------------------------------ */
-
 function summary(filled: number, notes: string[]) {
   return {
     message: filled ? `filled ${filled} field${filled === 1 ? "" : "s"}` : "nothing to fill here",
@@ -137,9 +122,7 @@ async function badge(tabId: number, text: string) {
     await chrome.action.setBadgeBackgroundColor({ tabId, color: "#d0202a" });
     await chrome.action.setBadgeText({ tabId, text });
     setTimeout(() => void chrome.action.setBadgeText({ tabId, text: "" }).catch(() => {}), 2500);
-  } catch {
-    /* tab gone */
-  }
+  } catch {}
 }
 
 async function runAction(tabId: number, action: UiAction, opts: { frameId?: number } = {}): Promise<RunResponse> {
@@ -189,7 +172,6 @@ async function runAction(tabId: number, action: UiAction, opts: { frameId?: numb
       return { ok: true, savedPreset: preset };
     }
 
-    // fill
     const req = action.request;
     let identity: Identity | undefined;
     if (req.mode === "qa") {
@@ -212,10 +194,6 @@ async function runAction(tabId: number, action: UiAction, opts: { frameId?: numb
     return { ok: false, error: friendly(err) };
   }
 }
-
-/* ------------------------------------------------------------------ */
-/* Default actions (shortcuts, context menu)                            */
-/* ------------------------------------------------------------------ */
 
 async function qaRequest(): Promise<FillRequest> {
   const s = await getSettings();
@@ -279,10 +257,6 @@ chrome.contextMenus.onClicked.addListener(async (info, tab) => {
   else if (id === "undo") await runAction(tabId, { kind: "undo" });
 });
 
-/* ------------------------------------------------------------------ */
-/* Lifecycle & messages                                                 */
-/* ------------------------------------------------------------------ */
-
 chrome.runtime.onInstalled.addListener(async ({ reason }) => {
   await buildMenus();
   await syncInline();
@@ -291,13 +265,8 @@ chrome.runtime.onInstalled.addListener(async ({ reason }) => {
   }
 });
 
-/* ------------------------------------------------------------------ */
-/* On-page fill button (opt-in, needs the optional all-sites permission) */
-/* ------------------------------------------------------------------ */
-
 const INLINE_ID = "fw-inline";
 
-// Several triggers (storage change, permission change, explicit message) can race; run one at a time.
 let inlineQueue: Promise<unknown> = Promise.resolve();
 function syncInline(): Promise<boolean> {
   const run = inlineQueue.then(syncInlineNow);
@@ -313,7 +282,6 @@ async function syncInlineNow(): Promise<boolean> {
     await chrome.scripting.registerContentScripts([
       { id: INLINE_ID, matches: ["<all_urls>"], js: ["inline.js"], allFrames: true, runAt: "document_idle", persistAcrossSessions: true },
     ]);
-    // Pages that are already open get the button too.
     const tabs = await chrome.tabs.query({ url: ["http://*/*", "https://*/*"] });
     await Promise.all(
       tabs.map((t) =>
@@ -378,5 +346,4 @@ chrome.runtime.onMessage.addListener((msg: Message, sender, sendResponse) => {
   return false;
 });
 
-// Test hook (harmless in production: only reachable from the extension's own service worker).
 (globalThis as unknown as { __fwTest: unknown }).__fwTest = { runAction, buildMenus, syncInline };
