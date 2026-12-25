@@ -13,9 +13,7 @@
 <meta property="og:image" content="assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="assets/display-font.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/400.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/500.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/600.css">
+<link rel="stylesheet" href="assets/body-font.css">
 <style>
 :root{
   --paper:#f3f0e8; --paper-2:#e9e4d7; --sheet:#fbfaf6; --ink:#16150f; --ink-2:#57524a; --rule:#cdc5b2; --accent:#d0202a; --accent-press:#b51a23; --accent-on-ink:#ff6066; --ok:#1f6b3a;
@@ -92,6 +90,7 @@ a{color:inherit}
 .panel select{width:100%;min-height:34px;padding:6px 8px;background:var(--sheet);border:1px solid var(--rule);border-bottom-color:var(--ink);font:400 14px var(--sans);color:var(--ink);border-radius:0}
 .panel .fill{width:100%;justify-content:space-between;margin-top:10px}
 .panel kbd{font:500 11px/1 var(--sans);padding:4px 6px;border:1px solid currentColor;border-radius:2px;opacity:.75}
+.panel .btn-ink kbd{opacity:1}
 .ledger{list-style:none;margin:14px 0 0;padding:0;border-top:1px solid var(--rule)}
 .ledger li+li button{border-top:1px dashed var(--rule)}
 .ledger button{all:unset;box-sizing:border-box;width:100%;display:grid;grid-template-columns:26px 100px 1fr;gap:6px;align-items:baseline;padding:8px 4px;cursor:pointer;font-size:13.5px}
@@ -180,6 +179,7 @@ section{padding:96px 0 0}
 .wl form{grid-column:3;display:grid;gap:12px}
 .wl .row{display:grid;grid-template-columns:1fr 170px;gap:10px}
 #waitlist-msg{font:400 13px/1.4 var(--sans);color:var(--ok);min-height:18px;margin:0}
+.wl-note{font:400 13px/1.45 var(--sans);color:var(--ink-2);margin:0}
 @media (max-width:860px){.wl form{padding-left:0}.wl{grid-template-columns:1fr}.wl>p,.wl form{grid-column:1}.wl .row{grid-template-columns:1fr}}
 
 
@@ -441,7 +441,7 @@ footer nav a:hover{color:var(--accent)}
         <div>
           <details><summary>Isn’t this what browser autofill does?</summary><p>Browser autofill fills one field at a time and often misses custom forms. Fillwright fills the whole form at once, reshapes your phone number and date to what the form expects, picks dropdowns and gender options, and shows you exactly what it will fill before it does.</p></details>
           <details><summary>Why does the Fill button ask to “read and change data on all websites”?</summary><p>That’s how browsers word the permission any extension needs to show something on any site. Fillwright uses it only to notice when you click into a form field and show the button. It never reads page content, never sends anything anywhere, and the button is off until you turn it on.</p></details>
-          <details><summary>Does it work in Brave, Edge and Arc?</summary><p>Yes. It installs from the Chrome Web Store in any Chromium-based browser. Firefox and Safari aren’t supported yet.</p></details>
+          <details><summary>Does it work in Brave, Edge and Arc?</summary><p>Yes, it works in any Chromium-based browser. It isn’t published in the Chrome Web Store yet. Firefox and Safari aren’t supported.</p></details>
           <details><summary>Is it free?</summary><p>Yes.</p></details>
           <details><summary>What if it fills something wrong?</summary><p>Press <kbd>Alt+Shift+U</kbd> or click Undo - every field goes back exactly as it was. Then tell us the site so we can fix it.</p></details>
           <details><summary>Why can’t it run on some pages?</summary><p>Browsers don’t let any extension touch their own pages: settings, the extensions page and the web stores.</p></details>
@@ -470,6 +470,7 @@ footer nav a:hover{color:var(--accent)}
           </div>
           <button class="btn btn-ink" type="submit">Notify me</button>
           <p id="waitlist-msg" role="status" aria-live="polite"></p>
+          <p class="wl-note">Your email goes to Formspree, which receives the form for us. To be removed, email <a href="mailto:begunicalem6@gmail.com">begunicalem6@gmail.com</a>. <a href="privacy.html">Privacy policy</a></p>
         </form>
       </div>
     </div>
@@ -482,7 +483,7 @@ footer nav a:hover{color:var(--accent)}
     <nav aria-label="Footer">
       <a href="privacy.html">Privacy policy</a>
       <a href="#faq">FAQ</a>
-      <a data-store data-waitlist="launch" href="#waitlist">Chrome Web Store</a>
+      <a data-store data-prelaunch="Not in the Chrome Web Store yet" data-waitlist="launch" href="#waitlist">Chrome Web Store</a>
     </nav>
   </div>
 </footer>

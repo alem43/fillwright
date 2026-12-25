@@ -77,6 +77,23 @@ async function displayFont(outDir) {
   await writeFile(`${outDir}/display-font.css`, `/* ${DISPLAY.family} - SIL Open Font License 1.1 */\n${faces.join("\n")}\n`);
 }
 
+async function bodyFont(outDir) {
+  await mkdir(`${outDir}/fonts`, { recursive: true });
+  const faces = [];
+  for (const w of [400, 500, 600]) {
+    for (const sub of ["latin", "latin-ext"]) {
+      const name = `ibm-plex-sans-${sub}-${w}-normal.woff2`;
+      const from = `node_modules/@fontsource/ibm-plex-sans/files/${name}`;
+      if (!existsSync(from)) throw new Error(`Missing font ${from}`);
+      await cp(from, `${outDir}/fonts/${name}`);
+      faces.push(
+        `@font-face { font-family: "IBM Plex Sans"; src: url("fonts/${name}") format("woff2"); font-weight: ${w}; font-display: swap;${sub === "latin-ext" ? ` unicode-range: ${EXT_RANGE};` : ""} }`,
+      );
+    }
+  }
+  await writeFile(`${outDir}/body-font.css`, `/* IBM Plex Sans - SIL Open Font License 1.1 */\n${faces.join("\n")}\n`);
+}
+
 async function copyStatic() {
   const manifest = JSON.parse(await readFile("static/manifest.json", "utf8"));
   manifest.version = pkg.version;
@@ -119,6 +136,7 @@ async function buildSite() {
   await build({ ...common, minify: true, entryPoints: ["src/landing/demo.ts"], format: "iife", outfile: `${SITE}/assets/fillwright-demo.js` });
   for (const f of ["index.html", "privacy.html"]) await cp(`landing/${f}`, `${SITE}/${f}`);
   await displayFont(`${SITE}/assets`);
+  await bodyFont(`${SITE}/assets`);
   for (const s of [32, 512]) await cp(`static/icons/icon-${s}.png`, `${SITE}/assets/icon-${s}.png`);
   if (existsSync("landing/og.png")) await cp("landing/og.png", `${SITE}/assets/og.png`);
 }
